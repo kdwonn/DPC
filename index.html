@@ -174,6 +174,28 @@
 </div>
 </div><div class="c w" style="padding:16px 16px 24px"><p class="say s34"><i>No pixel loss shapes the encoder or the world model.</i></p><p class="tx">From one observed latent and the recorded actions, DPC-WAM rolls out future latents. A separately trained decoder renders them as video.</p></div></div></div>
 
+<div class="bar" id="imagine">Pick an action <small>the world model imagines what follows</small></div>
+<div class="wall"><div class="plate sh split"><div class="in"><div class="im" data-cf>
+<div class="cf-scenes" data-cf-scenes role="group" aria-label="Start frame" style="margin-bottom:14px"></div>
+<div class="im-head"><span data-cf-title></span><span data-cf-count></span></div>
+<div class="cf-top"><div>
+<div class="cf-grid">
+<i></i><b>Head camera</b><b>Left wrist</b><b>Right wrist</b>
+<span>Imagined latent<br>(PCA)</span><div class="im-pane lat pr" data-kind="lat" data-cam="0"></div><div class="im-pane lat pr" data-kind="lat" data-cam="1"></div><div class="im-pane lat pr" data-kind="lat" data-cam="2"></div>
+<span>Decoded</span><div class="im-pane dec pr" data-kind="dec" data-cam="0"></div><div class="im-pane dec pr" data-kind="dec" data-cam="1"></div><div class="im-pane dec pr" data-kind="dec" data-cam="2"></div>
+</div>
+<div class="im-ctl"><button type="button" data-cf-play>Pause</button><div class="im-time" data-cf-time title="Scrub"></div></div>
+</div>
+<div class="im-pad">
+<div><h4>Arm</h4><div class="seg"><button type="button" data-arm="L">Left arm</button><button type="button" data-arm="R">Right arm</button></div></div>
+<div><h4>Move</h4><div class="dpad"><i></i><button type="button" data-dir="fwd"><b>&uarr;</b>forward</button><i></i><button type="button" data-dir="left"><b>&larr;</b>left</button><button type="button" data-dir="hold" class="hold"><b>&#9632;</b>hold</button><button type="button" data-dir="right"><b>&rarr;</b>right</button><i></i><button type="button" data-dir="back"><b>&darr;</b>back</button><i></i></div></div>
+<div class="zed"><button type="button" data-dir="up"><b>&#8679;</b>up</button><button type="button" data-dir="down"><b>&#8681;</b>down</button></div>
+</div>
+</div>
+<p class="im-note">Every rollout starts from the same observed frame and differs only in the action: one gripper moves 8 to 12 cm along one axis of the robot base frame in each 2.1 s window, the other arm holds still. The 4.3 s shown are two chained windows, the second one starting from the last imagined latent. Rollouts are precomputed with the pretrained DPC-WAM world model and a separately trained decoder.</p>
+</div>
+</div><div class="c mr" style="padding:16px 16px 24px"><p class="say s34"><i>Same frame, different action, different future.</i></p><p class="tx">These actions were never recorded. DPC-WAM imagines each of them in latent space, in all three cameras at once, and the decoder renders the result.</p></div></div></div>
+
 <div class="bar" id="bib">BibTeX</div>
 <div class="k bleed" style="padding-top:18px;padding-bottom:24px"><pre>@article{dpc2026,
   title   = {Denoising Predictive Coding: End-to-End Generative World Models},
