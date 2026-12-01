@@ -1,0 +1,252 @@
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:100 900;font-display:block;src:url(../assets/fonts/LibreFranklin.woff2)}
+@font-face{font-family:"Libre Franklin";font-style:italic;font-weight:100 900;font-display:block;src:url(../assets/fonts/LibreFranklin-i.woff2)}
+@font-face{font-family:"Mona Sans";font-style:normal;font-weight:200 900;font-display:block;src:url(../assets/fonts/MonaSans.woff2)}
+@font-face{font-family:"Mona Sans";font-style:italic;font-weight:200 900;font-display:block;src:url(../assets/fonts/MonaSans-i.woff2)}
+@font-face{font-family:"iA Writer Mono S";font-style:normal;font-weight:400;font-display:block;src:url(../assets/fonts/iAWriterMonoS-Regular.ttf)}
+@font-face{font-family:"iA Writer Mono S";font-style:normal;font-weight:700;font-display:block;src:url(../assets/fonts/iAWriterMonoS-Bold.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+a{color:inherit}
+sub,sup{font-size:.68em;line-height:0}
+/* bar panels: one 0-100 axis, widths are the printed values */
+.bars h4{margin-bottom:.35em}
+.bars .unit{opacity:.7;font-size:.82em;margin-bottom:.5em}
+.bars .row{display:grid;grid-template-columns:var(--bar-label,8.6em) 1fr 3em;align-items:center;gap:.6em;margin:.22em 0}
+.bars .n{text-align:right;white-space:nowrap}
+.bars .track{height:var(--bar-h,1.1em);background:var(--bar-track,transparent)}
+.bars .track i{display:block;height:100%;width:calc(var(--v)*1%);background:var(--bar-base,#c9ccd1);border:var(--bar-border,0)}
+.bars .ours .track i{background:var(--bar-ours,#1a3190)}
+.bars .ours .n,.bars .ours .v{font-weight:700;color:var(--bar-ours-text,inherit)}
+.bars .v{font-variant-numeric:tabular-nums}
+/* tables */
+.tbl{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:.4em .55em;text-align:center;white-space:nowrap}
+.tbl .l{text-align:left}
+.tbl thead th{font-weight:600}
+.tbl tr.ours td{background:var(--ours-row,#dfe5f5);font-weight:700}
+.tbl tr.sec td{text-align:left;font-style:italic;background:var(--sec-row,rgba(0,0,0,.06))}
+.tbl caption{caption-side:top;text-align:left;font-weight:700;padding-bottom:.4em}
+.no{opacity:.45}
+/* frame strips */
+.strip img{width:100%}
+.qual{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--qual-gap,18px)}
+.qual .view>b{display:block;font-weight:600;margin-bottom:.3em}
+.qual .lab{display:flex;justify-content:space-between;font-size:.8em;opacity:.75;margin:.45em 0 .15em}
+.qual img{width:100%}
+.qual .pred{outline:2px solid var(--pred-frame,#1a3190)}
+.vslot{position:relative}
+.vslot::after{content:"video slot";position:absolute;left:0;bottom:0;background:var(--slot-bg,#000);color:var(--slot-fg,#fff);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px}
+
+/* Shared kit for the remix variants. Every variant combines three sources:
+   sgs-rl page skeleton (thin nav, giant wordmark, Highlights, Summary, Overview bands, numbered steps, Clips),
+   the posters (bold grotesque, black heading bars, colour-on-colour statements, deep-blue statement panel),
+   the MoMA system (stacked colour blocks, white label band with logotype, italic quotes). */
+:root{
+  --k-yellow:#f2cb14; --k-teal:#019eb3; --k-teal-d:#0090a3; --k-salmon:#f8a192; --k-green:#47b07d; --k-pink:#eb6798; --k-sky:#82bde5;
+  --c-blue:#1e567e; --c-magenta:#c80150; --c-azure:#0f6fc6; --c-orange:#f5a623; --c-cyan:#19b5ee;
+  --m-red:#f04e23; --m-yellow:#f8cc1b; --m-blue:#1b9fd8; --m-orange:#f7941d; --m-pink:#ee4c9b; --m-green:#00a65e; --m-peach:#f9c1a0; --m-wall:#d8d9da;
+  --ultra:#1a3190;
+  --franklin:"Libre Franklin",Arial,sans-serif; --mona:"Mona Sans",Arial,sans-serif; --monof:"iA Writer Mono S",ui-monospace,monospace;
+  --m:20px; --col:34%; --ink:#111; --rule:#111; --mute:#8b8b8b;
+}
+body{color:var(--ink)}
+b,strong{font-weight:var(--bold,600)}
+/* sgs-rl: thin nav */
+.nav{background:var(--nav-bg,#000);color:var(--nav-fg,#fff);font-size:12px;font-weight:500;display:grid;grid-template-columns:var(--col) 1fr auto;padding:6px var(--m);position:sticky;top:0;z-index:9;letter-spacing:0}
+.nav div{display:flex;gap:26px}.nav a{text-decoration:none}.nav a.on{border-bottom:1px solid currentColor}.nav .dim{opacity:.55}
+/* sgs-rl: giant wordmark with small labels inside the letters */
+.mark{position:relative;font-family:var(--display);font-weight:var(--mark-w,800);font-size:var(--mark,240px);letter-spacing:-.07em;line-height:.8;white-space:nowrap}
+.mark i{font-style:normal;position:relative;display:inline-block}
+.mark span{position:absolute;left:.07em;top:calc(100% + 2px);font-family:var(--text);font-size:13px;font-weight:600;letter-spacing:0;line-height:1;color:var(--mark-label,var(--accent))}
+.who{display:flex;gap:26px;font-size:13px;font-weight:500;margin-top:14px}
+.aff{font-size:12px;opacity:.6;margin-top:8px}
+.lk{display:flex;gap:22px;font-size:13px;font-weight:500;margin-top:20px}.lk span{opacity:.55}
+/* Highlights viewer: the supplement's multi-view layout (three cameras, the latent of the wrist frame, its prediction), small panes in sync */
+.viewer{min-width:0}
+.vw-head,.vw-foot{display:flex;justify-content:space-between;gap:20px;font-size:12.5px;font-weight:500}
+.vw-head{border-top:1px solid currentColor;border-bottom:1px solid currentColor;padding:6px 0;margin-bottom:10px;font-size:14px}
+.vw-head b{margin-right:8px}
+.vw-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--vw-gap,8px)}
+.vw-grid figure{min-width:0}
+.vw-grid img{width:100%;aspect-ratio:1;object-fit:cover}
+.vw-grid figcaption{font-family:var(--monof);font-size:11px;letter-spacing:0;line-height:1.3;margin-top:5px;opacity:.85}
+.vw-grid .pred img{outline:2px solid var(--pred-frame,#1a3190);outline-offset:-2px}
+.vw-grid .pred figcaption{color:var(--pred-cap,var(--pred-frame,#1a3190));opacity:1}
+.vw-time{position:relative;margin-top:14px}
+.vw-time img{width:100%;filter:grayscale(1) contrast(.75);opacity:.8}
+.vw-time i{position:absolute;top:0;bottom:0;left:calc(4/11*100%);width:calc(1/11*100% - 2px);outline:3px solid var(--vw-mark,currentColor);outline-offset:1px}
+.vw-foot{margin-top:9px;opacity:.8}
+.rrnote{font-size:12.5px;font-weight:500;opacity:.75;grid-column:1/-1}
+/* sgs-rl: Highlights index */
+.hgrp{border-bottom:1px solid currentColor;display:flex;justify-content:space-between;font-size:13px;font-weight:500;padding-bottom:4px;margin-top:20px}
+.items{font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-weight:500}
+.items span{opacity:.5}.items .on{opacity:1}.items .on::before{content:"";display:inline-block;width:7px;height:7px;background:var(--dot,var(--acc,#000));margin-right:6px}
+/* sgs-rl: numbered step between hairlines */
+.step{display:grid;grid-template-columns:110px 1fr auto;align-items:baseline;font-family:var(--step-font,var(--text));font-size:44px;letter-spacing:-.04em;font-weight:var(--step-w,400);line-height:1.1;padding:6px var(--m);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.step small{font-size:14px;letter-spacing:0;font-weight:500}
+/* posters: black heading bar */
+.bar{background:var(--bar-bg,#000);color:var(--bar-fg,#fff);font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.035em;line-height:1.1;padding:7px var(--m) 9px;display:flex;gap:22px;align-items:baseline}
+.bar small{font-family:var(--text);font-size:14px;font-weight:500;letter-spacing:0;opacity:.85;margin-left:auto}
+.bar .no{opacity:.6;font-weight:500;letter-spacing:-.02em}
+/* posters + MoMA: colour block with a colour-on-colour statement */
+.say{font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:.98}
+.say i{font-style:italic}
+.say small,.blk small{display:block;font-family:var(--text);font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-top:12px}
+/* restrained palette: ink, paper, one grey and one accent per variant.
+   A = accent block, K = black block, S = grey block, W = white block with a hairline. */
+.y,.my,.mr{background:var(--acc);color:var(--acc-fg,#000)}
+.t,.mb,.k{background:#000;color:var(--k-fg,#fff)}
+.cb{background:var(--panel,#000);color:var(--panel-fg,#fff)}
+.s,.sk,.mpe,.p,.mp{background:var(--soft,#ececec);color:#000}
+.g,.mg,.mo,.w{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #111}
+.pl{background:transparent;color:inherit;border-top:1px solid var(--rule)}
+.vw-grid.vslot::after{top:0;bottom:auto}
+/* MoMA: label band */
+.lb{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;background:#fff;color:#000;padding:10px 14px 12px;font-family:var(--franklin)}
+.lb b{font-size:32px;font-weight:800;letter-spacing:-.055em;line-height:.86;white-space:nowrap}
+.lb span{font-size:12.5px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.lb.k{background:#000;color:#fff}
+/* CVPR poster: deep-blue statement panel, token icon */
+.tok{display:flex;align-items:center;gap:8px;font-style:italic;font-weight:300;font-size:16px}
+.tok i{width:34px;height:34px;border:2px solid currentColor;display:block}
+.tok i.c{background:currentColor}
+.tok i.n{background:repeating-linear-gradient(45deg,currentColor 0 2px,transparent 2px 8px)}
+.tok .arr{font-style:normal;font-size:24px;margin:0 6px}
+/* figures sit on white plates */
+.plate{background:#fff;color:#111}
+.fig img,.plate img{width:100%}
+.cap{font-size:13px;font-weight:500;line-height:1.35;margin-top:8px;opacity:.8;max-width:64em}
+/* sgs-rl: diff of two recipes */
+.code2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.code2 h4{font-size:22px;font-weight:500;letter-spacing:-.02em;border-top:1px solid var(--rule);padding:8px 0 10px}
+.code2 ol{list-style:none;font:14px/2.05 ui-monospace,Menlo,monospace;counter-reset:l;letter-spacing:0}
+.code2 li{counter-increment:l;padding-left:6px;white-space:pre}
+.code2 li::before{content:counter(l);opacity:.4;font-size:10px;margin-right:16px}
+.code2 li.ch{background:var(--diff-bg,#e6eaf7);box-shadow:inset 3px 0 0 var(--accent)}
+.code2 .cm{opacity:.5}
+/* overview band: label left, statement right, thumbnails */
+.band{padding:8px var(--m) 20px}
+.band .head{display:grid;grid-template-columns:var(--col) 1fr}
+.band .lab{font-family:var(--display);font-size:34px;font-weight:var(--lab-w,800);letter-spacing:-.04em;line-height:1.05}
+.band .txt{font-size:30px;line-height:1.16;letter-spacing:-.025em;max-width:29em}
+.band .th{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:20px}
+.band figure{font-size:12px;font-weight:500}
+.band figure img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:6px}
+.band.one .head figure{width:262px;margin-top:14px}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.thumbs figure{font-size:12px;font-weight:600}
+.thumbs img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:4px}
+pre{font:13px/1.65 ui-monospace,Menlo,monospace;white-space:pre-wrap;letter-spacing:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.g32{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:start}
+
+/* Working rollout viewer: five synced panes in the layout of the supplement's real-robot figure. Tabs pick the rollout, the strip scrubs time. */
+.viewer{min-width:0}
+.vw-head{display:flex;justify-content:space-between;gap:20px;font-size:14px;font-weight:600;border-top:1px solid currentColor;border-bottom:1px solid currentColor;padding:6px 0;margin-bottom:10px}
+.vw-head b{margin-right:8px}
+.vw-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--vw-gap,8px)}
+.vw-grid figure{min-width:0}
+.vw-pane{aspect-ratio:1;background-size:1100% 100%;background-repeat:no-repeat;background-color:#222}
+.vw-grid figcaption{font-family:var(--monof);font-size:11px;font-weight:400;letter-spacing:0;line-height:1.3;margin-top:5px;opacity:.85}
+.vw-grid .pred .vw-pane{outline:2px solid var(--pred-frame,#1a3190);outline-offset:-2px}
+.vw-grid .pred figcaption{color:var(--pred-cap,var(--pred-frame,#1a3190));opacity:1}
+.vw-ctl{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:12px}
+.vw-ctl button{font:inherit;font-size:12.5px;font-weight:700;background:none;color:inherit;border:1.5px solid currentColor;padding:5px 10px;cursor:pointer;min-width:5.2em}
+.vw-ctl button:hover,.vw-ctl button:focus-visible{background:var(--vw-on-bg,#000);color:var(--vw-on-fg,#fff);border-color:var(--vw-on-bg,#000)}
+.vw-time{position:relative;display:block;height:38px;background-size:100% 100%;filter:grayscale(1) contrast(.8);cursor:pointer}
+.vw-time i{position:absolute;top:0;bottom:0;width:calc(100%/11);left:0;outline:3px solid var(--vw-mark,#000);outline-offset:-1px;backdrop-filter:grayscale(0)}
+.vw-count{font-family:var(--monof);font-size:12px;font-weight:400;white-space:nowrap}
+.vw-note{font-size:12.5px;font-weight:500;opacity:.75;margin-top:8px}
+.vtabs{display:flex;flex-direction:column}
+.vtabs button{display:grid;grid-template-columns:2.2em 1fr auto;gap:6px;align-items:baseline;text-align:left;font:inherit;font-size:14px;font-weight:600;line-height:1.2;background:none;color:inherit;border:0;border-top:1px solid var(--vt-rule,currentColor);padding:8px 8px;cursor:pointer}
+.vtabs button:last-child{border-bottom:1px solid var(--vt-rule,currentColor)}
+.vtabs button span:first-child,.vtabs button span:last-child{font-family:var(--monof);font-size:12px;font-weight:400}
+.vtabs button[aria-pressed="true"]{background:var(--vw-on-bg,#000);color:var(--vw-on-fg,#fff)}
+.vtabs button:hover{text-decoration:underline}
+.vtabs button:focus-visible,.vw-ctl button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.vtabs.row{flex-direction:row}
+.vtabs.row button{flex:1;border:1px solid var(--vt-rule,currentColor);border-left-width:0;grid-template-columns:auto 1fr auto}
+.vtabs.row button:first-child{border-left-width:1px}
+
+/* Pick 3, "Banners". Banners with label bands on a grey wall, set in Libre Franklin. Opens with the core claim and the mechanism,
+   then a working rollout viewer whose task index sits beside it. One accent (--acc), black, white and grey. */
+:root{--display:var(--franklin);--text:var(--franklin);--bold:800;--acc:var(--c-blue);--acc-fg:#fff;--soft:#bcbec1;
+  --bar-base:rgba(0,0,0,.28);--bar-ours:#000;--ours-row:#dce7ee;--sec-row:transparent;--pred-frame:var(--ultra);--diff-bg:#dce7ee;--vw-on-bg:var(--c-blue);--vw-on-fg:#fff}
+.bn .k,.bn .mr{--bar-base:rgba(255,255,255,.4);--bar-ours:#fff}
+body{font-family:var(--text);font-size:16px;line-height:1.28;font-weight:500;letter-spacing:-.012em;background:var(--m-wall)}
+.sh{box-shadow:0 14px 24px rgba(0,0,0,.16)}
+.wall{display:grid;gap:22px;padding:28px 22px 0;align-items:start}
+.wall.first{padding:18px 22px 0}
+.wall.first+.wall{padding-top:20px}
+.bar{margin-top:54px}
+.bn{min-width:0}
+.bn>.c{padding:14px 14px 22px}
+.bn img{width:100%}
+.bn .cover{aspect-ratio:4/3;object-fit:cover}
+.d1{margin-top:44px}
+.s40{font-size:40px}.s34{font-size:34px}.s28{font-size:28px}.s22{font-size:22px}
+.c p.tx{font-size:15.5px;font-weight:600;line-height:1.24;margin-top:12px}
+.kk{font-weight:800;font-size:15px;letter-spacing:-.01em;margin-bottom:14px}
+/* opening: claim on a white sheet, mechanism on an accent banner */
+.open{grid-template-columns:1fr 330px;align-items:stretch}
+.sheet{background:#fff;display:grid;grid-template-columns:auto 1fr;gap:8px 56px;padding:18px 26px 20px}
+.mark{--mark:190px;height:158px;margin-left:-8px}
+/* Wordmark animation. D and P flip through random characters and land on D and P when the C is denoised. The C is the real
+   glyph under grid-wise binary noise, replayed backward, so the animation ends exactly on the plain logo. Click the logo to replay. */
+#dpc-mark{cursor:pointer}
+#mk-c{padding:.06em .09em .06em 0;margin:-.06em -.09em -.06em 0}
+#mk-grid{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .28s linear}
+.sheet .id{grid-column:1;align-self:end}
+.sheet .id h2{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.04}
+.sheet .id h2 em{display:block;font-style:normal;font-weight:500;font-size:.76em;letter-spacing:-.03em;margin-top:4px}
+.sheet .who{flex-wrap:wrap;gap:3px 14px;font-weight:600;margin-top:10px;max-width:450px}
+.sheet .affs{display:flex;gap:14px;font-size:12.5px;font-weight:500;opacity:.65;margin-top:6px}
+.sheet .who sup,.sheet .affs sup{font-size:.72em;margin-left:1px;margin-right:1px}
+.sheet .lk{gap:16px;font-weight:700;margin-top:10px}
+.claim{grid-column:2;grid-row:1/3;align-self:center}
+.claim h1{font-size:47px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.claim p{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.16;max-width:24em}
+.motiv{grid-template-columns:1.4fr 1fr 1fr;align-items:start}
+.motiv .sheet{display:block;padding:24px 30px 28px}
+.motiv h3{font-size:40px;font-weight:800;letter-spacing:-.045em;line-height:1.02}
+.mech{display:flex;flex-direction:column}
+.mech .c{flex:1;padding:16px 16px 26px}
+.mech .tok{margin:4px 0 22px;font-style:normal}
+.mech .tok i{width:36px;height:36px}
+.idx{background:#fff;padding:0 0 4px}
+.plate .in{padding:26px 30px}
+.split{display:grid;grid-template-columns:1fr 300px}
+.stp{background:#fff}.stp img{width:100%}
+.stp .hd{display:flex;gap:14px;align-items:center;font-size:27px;font-weight:800;letter-spacing:-.04em;border-bottom:2px solid #000;padding:10px 26px}
+.stp .hd b{background:#000;color:#fff;font-size:15px;letter-spacing:0;padding:4px 7px}
+.stp .in{padding:20px 26px 30px}
+.lead{font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:500;max-width:50em;margin-bottom:20px}
+.code2 h4{font-weight:800}
+.n{font-size:84px;font-weight:800;letter-spacing:-.065em;line-height:.86}
+.n small{display:inline;font-size:.3em;letter-spacing:-.02em;margin-left:2px}
+.bars{font-size:14px;font-weight:700;margin-top:14px;--bar-label:6.4em;--bar-h:.95em}
+.bars h4,.bars .unit{display:none}
+.bars .row{gap:.45em;grid-template-columns:var(--bar-label) 1fr 2.6em}
+.bars .n{font-size:14px;letter-spacing:-.01em;line-height:1.2;font-weight:700}
+.bars .ours .n,.bars .ours .v{font-weight:800}
+.tbl{font-size:14px;font-weight:500}
+.tbl thead th{border-bottom:2px solid #000;font-weight:800}
+.tbl tbody tr+tr td{border-top:1px solid rgba(0,0,0,.2)}
+.tbl tr.sec td{font-style:normal;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tbl caption{font-weight:800;font-size:22px;letter-spacing:-.04em}
+.t3 .tbl{font-size:13px}.t3 .tbl th,.t3 .tbl td{padding:.42em .25em}
+.qual{font-size:13px;font-weight:700}
+pre{color:#fff}
+/* Text blocks sit on the left and the figure, table or viewer on the right, as in the blue-rail layout. Done with order, so the markup keeps its reading order. */
+.open{grid-template-columns:330px 1fr}
+.open>.bn{order:-1}
+.split{grid-template-columns:300px 1fr}
+.split>.c{order:-1}
+.tl>:first-child{order:2}
+/* Wide monitors: the content stays in one centred column of at most --maxw; the black bars still run edge to edge. */
+:root{--maxw:1480px;--gut:max(22px,calc((100% - var(--maxw))/2 + 22px))}
+.wall{max-width:var(--maxw);margin-left:auto;margin-right:auto}
+.bar,.bleed{padding-left:var(--gut);padding-right:var(--gut)}

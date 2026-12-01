@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPC: Denoising Predictive Coding</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="wall first">
+  <div class="sheet sh">
+    <div class="mark" id="dpc-mark" title="Replay"><i id="mk-d">D</i><i id="mk-p">P</i><i id="mk-c">C</i></div>
+    <div class="id">
+      <h2>Denoising Predictive Coding<em>End-to-End Generative World Models</em></h2>
+      <div class="who"><span>Dongwon Kim<sup>1</sup></span><span>Yeho Gwon<sup>2</sup></span><span>Gawon Seo<sup>2</sup></span><span>Ying Wang<sup>3</sup></span><span>Gaoyue Zhou<sup>3</sup></span><span>Jeany Son<sup>2</sup></span><span>Suha Kwak<sup>2</sup></span></div>
+      <div class="affs"><span><sup>1</sup>KAIST</span><span><sup>2</sup>POSTECH</span><span><sup>3</sup>NYU</span></div>
+      <div class="lk"><a href="#">Paper <span>(soon)</span></a><a href="#">arXiv <span>(soon)</span></a><a href="#">Code <span>(soon)</span></a></div>
+    </div>
+    <div class="claim">
+      <p>DPC trains the encoder of a generative video world model by predictive coding with the denoising loss itself.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wall open" id="rollouts">
+  <div class="plate sh" style="padding:16px 18px 14px"><div class="viewer" data-viewer>
+<div class="vw-head"><span><b data-vw-no>01</b><span data-vw-title>Put the bananas in the green bin</span></span><span>Franka FR3 · DPC-WAM</span></div>
+<div class="vw-grid">
+<figure><div class="vw-pane" data-kind="extl" role="img" aria-label="Exterior camera, left"></div><figcaption>exterior (left)</figcaption></figure>
+<figure><div class="vw-pane" data-kind="extr" role="img" aria-label="Exterior camera, right"></div><figcaption>exterior (right)</figcaption></figure>
+<figure><div class="vw-pane" data-kind="wrist" role="img" aria-label="Wrist camera"></div><figcaption>wrist</figcaption></figure>
+<figure><div class="vw-pane" data-kind="lat" role="img" aria-label="Latent of the wrist frame, shown by PCA"></div><figcaption>latent of wrist frame</figcaption></figure>
+<figure class="pred"><div class="vw-pane" data-kind="pred" role="img" aria-label="Latent predicted 2.1 seconds earlier, shown by PCA"></div><figcaption>predicted 2.1 s earlier</figcaption></figure>
+</div>
+<div class="vw-ctl"><button type="button" id="vw-play" data-vw-play>Pause</button><span class="vw-time" data-vw-time><i></i></span><span class="vw-count" data-vw-count>1 / 11</span></div>
+<p class="vw-note">Frames of one successful rollout per task. The last two panes show the latent of the wrist frame and the latent DPC-WAM predicted for that timestep 2.1 s earlier.</p>
+</div>
+</div>
+  <div class="bn sh"><div class="c k say s28">Real-robot rollouts<small>Pick a task. Three cameras and the predicted latent play in sync.</small></div><div class="idx"><div class="vtabs"><button type="button" id="vt-banana" data-task="banana" data-title="Put the bananas in the green bin" aria-pressed="true"><span>01</span><span>Bananas to a bin</span><span>10/10</span></button>
+<button type="button" id="vt-cubes" data-task="cubes" data-title="Stack the Rubik's cubes" aria-pressed="false"><span>02</span><span>Stack cubes</span><span>10/10</span></button>
+<button type="button" id="vt-empty" data-task="empty" data-title="Pour the contents of the green box onto the table" aria-pressed="false"><span>03</span><span>Empty a bin</span><span>9/10</span></button>
+<button type="button" id="vt-drivers" data-task="drivers" data-title="Put the screwdrivers in the blue cup" aria-pressed="false"><span>04</span><span>Screwdrivers to a cup</span><span>5/10</span></button>
+<button type="button" id="vt-tape" data-task="tape" data-title="Hang the black tape on the tripod" aria-pressed="false"><span>05</span><span>Hang a tape</span><span>7/10</span></button>
+</div></div><div class="lb"><b>DPC WAM</b><span>Franka FR3<br>Five tasks</span></div></div>
+</div>
+
+<div class="bar" id="settings">Three settings, one framework</div>
+<div class="wall g4">
+  <div class="bn sh"><div class="c mr say s28">End-to-end training improves over a frozen encoder.<small>Predicting a distribution improves over regressing a single future.</small></div><img class="cover" src="assets/img/waymo.jpg" alt="Waymo"><div class="lb"><b>DPC</b><span>Forecasting<br>Waymo</span></div></div>
+  <div class="bn sh d1"><div class="c k say s28">A lower trajectory error than a frozen encoder or a deterministic predictor.</div><img class="cover" src="assets/img/recon.jpg" alt="RECON"><div class="lb"><b>DPC</b><span>Planning<br>RECON</span></div></div>
+  <div class="bn sh"><div class="c mp say s28">Comparable to recent VLAs and WAMs with 1.5B parameters.<small>Trained from scratch on 4,500 hours of robot data.</small></div><img class="cover" src="assets/img/robocasa.jpg" alt="RoboCasa"><div class="lb k"><b>DPC WAM</b><span>Manipulation<br>RoboCasa-365, RoboTwin, RoboLab</span></div></div>
+  <div class="bn sh d1"><div class="c w say s28"><i>82% of 50 rollouts succeed on a real robot.</i><small>Against 72% and 64% for the baselines.</small></div><img class="cover" src="assets/img/real_stack.jpg" alt="Real robot"><div class="lb k"><b>DPC WAM</b><span>Real world<br>Franka FR3</span></div></div>
+</div>
+
+<div class="bar" id="motivation">Motivation</div>
+<div class="wall motiv">
+  <div class="sheet sh"><p class="kk">Our position</p><h3>A world model should be stochastic, and its representation should be learned end to end with the dynamics.</h3></div>
+  <div class="bn sh"><div class="c mr"><p class="say s28">Stochastic</p><p class="tx">Predicting a distribution over futures improves over regressing a single future: 18.15 vs 15.48 AP<sub>L</sub>(16) on Waymo, both with a frozen encoder.</p></div></div>
+  <div class="bn sh"><div class="c k"><p class="say s28">End to end</p><p class="tx">Training the encoder with the dynamics improves over a frozen tokenizer: 17.17 vs 15.48 AP<sub>L</sub>(16), both deterministic. DPC does both and reaches 19.87.</p></div></div>
+</div>
+
+<div class="bar" id="method">Method <small>same teacher-forcing recipe, same sampler, no new loss</small></div>
+<div class="wall">
+  <div class="stp sh"><div class="hd"><b>01</b>The change to teacher forcing</div><div class="in"><p class="lead">DPC is <b>teacher-forcing diffusion with a trainable encoder</b>. It changes only <b>where the denoising gradient reaches the encoder</b>, not what the denoiser predicts.</p><div class="code2">
+<div><h4>Teacher forcing</h4><ol>
+<li>z  ← E(frames)                      <span class="cm">frozen tokenizer</span></li>
+<li>z<sup>τ</sup> ← (1 − τ) z + τ ε</li>
+<li>ẑ  ← denoiser(clean: z, noisy: z<sup>τ</sup>)</li>
+<li>loss ← ‖ v(ẑ) − (ε − z) ‖²</li>
+<li>update denoiser</li></ol></div>
+<div><h4>Teacher forcing with DPC</h4><ol>
+<li class="ch">z  ← E<sub>θ</sub>(frames)                     <span class="cm">trainable encoder</span></li>
+<li class="ch">z<sup>τ</sup> ← (1 − τ) sg(z) + τ ε             <span class="cm">stop-gradient at the noisy input</span></li>
+<li>ẑ  ← denoiser(clean: z, noisy: z<sup>τ</sup>)</li>
+<li class="ch">loss ← ‖ v(ẑ) − (ε − sg(z)) ‖²</li>
+<li class="ch">update denoiser and encoder</li></ol></div>
+</div>
+</div></div>
+  <div class="stp sh split"><div><div class="hd"><b>02</b>Two streams, one forward pass</div><div class="in"><img src="assets/fig/overall.svg" alt="Overview of DPC"></div></div>
+    <div class="c mr" style="padding:16px 16px 24px"><p class="say s34">Context-only gradient</p><div class="tok" style="font-style:normal;margin:16px 0 4px"><i class="c"></i><i class="c"></i><i class="c"></i><span class="arr">→</span><i class="n"></i></div><p class="tx">We stop the gradient at the noisy input, so the loss on a frame reaches the encoder only through the clean context of earlier frames.</p><p class="tx">A skip head denoises the latent several frames ahead, which adds a direct long-horizon target.</p></div></div>
+  <div class="stp sh split"><div><div class="hd"><b>03</b>One framework, three settings</div><div class="in g2"><img src="assets/fig/framework_cases.svg" alt="Forecasting, action-conditioned and World-Action Model"><p class="lead">Forecasting, action-conditioned world models and World-Action Models differ only by <b>whether action tokens are included in the input and output</b>.</p></div></div>
+    <div class="c k say s34" style="padding:16px 16px 24px">One world model, both stochastic and trained end to end.</div></div>
+</div>
+
+<div class="bar" id="results">Results</div>
+<div class="wall tl" style="grid-template-columns:1fr 1.25fr">
+  <div class="plate sh"><div class="in"><table class="tbl" id="tbl-fc">
+<thead>
+<tr><th rowspan="2" class="l">Method</th><th rowspan="2">Sto.</th><th rowspan="2">e2e</th><th colspan="2" class="grp">Waymo</th><th colspan="2" class="grp">RECON</th></tr>
+<tr><th>AP<sub>L</sub>(16) ↑</th><th>AP<sub>L</sub>(Oracle) ↑</th><th>ATE ↓</th><th>RPE ↓</th></tr>
+</thead>
+<tbody>
+<tr class="base"><td class="l">FlowWM†</td><td>✓</td><td class="no">✗</td><td>17.72</td><td>56.91</td><td>–</td><td>–</td></tr>
+<tr class="base last"><td class="l">NWM†</td><td>✓</td><td class="no">✗</td><td>–</td><td>–</td><td>1.247</td><td>0.350</td></tr>
+<tr><td class="l">Frozen, det.</td><td class="no">✗</td><td class="no">✗</td><td>15.48</td><td>56.91</td><td>1.255</td><td>0.352</td></tr>
+<tr><td class="l">End-to-end, det.</td><td class="no">✗</td><td>✓</td><td>17.17</td><td>57.02</td><td>1.211</td><td>0.347</td></tr>
+<tr><td class="l">Frozen, sto.</td><td>✓</td><td class="no">✗</td><td>18.15</td><td>56.91</td><td>1.257</td><td>0.351</td></tr>
+<tr class="ours"><td class="l">DPC</td><td>✓</td><td>✓</td><td>19.87</td><td>57.98</td><td>1.164</td><td>0.340</td></tr>
+</tbody>
+</table>
+<p class="cap">AP<sub>L</sub>: AP of large objects that a Plain-DETR head detects in the 12 future frames forecast from 4 context frames. ATE and RPE of the planned trajectory, CEM planner and protocol of NWM. †Our reproduction.</p></div><div class="lb"><b>DPC</b><span>Forecasting on Waymo<br>Planning on RECON</span></div></div>
+  <div class="g2" style="gap:26px"><div class="bn sh"><div class="c mr"><p class="n">19.87</p><p class="tx">AP<sub>L</sub>(16) on Waymo. 18.15 with a frozen encoder, 17.17 with a deterministic predictor.</p></div></div>
+    <div class="bn sh d1"><div class="c k"><p class="n">1.164</p><p class="tx">ATE on RECON. 1.257 with a frozen encoder, 1.211 with a deterministic predictor.</p></div></div></div>
+</div>
+<div class="wall g4">
+  <div class="bn sh"><div class="c mr"><p class="say s22">Real robot</p><p class="n" style="margin-top:24px">82<small>%</small></p><div class="bars"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:64"></i></span><span class="v">64</span></div><div class="row"><span class="n">Cosmos3-Edge</span><span class="track"><i style="--v:72"></i></span><span class="v">72</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:82"></i></span><span class="v">82</span></div></div></div><div class="lb"><b>DPC WAM</b><span>50 rollouts<br>Five tasks</span></div></div>
+  <div class="bn sh d1"><div class="c mp"><p class="say s22">RoboCasa-365</p><p class="n" style="margin-top:24px">47.6</p><div class="bars"><div class="row"><span class="n">GR00T N1.5</span><span class="track"><i style="--v:23.9"></i></span><span class="v">23.9</span></div><div class="row"><span class="n">RLDX-1</span><span class="track"><i style="--v:36"></i></span><span class="v">36.0</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:47.6"></i></span><span class="v">47.6</span></div></div></div><div class="lb"><b>DPC WAM</b><span>Success rate (%)<br>Total</span></div></div>
+  <div class="bn sh"><div class="c k"><p class="say s22">RoboTwin 2.0</p><p class="n" style="margin-top:24px">92.9</p><div class="bars"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:82.7"></i></span><span class="v">82.7</span></div><div class="row"><span class="n">OpenWAM</span><span class="track"><i style="--v:93.7"></i></span><span class="v">93.7</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:92.9"></i></span><span class="v">92.9</span></div></div></div><div class="lb"><b>DPC WAM</b><span>Full fine-tuning<br>Clean scenes</span></div></div>
+  <div class="bn sh d1"><div class="c w"><p class="say s22">RoboLab</p><p class="n" style="margin-top:24px">20.0</p><div class="bars"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:13.5"></i></span><span class="v">13.5</span></div><div class="row"><span class="n">DreamZero</span><span class="track"><i style="--v:14.1"></i></span><span class="v">14.1</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:20"></i></span><span class="v">20.0</span></div></div></div><div class="lb"><b>DPC WAM</b><span>Success rate (%)<br>Complex tasks</span></div></div>
+</div>
+<div class="wall"><div class="plate sh"><div class="in g3 t3"><table class="tbl" id="tbl-rc">
+<caption>RoboCasa-365</caption>
+<thead><tr><th class="l">Model</th><th>Param</th><th>Total</th><th>Atomic</th><th>Comp.-S</th><th>Comp.-U</th></tr></thead>
+<tbody>
+<tr class="sec"><td colspan="6">VLA</td></tr>
+<tr><td class="l">RLDX-1</td><td>6.9B</td><td>36.0</td><td>67.6</td><td>27.9</td><td>8.5</td></tr>
+<tr><td class="l">Xiaomi-Robotics-1</td><td>5.1B</td><td>57.4</td><td>80.2</td><td>57.1</td><td>32.1</td></tr>
+<tr class="sec"><td colspan="6">WAM</td></tr>
+<tr><td class="l">ABot-M0.5</td><td>5B</td><td>40.3</td><td>75.6</td><td>37.7</td><td>3.3</td></tr>
+<tr><td class="l">PatchWAM</td><td>4B</td><td>47.6</td><td>78.7</td><td>46.4</td><td>13.8</td></tr>
+<tr><td class="l">ProWAM</td><td>5B</td><td>48.1</td><td>76.0</td><td>46.5</td><td>18.2</td></tr>
+<tr class="ours"><td class="l">DPC-WAM</td><td>1.5B</td><td>47.6</td><td>82.8</td><td>45.4</td><td>10.4</td></tr>
+</tbody>
+</table>
+<table class="tbl" id="tbl-rt">
+<caption>RoboTwin</caption>
+<thead><tr><th class="l">Model</th><th>Param</th><th>C→C</th><th>C→R</th><th>Full-C</th><th>Full-R</th></tr></thead>
+<tbody>
+<tr class="sec"><td colspan="6">VLA</td></tr>
+<tr><td class="l">π<sub>0</sub></td><td>3.3B</td><td>46.4</td><td>16.3</td><td>65.9</td><td>58.4</td></tr>
+<tr><td class="l">π<sub>0.5</sub></td><td>3.3B</td><td>70.7</td><td>46.0</td><td>82.7</td><td>76.8</td></tr>
+<tr class="sec"><td colspan="6">WAM</td></tr>
+<tr><td class="l">OpenWAM</td><td>7B</td><td>89.4</td><td>48.7</td><td>93.7</td><td>93.5</td></tr>
+<tr><td class="l">Motus</td><td>8B</td><td>–</td><td>–</td><td>88.7</td><td>87.0</td></tr>
+<tr><td class="l">Lingbot-VA</td><td>5.3B</td><td>–</td><td>–</td><td>92.9</td><td>91.6</td></tr>
+<tr class="ours"><td class="l">DPC-WAM</td><td>1.5B</td><td>88.3</td><td>46.3</td><td>92.9</td><td>92.0</td></tr>
+</tbody>
+</table>
+<table class="tbl" id="tbl-rl">
+<caption>RoboLab</caption>
+<thead><tr><th class="l">Model</th><th>Param</th><th>Total</th><th>Easy</th><th>Moderate</th><th>Complex</th></tr></thead>
+<tbody>
+<tr class="sec"><td colspan="6">VLA</td></tr>
+<tr><td class="l">π<sub>0</sub>-FAST</td><td>3B</td><td>15.5</td><td>20.2</td><td>13.3</td><td>2.9</td></tr>
+<tr><td class="l">π<sub>0.5</sub></td><td>3.3B</td><td>28.0</td><td>29.7</td><td>31.5</td><td>13.5</td></tr>
+<tr><td class="l">GR00T N1.6</td><td>3.3B</td><td>7.2</td><td>8.8</td><td>7.9</td><td>0.0</td></tr>
+<tr class="sec"><td colspan="6">WAM</td></tr>
+<tr><td class="l">DreamZero</td><td>14B</td><td>25.7</td><td>26.1</td><td>30.0</td><td>14.1</td></tr>
+<tr><td class="l">Cosmos3-Edge</td><td>3.9B</td><td>22.9</td><td>25.6</td><td>23.3</td><td>11.8</td></tr>
+<tr class="ours"><td class="l">DPC-WAM</td><td>1.5B</td><td>24.7</td><td>22.8</td><td>29.7</td><td>20.0</td></tr>
+</tbody>
+</table>
+</div><div class="lb k"><b>DPC WAM</b><span>The smallest model in every comparison<br>No pretrained multimodal LLM or video generator</span></div></div></div>
+<div class="wall tl" style="grid-template-columns:1fr 1.2fr">
+  <div class="plate sh"><div class="in"><img src="assets/fig/rc_ablation.svg" alt="Design choices of DPC-WAM on RoboCasa"></div><div class="lb"><b>DPC</b><span>Ablation<br>RoboCasa</span></div></div>
+  <div style="display:grid;gap:26px"><div class="bn sh"><div class="c mr"><p class="say s34">Predictive coding prevents collapse.</p><p class="tx">Without it, the success rate falls to 44.1% and the channel std to 0.15. SIGReg spreads the latent evenly, at the lowest success rate among our variants, 38.6%.</p></div></div>
+    <div class="plate sh"><div class="in" style="padding:18px 20px"><img src="assets/fig/action_probe.svg" alt="Action probing on DROID"><p class="cap">An action probe recovers end-effector positions with an average error of 3.01 cm from DPC features, against 3.59 cm from DINOv3 features.</p></div></div>
+    <div class="plate sh"><div class="in" style="padding:18px 20px"><img src="assets/fig/real_robot.svg" alt="Real-robot success rate per task and overall"></div><div class="lb"><b>DPC WAM</b><span>Real robot<br>Franka FR3, 10 rollouts per task</span></div></div></div>
+</div>
+
+<div class="bar" id="futures">Imagined futures <small>held-out AgiBot clip, three views</small></div>
+<div class="wall"><div class="plate sh split"><div class="in"><div class="qual">
+<div class="view"><b>Head camera</b>
+<div class="lab"><span>Real</span><span>obs. · t+1 · t+2 · t+3 · t+4</span></div><img src="assets/img/q_c1_head_gt.jpg" alt="Real frames, head camera">
+<div class="lab"><span>PCA of predicted latents</span></div><img class="pred" src="assets/img/q_c1_head_pcapred.jpg" alt="PCA of predicted latents, head camera">
+<div class="lab"><span>Decoded prediction</span></div><img class="pred" src="assets/img/q_c1_head_dec.jpg" alt="Decoded predicted latents, head camera"></div>
+<div class="view"><b>Left wrist</b>
+<div class="lab"><span>Real</span><span>obs. · t+1 · t+2 · t+3 · t+4</span></div><img src="assets/img/q_c1_left_gt.jpg" alt="Real frames, left wrist camera">
+<div class="lab"><span>PCA of predicted latents</span></div><img class="pred" src="assets/img/q_c1_left_pcapred.jpg" alt="PCA of predicted latents, left wrist camera">
+<div class="lab"><span>Decoded prediction</span></div><img class="pred" src="assets/img/q_c1_left_dec.jpg" alt="Decoded predicted latents, left wrist camera"></div>
+<div class="view"><b>Right wrist</b>
+<div class="lab"><span>Real</span><span>obs. · t+1 · t+2 · t+3 · t+4</span></div><img src="assets/img/q_c1_right_gt.jpg" alt="Real frames, right wrist camera">
+<div class="lab"><span>PCA of predicted latents</span></div><img class="pred" src="assets/img/q_c1_right_pcapred.jpg" alt="PCA of predicted latents, right wrist camera">
+<div class="lab"><span>Decoded prediction</span></div><img class="pred" src="assets/img/q_c1_right_dec.jpg" alt="Decoded predicted latents, right wrist camera"></div>
+</div>
+</div><div class="c w" style="padding:16px 16px 24px"><p class="say s34"><i>No pixel loss shapes the encoder or the world model.</i></p><p class="tx">From one observed latent and the recorded actions, DPC-WAM rolls out future latents. A separately trained decoder renders them as video.</p></div></div></div>
+
+<div class="bar" id="bib">BibTeX</div>
+<div class="k bleed" style="padding-top:18px;padding-bottom:24px"><pre>@article{dpc2026,
+  title   = {Denoising Predictive Coding: End-to-End Generative World Models},
+  author  = {Kim, Dongwon and Gwon, Yeho and Seo, Gawon and Wang, Ying and Zhou, Gaoyue and Son, Jeany and Kwak, Suha},
+  journal = {arXiv preprint},
+  year    = {2026}
+}
+</pre></div>
+<footer class="lb bleed" style="padding-top:16px;padding-bottom:20px"><b style="font-size:60px">DPC</b><span>Denoising Predictive Coding</span></footer>
+<script src="js/viewer.js"></script>
+<script src="js/wordmark.js"></script>
+</body>
+</html>
