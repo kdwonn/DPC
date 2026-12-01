@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DPC: Denoising Predictive Coding</title>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/rail.css">
+<link rel="stylesheet" href="css/charts.css">
 </head>
 <body>
+<div class="page">
+<main>
 <div class="wall first">
   <div class="sheet sh">
     <div class="mark" id="dpc-mark" title="Replay"><i id="mk-d">D</i><i id="mk-p">P</i><i id="mk-c">C</i></div>
@@ -17,7 +21,8 @@
       <div class="lk"><a href="#">Paper <span>(soon)</span></a><a href="#">arXiv <span>(soon)</span></a><a href="#">Code <span>(soon)</span></a></div>
     </div>
     <div class="claim">
-      <p>DPC trains the encoder of a generative video world model by predictive coding with the denoising loss itself.</p>
+      <div class="fuse" aria-hidden="true"><span class="w">JEPA<small>a representation learned by predicting the future</small></span><b>+</b><span class="k">Generative model<small>a distribution over futures, by denoising</small></span></div>
+      <p>DPC fuses a JEPA with a generative video world model: its encoder learns by predicting the future, and its predictor is a denoiser.</p>
     </div>
   </div>
 </div>
@@ -152,10 +157,50 @@
 </table>
 </div><div class="lb k"><b>DPC WAM</b><span>The smallest model in every comparison<br>No pretrained multimodal LLM or video generator</span></div></div></div>
 <div class="wall tl" style="grid-template-columns:1fr 1.2fr">
-  <div class="plate sh"><div class="in"><img src="assets/fig/rc_ablation.svg" alt="Design choices of DPC-WAM on RoboCasa"></div><div class="lb"><b>DPC</b><span>Ablation<br>RoboCasa</span></div></div>
+  <div style="display:grid;gap:26px"><div class="plate sh"><div class="in"><div class="abl" data-anim role="img" aria-label="Success rate and channel std of each design choice of DPC-WAM on RoboCasa">
+<div class="abl-head"><span></span><span></span><span class="abl-ax"><em style="--x:0">0</em><em style="--x:20">20</em><em style="--x:40">40</em><em style="--x:60">60</em><em style="--x:80">80</em><u>Success rate (%)</u></span><span class="abl-ax std"><em style="--x:0">0</em><em style="--x:80">1</em><u>Channel std</u></span></div>
+<div class="abl-g base"><span class="abl-gn">Baselines</span><div class="abl-rows">
+<div class="abl-r" style="--i:0"><span class="abl-l">Diffusion Policy</span><span class="abl-t"><i style="--v:15.70"></i><b data-n="15.7" data-d="1">15.7</b></span><span class="abl-s none"></span></div>
+<div class="abl-r" style="--i:1"><span class="abl-l">π<sub>0</sub></span><span class="abl-t"><i style="--v:34.60"></i><b data-n="34.6" data-d="1">34.6</b></span><span class="abl-s none"></span></div>
+<div class="abl-r" style="--i:2"><span class="abl-l">π<sub>0.5</sub></span><span class="abl-t"><i style="--v:39.60"></i><b data-n="39.6" data-d="1">39.6</b></span><span class="abl-s none"></span></div>
+<div class="abl-r" style="--i:3"><span class="abl-l">GR00T N1.5</span><span class="abl-t"><i style="--v:50.70"></i><b data-n="50.7" data-d="1">50.7</b></span><span class="abl-s none"></span></div>
+</div></div>
+<div class="abl-g"><span class="abl-gn">End-to-end</span><div class="abl-rows">
+<div class="abl-r" style="--i:4"><span class="abl-l mono"><b>frz</b><i>+</i><b>det</b><i>+</i>skip<i>+</i><s>PC</s></span><span class="abl-t"><i style="--v:67.00"></i><b data-n="67.0" data-d="1">67.0</b></span><span class="abl-s"><i style="--s:0.3170"></i><b data-n="0.32" data-d="2">0.32</b></span></div>
+<div class="abl-r" style="--i:5"><span class="abl-l mono"><b>frz</b><i>+</i>sto<i>+</i>skip<i>+</i><s>PC</s></span><span class="abl-t"><i style="--v:68.78"></i><b data-n="68.8" data-d="1">68.8</b></span><span class="abl-s"><i style="--s:0.3170"></i><b data-n="0.32" data-d="2">0.32</b></span></div>
+</div></div>
+<div class="abl-g"><span class="abl-gn">Stochastic modeling</span><div class="abl-rows">
+<div class="abl-r" style="--i:6"><span class="abl-l mono">e2e<i>+</i><b>det</b><i>+</i>skip<i>+</i>PC</span><span class="abl-t"><i style="--v:67.67"></i><b data-n="67.7" data-d="1">67.7</b></span><span class="abl-s"><i style="--s:0.4815"></i><b data-n="0.48" data-d="2">0.48</b></span></div>
+</div></div>
+<div class="abl-g"><span class="abl-gn">Skip head</span><div class="abl-rows">
+<div class="abl-r" style="--i:7"><span class="abl-l mono">e2e<i>+</i>sto<i>+</i><s>skip</s><i>+</i>PC</span><span class="abl-t"><i style="--v:68.11"></i><b data-n="68.1" data-d="1">68.1</b></span><span class="abl-s"><i style="--s:0.4153"></i><b data-n="0.42" data-d="2">0.42</b></span></div>
+</div></div>
+<div class="abl-g"><span class="abl-gn">Predictive coding</span><div class="abl-rows">
+<div class="abl-r" style="--i:8"><span class="abl-l mono">e2e<i>+</i>sto<i>+</i>skip<i>+</i><b>SIGReg</b></span><span class="abl-t"><i style="--v:38.56"></i><b data-n="38.6" data-d="1">38.6</b></span><span class="abl-s"><i style="--s:0.9997"></i><b data-n="1.00" data-d="2">1.00</b></span></div>
+<div class="abl-r" style="--i:9"><span class="abl-l mono">e2e<i>+</i>sto<i>+</i>skip<i>+</i><s>PC</s></span><span class="abl-t"><i style="--v:44.11"></i><b data-n="44.1" data-d="1">44.1</b></span><span class="abl-s"><i style="--s:0.1479"></i><b data-n="0.15" data-d="2">0.15</b></span></div>
+</div></div>
+<div class="abl-g ours"><span class="abl-gn"></span><div class="abl-rows">
+<div class="abl-r" style="--i:10"><span class="abl-l mono">e2e<i>+</i>sto<i>+</i>skip<i>+</i>PC</span><span class="abl-t"><i style="--v:72.22"></i><b data-n="72.2" data-d="1">72.2</b></span><span class="abl-s"><i style="--s:0.5649"></i><b data-n="0.56" data-d="2">0.56</b></span></div>
+</div></div>
+</div>
+<p class="cap">Each row is DPC-WAM with one choice changed: a <b>bold</b> name replaces a component and a <s>struck</s> name removes it. The line marks DPC-WAM. Success rate over the 18 atomic-seen tasks; the baselines are the Atomic-Seen numbers of the public leaderboard.</p></div><div class="lb"><b>DPC</b><span>Ablation<br>RoboCasa</span></div></div>
+    <div class="plate sh"><div class="in clps" style="padding:18px 20px"><p class="clps-h">What collapse looks like</p>
+<div class="clps-r"><span>Input</span><img src="assets/collapse/ep4909_wrist_input.jpg" alt="Wrist-camera frames of a held-out RoboCasa episode"></div>
+<div class="clps-r ours"><span>DPC-WAM</span><img src="assets/collapse/ep4909_wrist_dpc.jpg" alt="PCA of the DPC-WAM encoder latents"></div>
+<div class="clps-r"><span>Without predictive coding</span><img src="assets/collapse/ep4909_wrist_collapsed.jpg" alt="PCA of the encoder latents trained without predictive coding"></div>
+<p class="cap">First three principal components of the encoder latents on a held-out episode, after removing the mean token of each position. With predictive coding the latent follows the object in view. Without it, the structure of the scene is gone.</p></div><div class="lb"><b>DPC WAM</b><span>Encoder latents<br>RoboCasa, wrist camera</span></div></div></div>
   <div style="display:grid;gap:26px"><div class="bn sh"><div class="c mr"><p class="say s34">Predictive coding prevents collapse.</p><p class="tx">Without it, the success rate falls to 44.1% and the channel std to 0.15. SIGReg spreads the latent evenly, at the lowest success rate among our variants, 38.6%.</p></div></div>
     <div class="plate sh"><div class="in" style="padding:18px 20px"><img src="assets/fig/action_probe.svg" alt="Action probing on DROID"><p class="cap">An action probe recovers end-effector positions with an average error of 3.01 cm from DPC features, against 3.59 cm from DINOv3 features.</p></div></div>
-    <div class="plate sh"><div class="in" style="padding:18px 20px"><img src="assets/fig/real_robot.svg" alt="Real-robot success rate per task and overall"></div><div class="lb"><b>DPC WAM</b><span>Real robot<br>Franka FR3, 10 rollouts per task</span></div></div></div>
+    <div class="plate sh"><div class="in" style="padding:18px 20px"><div class="rr" data-anim role="img" aria-label="Real-robot success rate per task, average score and overall success rate">
+<div class="rr-key"><span class="p0"><i></i>π<sub>0.5</sub></span><span class="p1"><i></i>Cosmos3-Edge</span><span class="p2"><i></i>DPC-WAM</span><u>Success rate (%)</u></div><div class="rr-plot">
+<div class="rr-g "><div class="rr-b"><span class="p0" style="--v:90.0;--i:0"><b data-n="90" data-d="0">90</b><i></i></span><span class="p1" style="--v:80.0;--i:1"><b data-n="80" data-d="0">80</b><i></i></span><span class="p2" style="--v:100.0;--i:2"><b data-n="100" data-d="0">100</b><i></i></span></div><span class="rr-n">Bananas</span></div>
+<div class="rr-g "><div class="rr-b"><span class="p0" style="--v:70.0;--i:0"><b data-n="70" data-d="0">70</b><i></i></span><span class="p1" style="--v:80.0;--i:1"><b data-n="80" data-d="0">80</b><i></i></span><span class="p2" style="--v:100.0;--i:2"><b data-n="100" data-d="0">100</b><i></i></span></div><span class="rr-n">Cubes</span></div>
+<div class="rr-g "><div class="rr-b"><span class="p0" style="--v:90.0;--i:0"><b data-n="90" data-d="0">90</b><i></i></span><span class="p1" style="--v:90.0;--i:1"><b data-n="90" data-d="0">90</b><i></i></span><span class="p2" style="--v:90.0;--i:2"><b data-n="90" data-d="0">90</b><i></i></span></div><span class="rr-n">Empty bin</span></div>
+<div class="rr-g "><div class="rr-b"><span class="p0" style="--v:10.0;--i:0"><b data-n="10" data-d="0">10</b><i></i></span><span class="p1" style="--v:50.0;--i:1"><b data-n="50" data-d="0">50</b><i></i></span><span class="p2" style="--v:50.0;--i:2"><b data-n="50" data-d="0">50</b><i></i></span></div><span class="rr-n">Drivers</span></div>
+<div class="rr-g "><div class="rr-b"><span class="p0" style="--v:60.0;--i:0"><b data-n="60" data-d="0">60</b><i></i></span><span class="p1" style="--v:60.0;--i:1"><b data-n="60" data-d="0">60</b><i></i></span><span class="p2" style="--v:70.0;--i:2"><b data-n="70" data-d="0">70</b><i></i></span></div><span class="rr-n">Tape</span></div>
+<div class="rr-g sep"><div class="rr-b"><span class="p0" style="--v:76.9;--i:0"><b data-n="76.9" data-d="1">76.9</b><i></i></span><span class="p1" style="--v:81.0;--i:1"><b data-n="81.0" data-d="1">81.0</b><i></i></span><span class="p2" style="--v:88.9;--i:2"><b data-n="88.9" data-d="1">88.9</b><i></i></span></div><span class="rr-n">Score</span></div>
+<div class="rr-g sep"><div class="rr-b"><span class="p0" style="--v:64.0;--i:0"><b data-n="64" data-d="0">64</b><i></i></span><span class="p1" style="--v:72.0;--i:1"><b data-n="72" data-d="0">72</b><i></i></span><span class="p2" style="--v:82.0;--i:2"><b data-n="82" data-d="0">82</b><i></i></span></div><span class="rr-n">Overall</span></div>
+</div></div></div><div class="lb"><b>DPC WAM</b><span>Real robot<br>Franka FR3, 10 rollouts per task</span></div></div></div>
 </div>
 
 <div class="bar" id="futures">Imagined futures <small>held-out AgiBot clip, three views</small></div>
@@ -184,7 +229,28 @@
 }
 </pre></div>
 <footer class="lb bleed" style="padding-top:16px;padding-bottom:20px"><b style="font-size:60px">DPC</b><span>Denoising Predictive Coding</span></footer>
+</main>
+<aside class="rail" aria-label="On this page">
+  <nav class="toc sh">
+    <p class="toc-h">On this page</p>
+    <a href="#rollouts"><span>01</span>Rollouts</a>
+    <a href="#settings"><span>02</span>Three settings</a>
+    <a href="#motivation"><span>03</span>Motivation</a>
+    <a href="#method"><span>04</span>Method</a>
+    <a href="#results"><span>05</span>Results</a>
+    <a href="#futures"><span>06</span>Imagined futures</a>
+    <a href="#bib"><span>07</span>BibTeX</a>
+  </nav>
+  <div class="rlinks sh">
+    <a href="#" data-soon><b>arXiv</b><span>soon</span></a>
+    <a href="#" data-soon><b>Code</b><span>soon</span></a>
+    <a href="#" data-soon><b>Checkpoints</b><span>soon</span></a>
+  </div>
+</aside>
+</div>
 <script src="js/viewer.js"></script>
 <script src="js/wordmark.js"></script>
+<script src="js/rail.js"></script>
+<script src="js/charts.js"></script>
 </body>
 </html>

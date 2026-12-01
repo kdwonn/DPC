@@ -250,3 +250,8 @@ pre{color:#fff}
 :root{--maxw:1480px;--gut:max(22px,calc((100% - var(--maxw))/2 + 22px))}
 .wall{max-width:var(--maxw);margin-left:auto;margin-right:auto}
 .bar,.bleed{padding-left:var(--gut);padding-right:var(--gut)}
+/* Opening statement: the two lines of world models that DPC joins, then the claim. */
+.fuse{display:flex;align-items:stretch;gap:10px;margin-bottom:16px;max-width:720px}
+.fuse span{flex:1;padding:8px 12px 10px;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.fuse small{display:block;font-size:13px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-top:5px}
+.fuse>b{align-self:center;font-size:30px;font-weight:800;line-height:1}
