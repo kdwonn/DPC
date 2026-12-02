@@ -1,0 +1,20 @@
+/* Action probe examples: three-camera clip in sync with two 3D end-effector views. Reuses .im-tabs, .im-head, .im-ctl, .im-note. */
+.pb{max-width:860px}
+.pb-cams{display:grid;grid-template-columns:repeat(3,1fr);font-size:13px;font-weight:600;margin-bottom:4px}
+.pb video{display:block;width:100%;aspect-ratio:960/180;background:#222}
+.pb-3d{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pb-3d figure{min-width:0;border:1px solid currentColor;background:#fff;color:#111}
+.pb-3d figure.ours{outline:2px solid var(--pred-frame,#1a3190);outline-offset:-2px;border-color:var(--pred-frame,#1a3190)}
+.pb-3d figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 10px 0;font-size:14px;font-weight:700}
+.pb-3d figure.ours figcaption b{color:var(--pred-frame,#1a3190)}
+.pb-3d figcaption span{font-family:var(--monof);font-size:11.5px;font-weight:400;white-space:nowrap}
+.pb-3d canvas{display:block;width:100%;aspect-ratio:3/2;cursor:grab;touch-action:pan-y}
+.pb-3d canvas:active{cursor:grabbing}
+.pb-key{display:flex;flex-wrap:wrap;gap:4px 18px;font-family:var(--monof);font-size:11.5px;margin-top:8px}
+.pb-key i{display:inline-block;width:22px;height:0;border-top:2.5px solid #111;vertical-align:middle;margin-right:6px}
+.pb-key i.a{border-color:#767676}.pb-key i.b{border-color:var(--pred-frame,#1a3190)}
+.pb-key span:last-child{margin-left:auto;opacity:.7}
+.pb-time{position:relative;height:22px;cursor:pointer;background:rgba(0,0,0,.14);touch-action:none}
+.pb-time i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--pred-frame,#1a3190)}
+.pb-time b{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--pb-paper,#fff);opacity:.9}
+@media (max-width:640px){.pb-3d{grid-template-columns:1fr}.pb-key span:last-child{margin-left:0}}
