@@ -48,3 +48,11 @@
 .clps-r.ours span{color:var(--acc)}
 .clps-r img{width:100%;image-rendering:pixelated}
 .clps-r:first-of-type img{image-rendering:auto}
+/* ablation row: the two statements fill the height of the chart plate */
+.ablrow{align-items:stretch}
+.ablrow>.plate{display:flex;flex-direction:column}
+.ablrow>.plate>.in{flex:1}
+.ablsay{display:grid;grid-template-rows:1fr 1fr;gap:22px}
+.ablsay .bn{display:flex}
+.ablsay .bn>.c{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 20px 22px}
+.clps-r{grid-template-columns:9.5em minmax(0,1fr)}
