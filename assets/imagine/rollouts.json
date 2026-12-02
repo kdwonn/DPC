@@ -1,0 +1,34 @@
+[
+ {
+  "id": "oatmeal",
+  "title": "Prepare oatmeal porridge"
+ },
+ {
+  "id": "drawer",
+  "title": "Open the drawer and store items"
+ },
+ {
+  "id": "toys",
+  "title": "Store toys"
+ },
+ {
+  "id": "pot",
+  "title": "Wash the pot and spatula"
+ },
+ {
+  "id": "sandwich",
+  "title": "Make sandwiches with salad dressing"
+ },
+ {
+  "id": "microwave",
+  "title": "Heat the food in the microwave"
+ },
+ {
+  "id": "drawer2",
+  "title": "Open the drawer and store items"
+ },
+ {
+  "id": "basket",
+  "title": "Restock the hanging basket area"
+ }
+]
