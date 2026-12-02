@@ -6,7 +6,7 @@
   var time=v.querySelector('[data-vw-time]'), mark=time.querySelector('i'), count=v.querySelector('[data-vw-count]');
   var play=v.querySelector('[data-vw-play]'), no=v.querySelector('[data-vw-no]'), title=v.querySelector('[data-vw-title]');
   var held=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches), drag=false;
-  function strip(task){ time.style.backgroundImage='url(assets/img/sp_'+task+'_wrist.jpg)'; }
+  function strip(task){ time.style.backgroundImage='url(assets/viewer/'+task+'_strip.jpg)'; }
   function draw(){
     var d=vid.duration||0, t=vid.currentTime||0;
     mark.style.left=(d?t/d*100:0)+'%'; count.textContent=t.toFixed(1)+' / '+d.toFixed(1)+' s';
