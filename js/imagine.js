@@ -14,7 +14,7 @@
   var q=function(s){ return root.querySelector(s); }, qa=function(s){ return [].slice.call(root.querySelectorAll(s)); };
   var panes=qa('.im-pane'), realRow=qa('[data-row=real]'), title=q('[data-im-title]'), count=q('[data-im-count]');
   var play=q('[data-im-play]'), time=q('[data-im-time]'), mix=q('[data-im-mix]'), svg=q('[data-im-robot]');
-  var modes=qa('[data-mode]'), sideAct=q('[data-side=act]'), sideRec=q('[data-side=rec]');
+  var modes=qa('[data-mode]'), sideAct=qa('[data-side=act]'), sideRec=qa('[data-side=rec]');
   var sceneBox=q('[data-im-scenes]'), clipBox=q('[data-im-clips]'), hold=q('[data-im-hold]');
   var mode='act', scene=0, clip=0, arm='R', dir='left', f=0, N=33, cur=null, timer=null, ticks=[], cache={};
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,7 +40,7 @@
     press([].slice.call(sceneBox.children),function(b,i){ return i===scene; });
     press([].slice.call(clipBox.children),function(b,i){ return i===clip; });
     hold.setAttribute('aria-pressed',dir==='hold'?'true':'false');
-    sideAct.hidden=mode!=='act'; sideRec.hidden=mode!=='rec';
+    sideAct.forEach(function(e){ e.hidden=mode!=='act'; }); sideRec.forEach(function(e){ e.hidden=mode!=='rec'; });
     realRow.forEach(function(e){ e.hidden=mode!=='rec'; });
     title.textContent=s.title;
     pre(s.dec,function(){ pre(s.lat,function(){ pre(s.real,function(){
@@ -84,7 +84,7 @@
   function b64(str,Arr){ var bin=atob(str), u=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return new Arr(u.buffer); }
   function build(){
     if(!window.PIPER) return null;
-    var box=svg.getBoundingClientRect(), W=Math.max(240,Math.round(box.width)), H=Math.round(W*0.86), rnd;
+    var box=svg.getBoundingClientRect(), W=Math.max(240,Math.round(box.width)), H=Math.round(W*0.80), rnd;
     try{ rnd=new T.WebGLRenderer({antialias:true,alpha:true}); }catch(e){ return null; }
     rnd.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); rnd.setSize(W,H); svg.appendChild(rnd.domElement);
     var tip=document.createElement('span'); tip.className='im-tip'; tip.hidden=true; svg.appendChild(tip);

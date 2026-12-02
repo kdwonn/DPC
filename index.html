@@ -204,6 +204,7 @@
 <div class="im-modes" role="group" aria-label="Actions"><button type="button" data-mode="act">Pick an action</button><button type="button" data-mode="rec">Recorded actions</button></div>
 <div class="im-head"><span data-im-title></span><span data-im-count></span></div>
 <div class="im-body"><div>
+<div class="im-start" data-side="act"><h4>Start frame</h4><div class="im-modes" data-im-scenes></div></div>
 <div class="im-grid">
 <i></i><b>Head camera</b><b>Left wrist</b><b>Right wrist</b>
 <span data-row="real">Real</span><div class="im-pane" data-row="real" data-kind="real" data-cam="0"></div><div class="im-pane" data-row="real" data-kind="real" data-cam="1"></div><div class="im-pane" data-row="real" data-kind="real" data-cam="2"></div>
@@ -211,15 +212,14 @@
 </div>
 <div class="im-mix"><span>latent (PCA)</span><input type="range" id="im-mix" min="0" max="100" value="55" data-im-mix aria-label="Reveal decoded pixels over the latent"><span>decoded pixels</span></div>
 <div class="im-ctl"><button type="button" data-im-play>Pause</button><div class="im-time" data-im-time title="Scrub"></div></div>
+<p class="im-note">Each rollout starts from one observed frame per camera and runs in latent space; the slider wipes every view between the imagined latent (first three principal components, position mean removed) and its decoded pixels. A picked action moves one gripper 8 to 12 cm along one axis in each 2.1 s window while the other arm holds still, and its 4.3 s are two chained windows, the second starting from the last imagined latent. The 3D model is a pair of AgileX PiPER arms, standing in for the arms of the robot in the video. Rollouts are precomputed with the pretrained DPC-WAM world model and a separately trained decoder.</p>
 </div>
 <div class="im-side">
-<div data-side="act"><h4>Start frame</h4><div class="im-modes" data-im-scenes style="flex-wrap:wrap;margin-bottom:10px"></div>
-<h4>Command an arm</h4><div class="im-robot" data-im-robot role="group" aria-label="Robot arms"></div>
-<p class="im-hint">Click an arrow at a gripper. Drag to turn the view. The model is a pair of AgileX PiPER arms, standing in for the arms of the robot in the video.</p>
+<div data-side="act"><h4>Command an arm</h4><div class="im-robot" data-im-robot role="group" aria-label="Robot arms"></div>
+<p class="im-hint">Click an arrow at a gripper. Drag to turn the view.</p>
 <button type="button" data-im-hold>Hold both arms still</button></div>
 <div data-side="rec" hidden><h4>Held-out clip</h4><div class="im-list" data-im-clips></div></div>
 </div></div>
-<p class="im-note">Each rollout starts from one observed frame per camera and runs in latent space; the slider wipes every view between the imagined latent (first three principal components, position mean removed) and its decoded pixels. A picked action moves one gripper 8 to 12 cm along one axis in each 2.1 s window while the other arm holds still, and its 4.3 s are two chained windows, the second starting from the last imagined latent. Rollouts are precomputed with the pretrained DPC-WAM world model and a separately trained decoder.</p>
 </div>
 </div><div class="c mr" style="padding:16px 16px 24px"><p class="say s34"><i>Same frame, different action, different future.</i></p><p class="tx">DPC-WAM rolls out future latents from one observed latent, under the recorded actions or under actions that were never recorded. No pixel loss shapes the encoder or the world model; a separately trained decoder renders the latents as video.</p></div></div></div>
 
