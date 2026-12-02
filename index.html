@@ -199,42 +199,29 @@
 <p class="im-note">Held-out DROID episodes. The probe sees two frames one second apart and predicts the end-effector positions in between, so each predicted segment covers one second and starts again from the recorded position.</p>
 </div></div><div class="c w" style="padding:16px 16px 24px"><p class="say s28"><i>The learned latent carries more action information than DINOv3.</i></p><p class="tx">An action probe on frozen features recovers end-effector positions with an average error of 3.01 cm from DPC features, against 3.59 cm from DINOv3 features.</p><p class="tx">Below the curve, the same probes play back on held-out robot video. The path read from DPC features stays closer to the recorded end-effector path.</p></div></div></div>
 
-<div class="bar" id="futures">Imagined futures <small>held-out AgiBot clips, three views in sync</small></div>
+<div class="bar" id="futures">Imagined futures <small>held-out AgiBot frames, three views in sync</small></div>
 <div class="wall"><div class="plate sh split"><div class="in"><div class="im" data-im>
-<div class="im-tabs" data-im-tabs role="group" aria-label="Clip"></div>
+<div class="im-modes" role="group" aria-label="Actions"><button type="button" data-mode="act">Pick an action</button><button type="button" data-mode="rec">Recorded actions</button></div>
 <div class="im-head"><span data-im-title></span><span data-im-count></span></div>
+<div class="im-body"><div>
 <div class="im-grid">
 <i></i><b>Head camera</b><b>Left wrist</b><b>Right wrist</b>
-<span class="">Real</span><div class="im-pane real " data-kind="real" data-cam="0"></div><div class="im-pane real " data-kind="real" data-cam="1"></div><div class="im-pane real " data-kind="real" data-cam="2"></div>
-<span class="pr">Predicted latent<br>(PCA)</span><div class="im-pane lat pr" data-kind="lat" data-cam="0"></div><div class="im-pane lat pr" data-kind="lat" data-cam="1"></div><div class="im-pane lat pr" data-kind="lat" data-cam="2"></div>
-<span class="pr">Decoded prediction</span><div class="im-pane dec pr" data-kind="dec" data-cam="0"></div><div class="im-pane dec pr" data-kind="dec" data-cam="1"></div><div class="im-pane dec pr" data-kind="dec" data-cam="2"></div>
+<span data-row="real">Real</span><div class="im-pane" data-row="real" data-kind="real" data-cam="0"></div><div class="im-pane" data-row="real" data-kind="real" data-cam="1"></div><div class="im-pane" data-row="real" data-kind="real" data-cam="2"></div>
+<span class="pr">Imagined:<br>latent | pixels</span><div class="im-pane pr" data-kind="pred" data-cam="0"><i class="l"></i><i class="d"></i><s></s></div><div class="im-pane pr" data-kind="pred" data-cam="1"><i class="l"></i><i class="d"></i><s></s></div><div class="im-pane pr" data-kind="pred" data-cam="2"><i class="l"></i><i class="d"></i><s></s></div>
 </div>
+<div class="im-mix"><span>latent (PCA)</span><input type="range" id="im-mix" min="0" max="100" value="55" data-im-mix aria-label="Reveal decoded pixels over the latent"><span>decoded pixels</span></div>
 <div class="im-ctl"><button type="button" data-im-play>Pause</button><div class="im-time" data-im-time title="Scrub"></div></div>
-<p class="im-note">One observed frame per camera, then 2.1 s predicted in latent space under the recorded actions. The latent row shows the first three principal components with the position mean removed.</p>
 </div>
-</div><div class="c w" style="padding:16px 16px 24px"><p class="say s34"><i>No pixel loss shapes the encoder or the world model.</i></p><p class="tx">From one observed latent and the recorded actions, DPC-WAM rolls out future latents. A separately trained decoder renders them as video.</p></div></div></div>
-
-<div class="bar" id="imagine">Pick an action <small>the world model imagines what follows</small></div>
-<div class="wall"><div class="plate sh split"><div class="in"><div class="im" data-cf>
-<div class="cf-scenes" data-cf-scenes role="group" aria-label="Start frame" style="margin-bottom:14px"></div>
-<div class="im-head"><span data-cf-title></span><span data-cf-count></span></div>
-<div class="cf-top"><div>
-<div class="cf-grid">
-<i></i><b>Head camera</b><b>Left wrist</b><b>Right wrist</b>
-<span>Imagined latent<br>(PCA)</span><div class="im-pane lat pr" data-kind="lat" data-cam="0"></div><div class="im-pane lat pr" data-kind="lat" data-cam="1"></div><div class="im-pane lat pr" data-kind="lat" data-cam="2"></div>
-<span>Decoded</span><div class="im-pane dec pr" data-kind="dec" data-cam="0"></div><div class="im-pane dec pr" data-kind="dec" data-cam="1"></div><div class="im-pane dec pr" data-kind="dec" data-cam="2"></div>
+<div class="im-side">
+<div data-side="act"><h4>Start frame</h4><div class="im-modes" data-im-scenes style="flex-wrap:wrap;margin-bottom:10px"></div>
+<h4>Command an arm</h4><svg class="im-robot" data-im-robot viewBox="0 0 300 250" role="group" aria-label="Robot arms"></svg>
+<p class="im-hint">Click an arrow at a gripper. Axes are the robot base frame, seen from behind the robot.</p>
+<button type="button" data-im-hold>Hold both arms still</button></div>
+<div data-side="rec" hidden><h4>Held-out clip</h4><div class="im-list" data-im-clips></div></div>
+</div></div>
+<p class="im-note">Each rollout starts from one observed frame per camera and runs in latent space; the slider wipes every view between the imagined latent (first three principal components, position mean removed) and its decoded pixels. A picked action moves one gripper 8 to 12 cm along one axis in each 2.1 s window while the other arm holds still, and its 4.3 s are two chained windows, the second starting from the last imagined latent. Rollouts are precomputed with the pretrained DPC-WAM world model and a separately trained decoder.</p>
 </div>
-<div class="im-ctl"><button type="button" data-cf-play>Pause</button><div class="im-time" data-cf-time title="Scrub"></div></div>
-</div>
-<div class="im-pad">
-<div><h4>Arm</h4><div class="seg"><button type="button" data-arm="L">Left arm</button><button type="button" data-arm="R">Right arm</button></div></div>
-<div><h4>Move</h4><div class="dpad"><i></i><button type="button" data-dir="fwd"><b>&uarr;</b>forward</button><i></i><button type="button" data-dir="left"><b>&larr;</b>left</button><button type="button" data-dir="hold" class="hold"><b>&#9632;</b>hold</button><button type="button" data-dir="right"><b>&rarr;</b>right</button><i></i><button type="button" data-dir="back"><b>&darr;</b>back</button><i></i></div></div>
-<div class="zed"><button type="button" data-dir="up"><b>&#8679;</b>up</button><button type="button" data-dir="down"><b>&#8681;</b>down</button></div>
-</div>
-</div>
-<p class="im-note">Every rollout starts from the same observed frame and differs only in the action: one gripper moves 8 to 12 cm along one axis of the robot base frame in each 2.1 s window, the other arm holds still. The 4.3 s shown are two chained windows, the second one starting from the last imagined latent. Rollouts are precomputed with the pretrained DPC-WAM world model and a separately trained decoder.</p>
-</div>
-</div><div class="c mr" style="padding:16px 16px 24px"><p class="say s34"><i>Same frame, different action, different future.</i></p><p class="tx">These actions were never recorded. DPC-WAM imagines each of them in latent space, in all three cameras at once, and the decoder renders the result.</p></div></div></div>
+</div><div class="c mr" style="padding:16px 16px 24px"><p class="say s34"><i>Same frame, different action, different future.</i></p><p class="tx">DPC-WAM rolls out future latents from one observed latent, under the recorded actions or under actions that were never recorded. No pixel loss shapes the encoder or the world model; a separately trained decoder renders the latents as video.</p></div></div></div>
 
 <div class="bar" id="bib">BibTeX</div>
 <div class="k bleed" style="padding-top:18px;padding-bottom:24px"><pre>@article{dpc2026,
@@ -254,8 +241,7 @@
     <a href="#method"><span>03</span>Method</a>
     <a href="#results"><span>04</span>Results</a>
     <a href="#futures"><span>05</span>Imagined futures</a>
-    <a href="#imagine"><span>06</span>Pick an action</a>
-    <a href="#bib"><span>07</span>BibTeX</a>
+    <a href="#bib"><span>06</span>BibTeX</a>
   </nav>
   <div class="rlinks sh">
     <a href="#" data-soon><b>arXiv</b><span>soon</span></a>
