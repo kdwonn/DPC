@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/rail.css">
 <link rel="stylesheet" href="css/charts.css">
+<link rel="stylesheet" href="css/rollouts.css">
 </head>
 <body>
 <div class="page">
@@ -51,10 +52,10 @@
 
 <div class="bar" id="settings">Three settings, one framework</div>
 <div class="wall g4">
-  <div class="bn sh"><div class="c mr say s28">End-to-end training improves over a frozen encoder.<small>Predicting a distribution improves over regressing a single future.</small></div><img class="cover" src="assets/img/waymo.jpg" alt="Waymo"><div class="lb"><b>DPC</b><span>Forecasting<br>Waymo</span></div></div>
-  <div class="bn sh d1"><div class="c k say s28">A lower trajectory error than a frozen encoder or a deterministic predictor.</div><img class="cover" src="assets/img/recon.jpg" alt="RECON"><div class="lb"><b>DPC</b><span>Planning<br>RECON</span></div></div>
-  <div class="bn sh"><div class="c mp say s28">Comparable to recent VLAs and WAMs with 1.5B parameters.<small>Trained from scratch on 4,500 hours of robot data.</small></div><img class="cover" src="assets/img/robocasa.jpg" alt="RoboCasa"><div class="lb k"><b>DPC WAM</b><span>Manipulation<br>RoboCasa-365, RoboTwin, RoboLab</span></div></div>
-  <div class="bn sh d1"><div class="c w say s28"><i>82% of 50 rollouts succeed on a real robot.</i><small>Against 72% and 64% for the baselines.</small></div><img class="cover" src="assets/img/real_stack.jpg" alt="Real robot"><div class="lb k"><b>DPC WAM</b><span>Real world<br>Franka FR3</span></div></div>
+  <div class="bn sh"><div class="c mr say s28">End-to-end training improves over a frozen encoder.<small>Predicting a distribution improves over regressing a single future.</small></div><div class="clip"><video src="assets/rollouts/waymo.mp4" poster="assets/rollouts/waymo.jpg" muted loop playsinline preload="metadata" aria-label="Waymo: a real frame and three sampled futures in latent space, with the detection head's boxes, at four forecast steps"></video></div><div class="lb"><span>Forecasting<br>Waymo</span></div></div>
+  <div class="bn sh d1"><div class="c k say s28">A lower trajectory error than a frozen encoder or a deterministic predictor.</div><div class="clip"><video src="assets/rollouts/recon.mp4" poster="assets/rollouts/recon.jpg" muted loop playsinline preload="metadata" aria-label="RECON: current and goal views, the planner's candidate paths, and the goal latents imagined for the highest-cost and lowest-cost candidates"></video></div><div class="lb"><span>Planning<br>RECON</span></div></div>
+  <div class="bn sh"><div class="c mp say s28">Comparable to recent VLAs and WAMs with 1.5B parameters.<small>Trained from scratch on 4,500 hours of robot data.</small></div><div class="clip"><video src="assets/rollouts/robocasa.mp4" poster="assets/rollouts/robocasa.jpg" muted loop playsinline preload="metadata" aria-label="Successful DPC-WAM rollouts on the selected manipulation benchmark"></video><span class="spd">6× speed</span></div><div class="lb k"><span>Manipulation<span class="pick"><button type="button" data-clip="robocasa" data-speed="6" aria-pressed="true">RoboCasa-365</button><button type="button" data-clip="robotwin" data-speed="3" aria-pressed="false">RoboTwin</button><button type="button" data-clip="robolab" data-speed="3" aria-pressed="false">RoboLab</button></span></span></div></div>
+  <div class="bn sh d1"><div class="c w say s28"><i>82% of 50 rollouts succeed on a real robot.</i><small>Against 72% and 64% for the baselines.</small></div><div class="clip"><video src="assets/rollouts/real_robot.mp4" poster="assets/rollouts/real_robot.jpg" muted loop playsinline preload="metadata" aria-label="Four successful DPC-WAM rollouts on the real Franka FR3"></video><span class="spd">3× speed</span></div><div class="lb k"><span>Real world<br>Franka FR3</span></div></div>
 </div>
 
 <div class="bar" id="motivation">Motivation</div>
@@ -252,5 +253,6 @@
 <script src="js/wordmark.js"></script>
 <script src="js/rail.js"></script>
 <script src="js/charts.js"></script>
+<script src="js/rollouts.js"></script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+/* Rollout clips in the benchmark banners ("Three settings, one framework"). */
+.bn .clip{position:relative;display:block;aspect-ratio:4/3;background:#fff;overflow:hidden}
+.bn .clip video{display:block;width:100%;height:100%;object-fit:cover}
+.bn .clip .spd{position:absolute;right:6px;bottom:6px;padding:2px 5px 1px;background:rgba(0,0,0,.72);color:#fff;font:11px/1.2 "iA Writer Mono S",ui-monospace,monospace;letter-spacing:0}
+.bn .clip.paused::after{content:"Play";position:absolute;left:6px;bottom:6px;padding:2px 5px 1px;background:#000;color:#fff;font:700 11px/1.2 var(--franklin)}
+.bn .clip{cursor:pointer}
+/* benchmark switch inside the label band of the manipulation banner */
+.lb .pick{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:1px}
+.lb .pick button{all:unset;cursor:pointer;font:inherit;opacity:.5;border-bottom:2px solid transparent}
+.lb .pick button[aria-pressed="true"]{opacity:1;border-bottom-color:currentColor}
+.lb .pick button:hover,.lb .pick button:focus-visible{opacity:1}
