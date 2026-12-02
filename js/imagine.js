@@ -1,81 +1,84 @@
-/* Imagined futures. Two modes share one viewer:
+/* Imagined futures. Two panels share one viewer component:
    "act": a precomputed rollout per start frame and action (decoded sheet 33 columns by 3 cameras, latent sheet 9 by 3);
    "rec": rollouts under the recorded actions (real and decoded sheets 17 by 3, latent sheet 5 by 6, top 3 rows predicted).
    Every pane stacks the latent map under the decoded frame; the slider wipes between them.
    The control of "act" is a 3D model of two AgileX PiPER arms (three.js) in the robot base frame (x forward, y left, z up). */
 (function(){
-  var root=document.querySelector('[data-im]'); if(!root) return;
   var base='assets/imagine/';
   var REC=[['oatmeal','Prepare oatmeal porridge'],['drawer','Open the drawer and store items'],['toys','Store toys'],
     ['pot','Wash the pot and spatula'],['sandwich','Make sandwiches with salad dressing'],['microwave','Heat the food in the microwave'],
     ['drawer2','Open the drawer and store items'],['basket','Restock the hanging basket area']];
   var SCENES=[['drawer','Drawer'],['oatmeal','Oatmeal'],['sandwich','Sandwich'],['microwave','Microwave']];
   var DIRS={fwd:[1,0,0,'forward'],back:[-1,0,0,'back'],left:[0,1,0,'left'],right:[0,-1,0,'right'],up:[0,0,1,'up'],down:[0,0,-1,'down']};
-  var q=function(s){ return root.querySelector(s); }, qa=function(s){ return [].slice.call(root.querySelectorAll(s)); };
-  var panes=qa('.im-pane'), realRow=qa('[data-row=real]'), title=q('[data-im-title]'), count=q('[data-im-count]');
-  var play=q('[data-im-play]'), time=q('[data-im-time]'), mix=q('[data-im-mix]'), svg=q('[data-im-robot]');
-  var modes=qa('[data-mode]'), sideAct=qa('[data-side=act]'), sideRec=qa('[data-side=rec]');
-  var sceneBox=q('[data-im-scenes]'), clipBox=q('[data-im-clips]'), hold=q('[data-im-hold]');
-  var mode='act', scene=0, clip=0, arm='R', dir='left', f=0, N=33, cur=null, timer=null, ticks=[], cache={};
-  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, cache={};
   function mk(tag,txt,fn){ var b=document.createElement(tag); b.type='button'; b.innerHTML=txt; b.addEventListener('click',fn); return b; }
-  SCENES.forEach(function(s,i){ sceneBox.appendChild(mk('button',s[1],function(){ scene=i; load(); })); });
-  REC.forEach(function(c,i){ clipBox.appendChild(mk('button','<span>'+('0'+(i+1)).slice(-2)+'</span>'+c[1],function(){ clip=i; load(); })); });
-  modes.forEach(function(b){ b.addEventListener('click',function(){ mode=b.dataset.mode; load(); }); });
-  hold.addEventListener('click',function(){ dir='hold'; load(); });
-
-  function spec(){
-    if(mode==='rec'){ var id=REC[clip][0];
-      return {key:'rec'+id,dec:base+id+'_dec.jpg',lat:base+id+'_pca.png',real:base+id+'_real.jpg',N:17,lc:5,lr:6,title:REC[clip][1]}; }
-    var k=SCENES[scene][0]+'_'+(dir==='hold'?'hold':arm+'_'+dir);
-    return {key:k,dec:base+'cf/'+k+'.webp',lat:base+'cf/'+k+'_pca.png',real:null,N:33,lc:9,lr:3,
-      title:dir==='hold'?'Your action: both arms hold still':'Your action: '+(arm==='L'?'left':'right')+' arm moves '+DIRS[dir][3]};
-  }
+  function press(list,on){ [].forEach.call(list,function(b,i){ b.setAttribute('aria-pressed',on(b,i)?'true':'false'); }); }
   function pre(u,cb){ if(!u||cache[u]) return cb(); var im=new Image(); im.onload=function(){ cache[u]=1; cb(); }; im.src=u; }
-  function press(list,on){ list.forEach(function(b,i){ b.setAttribute('aria-pressed',on(b,i)?'true':'false'); }); }
+
+  /* one viewer: panes, wipe slider, play button and scrub strip; show(spec) swaps the sheets */
+  function viewer(root,onframe){
+    var q=function(s){ return root.querySelector(s); }, panes=[].slice.call(root.querySelectorAll('.im-pane'));
+    var title=q('[data-im-title]'), count=q('[data-im-count]'), play=q('[data-im-play]'), time=q('[data-im-time]'), mix=q('[data-im-mix]');
+    var f=0, N=1, cur=null, want=null, timer=null, ticks=[];
+    function ticksFor(n){ if(ticks.length===n) return; time.innerHTML=''; ticks=[];
+      for(var i=0;i<n;i++){ var t=document.createElement('i'); if(i===0) t.className='obs'; time.appendChild(t); ticks.push(t); } }
+    function wipe(){ var v=+mix.value; panes.forEach(function(p){ if(p.dataset.kind==='real') return;
+      p.children[1].style.clipPath='inset(0 0 0 '+(100-v)+'%)'; p.children[2].style.left=(100-v)+'%'; p.children[2].hidden=(v<=0||v>=100); }); }
+    function draw(){
+      if(!cur) return; var lat=Math.ceil(f/4), x=(f/(N-1)*100)+'% ';
+      panes.forEach(function(p){ var cam=+p.dataset.cam;
+        if(p.dataset.kind==='real'){ p.style.backgroundPosition=x+(cam/2*100)+'%'; return; }
+        p.children[0].style.backgroundPosition=(lat/(cur.lc-1)*100)+'% '+(cam/(cur.lr-1)*100)+'%';
+        p.children[1].style.backgroundPosition=x+(cam/2*100)+'%'; });
+      ticks.forEach(function(t,j){ t.classList.toggle('on',j===f); });
+      count.textContent=f===0?'observed frame':'imagined +'+(f*4/30).toFixed(2)+' s';
+      if(onframe) onframe(f/(N-1));
+    }
+    function stop(){ if(timer){ clearInterval(timer); timer=null; } play.textContent='Play'; }
+    function start(){ stop(); timer=setInterval(function(){ f=(f+1)%N; draw(); },213); play.textContent='Pause'; }
+    function show(s){
+      want=s.key; title.textContent=s.title;
+      pre(s.dec,function(){ pre(s.lat,function(){ pre(s.real,function(){
+        if(s.key!==want) return;
+        cur=s; N=s.N; ticksFor(N);
+        panes.forEach(function(p){
+          if(p.dataset.kind==='real'){ p.style.backgroundImage='url('+s.real+')'; p.style.backgroundSize=(N*100)+'% 300%'; return; }
+          p.children[0].style.backgroundImage='url('+s.lat+')'; p.children[0].style.backgroundSize=(s.lc*100)+'% '+(s.lr*100)+'%';
+          p.children[1].style.backgroundImage='url('+s.dec+')'; p.children[1].style.backgroundSize=(N*100)+'% 300%'; });
+        f=0; draw(); if(!still) start();
+      }); }); });
+    }
+    play.addEventListener('click',function(){ timer?stop():start(); });
+    function seek(e){ var r=time.getBoundingClientRect(); f=Math.min(N-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*N))); stop(); draw(); }
+    time.addEventListener('click',seek);
+    time.addEventListener('mousemove',function(e){ if(e.buttons===1) seek(e); });
+    mix.addEventListener('input',wipe); wipe();
+    return {show:show};
+  }
+
+  /* recorded actions */
+  (function(){
+    var root=document.querySelector('[data-im=rec]'); if(!root) return;
+    var v=viewer(root), box=root.querySelector('[data-im-clips]');
+    function pick(i){ var id=REC[i][0]; press(box.children,function(b,j){ return j===i; });
+      v.show({key:id,dec:base+id+'_dec.jpg',lat:base+id+'_pca.png',real:base+id+'_real.jpg',N:17,lc:5,lr:6,title:REC[i][1]}); }
+    REC.forEach(function(c,i){ box.appendChild(mk('button','<span>'+('0'+(i+1)).slice(-2)+'</span>'+c[1],function(){ pick(i); })); });
+    pick(0);
+  })();
+
+  /* picked actions */
+  var root=document.querySelector('[data-im=act]'); if(!root) return;
+  var svg=root.querySelector('[data-im-robot]'), sceneBox=root.querySelector('[data-im-scenes]'), hold=root.querySelector('[data-im-hold]');
+  var scene=0, arm='R', dir='left';
+  var view=viewer(root,function(prog){ robot(prog); });
+  SCENES.forEach(function(s,i){ sceneBox.appendChild(mk('button',s[1],function(){ scene=i; load(); })); });
+  hold.addEventListener('click',function(){ dir='hold'; load(); });
   function load(){
-    var s=spec();
-    press(modes,function(b){ return b.dataset.mode===mode; });
-    press([].slice.call(sceneBox.children),function(b,i){ return i===scene; });
-    press([].slice.call(clipBox.children),function(b,i){ return i===clip; });
-    hold.setAttribute('aria-pressed',dir==='hold'?'true':'false');
-    sideAct.forEach(function(e){ e.hidden=mode!=='act'; }); sideRec.forEach(function(e){ e.hidden=mode!=='rec'; });
-    realRow.forEach(function(e){ e.hidden=mode!=='rec'; });
-    title.textContent=s.title;
-    pre(s.dec,function(){ pre(s.lat,function(){ pre(s.real,function(){
-      if(s.key!==spec().key) return;
-      cur=s; N=s.N; ticksFor(N);
-      panes.forEach(function(p){
-        if(p.dataset.kind==='real'){ p.style.backgroundImage=s.real?'url('+s.real+')':'none'; p.style.backgroundSize=(N*100)+'% 300%'; return; }
-        p.children[0].style.backgroundImage='url('+s.lat+')'; p.children[0].style.backgroundSize=(s.lc*100)+'% '+(s.lr*100)+'%';
-        p.children[1].style.backgroundImage='url('+s.dec+')'; p.children[1].style.backgroundSize=(N*100)+'% 300%';
-      });
-      f=0; draw(); if(!still) start();
-    }); }); });
+    var k=SCENES[scene][0]+'_'+(dir==='hold'?'hold':arm+'_'+dir);
+    press(sceneBox.children,function(b,i){ return i===scene; }); hold.setAttribute('aria-pressed',dir==='hold'?'true':'false');
+    view.show({key:k,dec:base+'cf/'+k+'.webp',lat:base+'cf/'+k+'_pca.png',real:null,N:33,lc:9,lr:3,
+      title:dir==='hold'?'Your action: both arms hold still':'Your action: '+(arm==='L'?'left':'right')+' arm moves '+DIRS[dir][3]});
   }
-  function ticksFor(n){ if(ticks.length===n) return; time.innerHTML=''; ticks=[];
-    for(var i=0;i<n;i++){ var t=document.createElement('i'); if(i===0) t.className='obs'; time.appendChild(t); ticks.push(t); } }
-  function wipe(){ var v=+mix.value; panes.forEach(function(p){ if(p.dataset.kind==='real') return;
-    p.children[1].style.clipPath='inset(0 0 0 '+(100-v)+'%)'; p.children[2].style.left=(100-v)+'%'; p.children[2].hidden=(v<=0||v>=100); }); }
-  function draw(){
-    if(!cur) return; var lat=Math.ceil(f/4), x=(f/(N-1)*100)+'% ';
-    panes.forEach(function(p){ var cam=+p.dataset.cam;
-      if(p.dataset.kind==='real'){ p.style.backgroundPosition=x+(cam/2*100)+'%'; return; }
-      p.children[0].style.backgroundPosition=(lat/(cur.lc-1)*100)+'% '+(cam/(cur.lr-1)*100)+'%';
-      p.children[1].style.backgroundPosition=x+(cam/2*100)+'%';
-    });
-    ticks.forEach(function(t,j){ t.classList.toggle('on',j===f); });
-    count.textContent=f===0?'observed frame':'imagined +'+(f*4/30).toFixed(2)+' s';
-    if(mode==='act') robot(f/(N-1));
-  }
-  function stop(){ if(timer){ clearInterval(timer); timer=null; } play.textContent='Play'; }
-  function start(){ stop(); timer=setInterval(function(){ f=(f+1)%N; draw(); },213); play.textContent='Pause'; }
-  play.addEventListener('click',function(){ timer?stop():start(); });
-  function seek(e){ var r=time.getBoundingClientRect(); f=Math.min(N-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*N))); stop(); draw(); }
-  time.addEventListener('click',seek);
-  time.addEventListener('mousemove',function(e){ if(e.buttons===1) seek(e); });
-  mix.addEventListener('input',wipe);
 
   /* ---- the control: two AgileX PiPER arms as a 3D model, light grey surfaces with thin black edges and outlines ----
      Everything lives in the robot base frame (x forward, y left, z up) under one root that maps it to three.js axes;
@@ -173,5 +176,5 @@
         svg.appendChild(mk('button',(id==='L'?'Left ':'Right ')+DIRS[k][3],function(){ arm=id; dir=k; load(); })); }); }); } }
     if(R3){ R3.prog=prog; R3.frame(prog); }
   }
-  wipe(); load();
+  load();
 })();

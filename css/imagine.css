@@ -12,6 +12,7 @@
 .im-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
 .im-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;align-items:center;max-width:760px}
 .im-grid>span{grid-column:1/-1;margin-bottom:-2px}
+.im-side>h4{margin-top:2px}
 .im-grid>i{display:none}
 .im-grid>b{font-size:13px;font-weight:600;align-self:end}
 .im-grid>span{font-family:var(--monof);font-size:11px;line-height:1.3}
