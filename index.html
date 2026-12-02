@@ -185,8 +185,7 @@
 <div class="clps-r ours"><span>DPC-WAM</span><img src="assets/collapse/ep4909_wrist_dpc.jpg" alt="PCA of the DPC-WAM encoder latents"></div>
 <div class="clps-r"><span>Without predictive coding</span><img src="assets/collapse/ep4909_wrist_collapsed.jpg" alt="PCA of the encoder latents trained without predictive coding"></div>
 <p class="cap">First three principal components of the encoder latents on a held-out episode, after removing the mean token of each position. With predictive coding the latent follows the object in view. Without it, the structure of the scene is gone.</p></div><div class="lb"><span>Encoder latents<br>RoboCasa, wrist camera</span></div></div></div>
-<div class="wall"><div class="plate sh split"><div class="in" style="padding:22px 30px"><img src="assets/fig/action_probe.svg" alt="Action probing on DROID" style="max-width:760px"></div><div class="c w" style="padding:16px 16px 24px"><p class="say s28"><i>The learned latent carries more action information than DINOv3.</i></p><p class="tx">An action probe on frozen features recovers end-effector positions with an average error of 3.01 cm from DPC features, against 3.59 cm from DINOv3 features.</p></div></div></div>
-<div class="wall"><div class="plate sh split"><div class="in"><div class="im pb" data-pb>
+<div class="wall"><div class="plate sh split"><div class="in" style="padding:22px 30px"><img class="pb-fig" src="assets/fig/action_probe.svg" alt="Action probing on DROID: position error over samples seen, and a diagram of the probe"><div class="im pb" data-pb>
 <div class="im-tabs" data-pb-tabs role="group" aria-label="Clip"></div>
 <div class="im-head"><span data-pb-title></span><span data-pb-count></span></div>
 <div class="pb-cams"><b>Exterior camera</b><b>Wrist camera</b><b>Exterior camera</b></div>
@@ -198,7 +197,7 @@
 <div class="pb-key"><span><i></i>Recorded end-effector path</span><span><i class="a"></i>DINOv3 probe</span><span><i class="b"></i>DPC probe</span><span>Drag a view to rotate both</span></div>
 <div class="im-ctl"><button type="button" data-pb-play>Pause</button><div class="pb-time" data-pb-time title="Scrub"><i></i></div></div>
 <p class="im-note">Held-out DROID episodes. The probe sees two frames one second apart and predicts the end-effector positions in between, so each predicted segment covers one second and starts again from the recorded position.</p>
-</div></div><div class="c w" style="padding:16px 16px 24px"><p class="say s28"><i>Watch the probe follow the arm.</i></p><p class="tx">The same frozen features, played back on real robot video. The path read from DPC features stays closer to the recorded end-effector path than the one read from DINOv3 features.</p></div></div></div>
+</div></div><div class="c w" style="padding:16px 16px 24px"><p class="say s28"><i>The learned latent carries more action information than DINOv3.</i></p><p class="tx">An action probe on frozen features recovers end-effector positions with an average error of 3.01 cm from DPC features, against 3.59 cm from DINOv3 features.</p><p class="tx">Below the curve, the same probes play back on held-out robot video. The path read from DPC features stays closer to the recorded end-effector path.</p></div></div></div>
 
 <div class="bar" id="futures">Imagined futures <small>held-out AgiBot clips, three views in sync</small></div>
 <div class="wall"><div class="plate sh split"><div class="in"><div class="im" data-im>

@@ -18,3 +18,4 @@
 .pb-time i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--pred-frame,#1a3190)}
 .pb-time b{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--pb-paper,#fff);opacity:.9}
 @media (max-width:640px){.pb-3d{grid-template-columns:1fr}.pb-key span:last-child{margin-left:0}}
+.pb-fig{width:100%;max-width:860px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid currentColor}
