@@ -2,7 +2,7 @@
    "act": a precomputed rollout per start frame and action (decoded sheet 33 columns by 3 cameras, latent sheet 9 by 3);
    "rec": rollouts under the recorded actions (real and decoded sheets 17 by 3, latent sheet 5 by 6, top 3 rows predicted).
    Every pane stacks the latent map under the decoded frame; the slider wipes between them.
-   The control of "act" is a schematic of the two arms in the robot base frame (x forward, y left, z up). */
+   The control of "act" is a small 3D model of the two arms (three.js) in the robot base frame (x forward, y left, z up). */
 (function(){
   var root=document.querySelector('[data-im]'); if(!root) return;
   var base='assets/imagine/';
@@ -77,50 +77,98 @@
   time.addEventListener('mousemove',function(e){ if(e.buttons===1) seek(e); });
   mix.addEventListener('input',wipe);
 
-  /* ---- the two arms, drawn in an isometric view from behind the robot ---- */
-  var NS='http://www.w3.org/2000/svg', S=205, CX=140, CY=196, Z0=0.74;
-  /* oblique view from above and behind, like the head camera: forward is up, left is left, height leans up and right */
-  function P(v){ var z=v[2]-Z0; return [CX+S*(-v[1]+0.50*z), CY-S*(v[0]+0.36*z)]; }
-  function add(a,b,k){ return [a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k]; }
-  function el(tag,at,parent){ var e=document.createElementNS(NS,tag); for(var k in at) e.setAttribute(k,at[k]); (parent||svg).appendChild(e); return e; }
-  function line(a,b,at,parent){ var p=P(a), r=P(b); at.x1=p[0]; at.y1=p[1]; at.x2=r[0]; at.y2=r[1]; return el('line',at,parent); }
-  function poly(pts,at,parent){ at.points=pts.map(function(v){ return P(v).join(','); }).join(' '); return el('polygon',at,parent); }
-  function elbow(sh,h,side){ var L=0.30, d=[h[0]-sh[0],h[1]-sh[1],h[2]-sh[2]], n=Math.sqrt(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]);
-    var m=add(sh,d,0.5), u=[d[0]/n,d[1]/n,d[2]/n], w=[-0.3,side,-0.3], k=w[0]*u[0]+w[1]*u[1]+w[2]*u[2];
-    w=[w[0]-k*u[0],w[1]-k*u[1],w[2]-k*u[2]]; var wn=Math.sqrt(w[0]*w[0]+w[1]*w[1]+w[2]*w[2])||1, hh=Math.sqrt(Math.max(L*L-n*n/4,0.0004));
-    return add(m,[w[0]/wn,w[1]/wn,w[2]/wn],hh); }
-  function arrowHead(tip,d){ var t=P(tip), b=P(add(tip,d,-0.055)), dx=t[0]-b[0], dy=t[1]-b[1], n=Math.sqrt(dx*dx+dy*dy)||1, px=-dy/n*5.5, py=dx/n*5.5;
-    return 'M'+t[0]+' '+t[1]+'L'+(b[0]+px)+' '+(b[1]+py)+'L'+(b[0]-px)+' '+(b[1]-py)+'Z'; }
+  /* ---- the two arms as a small 3D model: light grey surfaces, thin black edges and outlines ----
+     Base frame (x forward, y left, z up) maps to three.js as (-y, z, -x); the camera stands behind the robot. */
+  var T=window.THREE, R3=null;
+  function V(x,y,z){ return new T.Vector3(-y,z,-x); }
+  function build(){
+    var box=svg.getBoundingClientRect(), W=Math.max(240,Math.round(box.width)), H=Math.round(W*0.86), rnd;
+    try{ rnd=new T.WebGLRenderer({antialias:true,alpha:true}); }catch(e){ return null; }
+    rnd.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); rnd.setSize(W,H); svg.appendChild(rnd.domElement);
+    var tip=document.createElement('span'); tip.className='im-tip'; tip.hidden=true; svg.appendChild(tip);
+    var scene3=new T.Scene(), cam=new T.PerspectiveCamera(27,W/H,0.1,20);
+    scene3.add(new T.HemisphereLight(0xffffff,0xb4b8bc,0.90)); var sun=new T.DirectionalLight(0xffffff,0.16); sun.position.set(1.5,3,2.5); scene3.add(sun);
+    var GREY=new T.MeshLambertMaterial({color:0xeceef0,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+    var TINT=new T.MeshLambertMaterial({color:0xc9dbe8,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+    var DARK=new T.MeshLambertMaterial({color:0x8d9196,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+    var EDGE=new T.LineBasicMaterial({color:0x111111});
+    var HULL=new T.ShaderMaterial({side:T.BackSide,uniforms:{t:{value:0.0034}},
+      vertexShader:'uniform float t;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);mv.xyz+=normalize(normalMatrix*normal)*t;gl_Position=projectionMatrix*mv;}',
+      fragmentShader:'void main(){gl_FragColor=vec4(0.07,0.07,0.07,1.0);}'});
+    function part(geo,mat,parent){ var m=new T.Mesh(geo,mat||GREY); m.add(new T.Mesh(geo,HULL)); m.add(new T.LineSegments(new T.EdgesGeometry(geo,28),EDGE)); (parent||scene3).add(m); return m; }
+    function cyl(r0,r1,h,seg){ return new T.CylinderGeometry(r0,r1,h,seg||28); }
+    var UP=new T.Vector3(0,1,0);
+    function span(m,a,b){ var d=b.clone().sub(a), n=d.length(); m.position.copy(a).addScaledVector(d,0.5); m.quaternion.setFromUnitVectors(UP,d.multiplyScalar(1/n)); m.scale.set(1,n,1); }
+    function aim(m,pos,dir){ m.position.copy(pos); m.quaternion.setFromUnitVectors(UP,dir.clone().normalize()); }
+    /* body: chassis, lift column, chest, neck, head with the camera */
+    var g=new T.GridHelper(2.4,12,0xc6c8cb,0xdcdee0); g.position.copy(V(0.25,0,0)); scene3.add(g);
+    part(new T.BoxGeometry(0.46,0.20,0.52)).position.copy(V(-0.02,0,0.14));
+    part(cyl(0.085,0.085,0.07)).position.copy(V(-0.02,0,0.275));
+    part(new T.BoxGeometry(0.15,0.52,0.15)).position.copy(V(-0.02,0,0.57));
+    part(new T.BoxGeometry(0.19,0.10,0.19)).position.copy(V(-0.02,0,0.86));
+    part(new T.BoxGeometry(0.34,0.26,0.20)).position.copy(V(-0.01,0,1.03));
+    part(cyl(0.045,0.05,0.06)).position.copy(V(0,0,1.19));
+    var head=part(new T.BoxGeometry(0.17,0.11,0.14)); head.position.copy(V(0.02,0,1.275)); head.rotation.x=-0.22;
+    var lens=part(cyl(0.028,0.028,0.03),DARK,head); lens.rotation.x=Math.PI/2; lens.position.set(0,0,-0.08);
+    /* arms */
+    var arms={}, picks=[], L1=0.33, L2=0.32;
+    [['L',1],['R',-1]].forEach(function(a){ var id=a[0], side=a[1], A={side:side,sh:V(0.0,0.235*side,1.07),rest:V(0.46,0.34*side,0.92)};
+      A.mats=[]; function pm(geo){ var m=part(geo,GREY); A.mats.push(m); return m; }
+      var sj=pm(cyl(0.062,0.062,0.11)); sj.rotation.z=Math.PI/2; sj.position.copy(V(0.0,0.20*side,1.07));
+      A.upper=pm(cyl(0.036,0.040,1)); A.elbow=pm(new T.SphereGeometry(0.046,24,16)); A.fore=pm(cyl(0.030,0.035,1));
+      A.rings=[pm(cyl(0.046,0.046,0.035)),pm(cyl(0.044,0.044,0.03)),pm(cyl(0.040,0.040,0.03)),pm(cyl(0.038,0.038,0.035))];
+      A.wrist=pm(cyl(0.040,0.040,0.045)); A.palm=pm(new T.BoxGeometry(0.105,0.05,0.055));
+      A.f1=pm(new T.BoxGeometry(0.016,0.105,0.032)); A.f2=pm(new T.BoxGeometry(0.016,0.105,0.032));
+      A.trail=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),new T.LineDashedMaterial({color:0x1e567e,dashSize:0.018,gapSize:0.014})); scene3.add(A.trail);
+      A.dot=new T.Mesh(new T.SphereGeometry(0.012,12,8),new T.MeshBasicMaterial({color:0x1e567e})); scene3.add(A.dot);
+      A.arrows={}; A.grp=new T.Group(); scene3.add(A.grp);
+      Object.keys(DIRS).forEach(function(k){ var d=DIRS[k], dv=V(d[0],d[1],d[2]), mat=new T.MeshBasicMaterial({color:0x111111});
+        var sh=new T.Mesh(cyl(0.0075,0.0075,0.13,12),mat), hd=new T.Mesh(new T.ConeGeometry(0.024,0.062,20),mat), hit=new T.Mesh(cyl(0.045,0.045,0.22,8),new T.MeshBasicMaterial({visible:false}));
+        aim(sh,dv.clone().multiplyScalar(0.135),dv); aim(hd,dv.clone().multiplyScalar(0.225),dv); aim(hit,dv.clone().multiplyScalar(0.17),dv);
+        hit.userData={arm:id,dir:k}; A.grp.add(sh); A.grp.add(hd); A.grp.add(hit); picks.push(hit); A.arrows[k]={mat:mat,tip:dv.clone().multiplyScalar(0.33)}; });
+      arms[id]=A; });
+    function pose(A,h){ var sh=A.sh, d=h.clone().sub(sh), n=Math.min(d.length(),L1+L2-0.004), u=d.clone().normalize(), hh=sh.clone().addScaledVector(u,n);
+      var a=(L1*L1-L2*L2+n*n)/(2*n), ht=Math.sqrt(Math.max(L1*L1-a*a,0.0001)), w=V(-0.25,A.side*1.0,-0.45); w.addScaledVector(u,-w.dot(u)).normalize();
+      var e=sh.clone().addScaledVector(u,a).addScaledVector(w,ht), f=hh.clone().sub(e).normalize();
+      span(A.upper,sh,e); A.elbow.position.copy(e); span(A.fore,e,hh);
+      var u1=e.clone().sub(sh).normalize(); aim(A.rings[0],sh.clone().addScaledVector(u1,0.07),u1); aim(A.rings[1],sh.clone().addScaledVector(u1,L1-0.075),u1); aim(A.rings[2],e.clone().addScaledVector(f,0.075),f); aim(A.rings[3],e.clone().addScaledVector(f,L2-0.055),f);
+      aim(A.wrist,hh.clone().addScaledVector(f,0.02),f);
+      var q=new T.Quaternion().setFromUnitVectors(UP,f), lat=new T.Vector3(1,0,0).applyQuaternion(q), c=hh.clone().addScaledVector(f,0.065);
+      A.palm.position.copy(c); A.palm.quaternion.copy(q);
+      A.f1.quaternion.copy(q); A.f2.quaternion.copy(q); A.f1.position.copy(c).addScaledVector(f,0.075).addScaledVector(lat,0.040); A.f2.position.copy(c).addScaledVector(f,0.075).addScaledVector(lat,-0.040);
+      return c.addScaledVector(f,0.085); }
+    var az=0.42, elv=0.88, hover=null, target=V(0.34,0,0.93);
+    function frame(prog){
+      ['L','R'].forEach(function(id){ var A=arms[id], mv=(dir!=='hold'&&arm===id), h=A.rest.clone();
+        var c0=pose(A,A.rest).clone(); if(mv){ var d=DIRS[dir]; h.add(V(d[0],d[1],d[2]).multiplyScalar(0.13*prog)); }
+        var c=pose(A,h); A.grp.position.copy(c);
+        A.mats.forEach(function(m){ m.material=mv?TINT:GREY; });
+        A.trail.visible=A.dot.visible=mv&&prog>0.02; A.trail.geometry.setFromPoints([c0,c]); A.trail.computeLineDistances(); A.dot.position.copy(c0);
+        Object.keys(A.arrows).forEach(function(k){ var on=(mv&&dir===k), hv=(hover&&hover.arm===id&&hover.dir===k); A.arrows[k].mat.color.set(on||hv?0x1e567e:0x111111); }); });
+      var D=2.25; cam.position.set(target.x+D*Math.cos(elv)*Math.sin(az),target.y+D*Math.sin(elv),target.z+D*Math.cos(elv)*Math.cos(az)); cam.lookAt(target);
+      rnd.render(scene3,cam);
+      var lab=hover;
+      if(lab){ var A2=arms[lab.arm], p=A2.arrows[lab.dir].tip.clone().add(A2.grp.position).project(cam);
+        tip.textContent=DIRS[lab.dir][3]; tip.style.left=((p.x+1)/2*W)+'px'; tip.style.top=((1-p.y)/2*H)+'px'; tip.hidden=false; } else tip.hidden=true;
+    }
+    /* pointer: click an arrow, drag to turn the view */
+    var ray=new T.Raycaster(), el3=rnd.domElement, down=null, prog0=0;
+    function hitAt(e){ var r=el3.getBoundingClientRect(); ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)),cam);
+      scene3.updateMatrixWorld(); var h=ray.intersectObjects(picks,false); return h.length?h[0].object.userData:null; }
+    el3.addEventListener('pointerdown',function(e){ down={x:e.clientX,y:e.clientY,az:az,el:elv,moved:false}; el3.setPointerCapture(e.pointerId); });
+    el3.addEventListener('pointermove',function(e){
+      if(down){ var dx=e.clientX-down.x, dy=e.clientY-down.y; if(Math.abs(dx)+Math.abs(dy)>5) down.moved=true;
+        if(down.moved){ az=Math.max(-1.2,Math.min(1.2,down.az-dx*0.008)); elv=Math.max(0.12,Math.min(1.25,down.el+dy*0.008)); frame(R3.prog); } return; }
+      var h=hitAt(e), ch=(h?h.arm+h.dir:'')!==(hover?hover.arm+hover.dir:''); hover=h; el3.style.cursor=h?'pointer':'grab'; if(ch) frame(R3.prog); });
+    el3.addEventListener('pointerup',function(e){ var d=down; down=null; if(d&&!d.moved){ var h=hitAt(e); if(h){ arm=h.arm; dir=h.dir; load(); } } });
+    el3.addEventListener('pointerleave',function(){ if(hover){ hover=null; frame(R3.prog); } });
+    return {prog:0,frame:frame};
+  }
   function robot(prog){
-    svg.innerHTML='';
-    function box(x0,x1,y0,y1,z0,z1,fills){
-      poly([[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1]],{fill:fills[1]});
-      poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],{fill:fills[2]});
-      poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],{fill:fills[0]}); }
-    box(-0.10,0.08,-0.21,0.21,0.74,1.00,['#3a3a3a','#1c1c1c','#111']);
-    box(-0.06,0.07,-0.075,0.075,1.00,1.16,['#4a4a4a','#262626','#161616']);
-    [['L',1],['R',-1]].forEach(function(a){
-      var id=a[0], side=a[1], sh=[0.0,0.23*side,0.96], rest=[0.42,0.30*side,0.74], mv=(dir!=='hold'&&arm===id);
-      var h=mv?add(rest,DIRS[dir],0.15*prog):rest, col=mv?'var(--acc,#1e567e)':'#111';
-      if(mv&&prog>0.02){ var e0=elbow(sh,rest,side);
-        line(sh,e0,{stroke:'#9a9da1','stroke-width':9,'stroke-linecap':'round','stroke-dasharray':'1 13'});
-        line(e0,rest,{stroke:'#9a9da1','stroke-width':9,'stroke-linecap':'round','stroke-dasharray':'1 13'}); }
-      var e=elbow(sh,h,side);
-      line(sh,e,{stroke:col,'stroke-width':13,'stroke-linecap':'round'}); line(e,h,{stroke:col,'stroke-width':11,'stroke-linecap':'round'});
-      line(add(h,[0,0.035,0],1),add(h,[0.085,0.035,0],1),{stroke:col,'stroke-width':5,'stroke-linecap':'round'});
-      line(add(h,[0,-0.035,0],1),add(h,[0.085,-0.035,0],1),{stroke:col,'stroke-width':5,'stroke-linecap':'round'});
-      var hp=P(h); el('circle',{cx:hp[0],cy:hp[1],r:7.5,fill:'#fff',stroke:col,'stroke-width':3});
-      Object.keys(DIRS).forEach(function(k){ var d=DIRS[k], a0=add(h,d,0.07), a1=add(h,d,0.21), on=(mv&&dir===k);
-        var g=el('g',{'class':'arw'+(on?' on':''),tabindex:0,role:'button','aria-label':(id==='L'?'Left':'Right')+' arm '+d[3]});
-        line(a0,a1,{stroke:'transparent','stroke-width':24,'stroke-linecap':'round'},g);
-        line(a0,add(a1,d,-0.04),{'class':'v','stroke-width':on?4.5:3,'stroke-linecap':'round'},g);
-        el('path',{d:arrowHead(a1,d),'stroke-width':1.5,'stroke-linejoin':'round'},g);
-        var tp=P(add(h,d,0.275)), tx=el('text',{x:tp[0],y:tp[1]+3,'text-anchor':'middle'},g); tx.textContent=d[3];
-        function go(){ arm=id; dir=k; load(); }
-        g.addEventListener('click',go); g.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); go(); } });
-      });
-      var lp=P([-0.02,0.40*side,0.74]), lt=el('text',{'class':'lb',x:lp[0],y:lp[1],'text-anchor':'middle'}); lt.textContent=id==='L'?'left arm':'right arm';
-    });
+    if(R3===null){ R3=T?build():false;
+      if(!R3){ svg.classList.add('flat'); ['L','R'].forEach(function(id){ Object.keys(DIRS).forEach(function(k){
+        svg.appendChild(mk('button',(id==='L'?'Left ':'Right ')+DIRS[k][3],function(){ arm=id; dir=k; load(); })); }); }); } }
+    if(R3){ R3.prog=prog; R3.frame(prog); }
   }
   wipe(); load();
 })();
