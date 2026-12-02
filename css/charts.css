@@ -37,26 +37,10 @@
 .abl:hover .abl-r{opacity:.45}
 .abl:hover .abl-r:hover,.abl:hover .abl-g.ours .abl-r{opacity:1}
 .abl+.cap s{text-decoration-thickness:1.5px}
-/* --- real robot: three policies per task, then the average score and the overall success rate --- */
-.rr{font-size:13px;font-weight:600}
-.rr-key{display:flex;gap:16px;align-items:center;font-size:12.5px;font-weight:700;margin-bottom:6px}
-.rr-key i{display:inline-block;width:10px;height:10px;margin-right:5px}
-.rr-key u{margin-left:auto;text-decoration:none;font-weight:800}
-.rr-plot{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.6fr) minmax(0,1.15fr);gap:0 10px;--h:150px}
-.rr-g.sep{border-left:1px solid rgba(0,0,0,.3);padding-left:10px}
-.rr-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;align-items:end;height:calc(var(--h) + 18px);border-bottom:2px solid #000;
-  background:linear-gradient(0deg,rgba(0,0,0,.14) 1px,transparent 1px) 0 100%/100% calc(var(--h)/4) repeat-y}
-.rr-b span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
-.rr-b b{font-family:var(--monof);font-size:10.5px;letter-spacing:-.04em;white-space:nowrap;font-weight:400;line-height:1.35;font-variant-numeric:tabular-nums}
-.rr-b i{display:block;width:100%;height:calc(var(--v)/100*var(--h));transition:height .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms)}
-.rr .p0 i{background:#c9ccd1}.rr .p1 i{background:#8f949c}.rr .p2 i{background:var(--acc)}
-.rr-b .p2 b{font-weight:700;color:var(--acc)}
-.rr-n{display:block;text-align:center;font-size:12.5px;font-weight:700;margin-top:5px;white-space:nowrap}
-.rr.pre .rr-b i{height:0;transition:none}
 /* --- small bar panels in the result banners --- */
 .bars .track i{transition:width .8s cubic-bezier(.2,.7,.2,1)}
 .bars.pre .track i{width:0;transition:none}
-@media (prefers-reduced-motion:reduce){.abl-t i,.abl-s i,.rr-b i,.bars .track i{transition:none}}
+@media (prefers-reduced-motion:reduce){.abl-t i,.abl-s i,.bars .track i{transition:none}}
 /* --- collapse view: input frames and the PCA of two encoders, one row each --- */
 .clps-h{font-size:22px;font-weight:800;letter-spacing:-.04em;margin-bottom:10px}
 .clps-r{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;align-items:center;margin-top:6px;font-size:13px;font-weight:700;line-height:1.15}

@@ -147,7 +147,7 @@
 </table>
 </div><div class="lb k"><span>Comparable to recent VLAs and WAMs with 1.5B parameters, the smallest model in every comparison<br>Trained from scratch on 4,500 hours of robot data, with no pretrained multimodal LLM or video generator</span></div></div></div>
 <div class="wall tl" style="grid-template-columns:1fr 1.2fr">
-  <div style="display:grid;gap:26px"><div class="plate sh"><div class="in"><div class="abl" data-anim role="img" aria-label="Success rate and channel std of each design choice of DPC-WAM on RoboCasa">
+  <div class="plate sh"><div class="in"><div class="abl" data-anim role="img" aria-label="Success rate and channel std of each design choice of DPC-WAM on RoboCasa">
 <div class="abl-head"><span></span><span></span><span class="abl-ax"><em style="--x:0">0</em><em style="--x:20">20</em><em style="--x:40">40</em><em style="--x:60">60</em><em style="--x:80">80</em><u>Success rate (%)</u></span><span class="abl-ax std"><em style="--x:0">0</em><em style="--x:80">1</em><u>Channel std</u></span></div>
 <div class="abl-g base"><span class="abl-gn">Baselines</span><div class="abl-rows">
 <div class="abl-r" style="--i:0"><span class="abl-l">Diffusion Policy</span><span class="abl-t"><i style="--v:15.70"></i><b data-n="15.7" data-d="1">15.7</b></span><span class="abl-s none"></span></div>
@@ -174,24 +174,17 @@
 </div></div>
 </div>
 <p class="cap">Each row is DPC-WAM with one choice changed: a <b>bold</b> name replaces a component and a <s>struck</s> name removes it. The line marks DPC-WAM. Success rate over the 18 atomic-seen tasks; the baselines are the Atomic-Seen numbers of the public leaderboard.</p></div><div class="lb"><span>Ablation<br>RoboCasa</span></div></div>
+  <div style="display:grid;gap:26px">
+    <div class="bn sh"><div class="c k"><p class="say s34">Each design choice adds to the success rate.</p><p class="tx">On RoboCasa, DPC-WAM reaches 72.2%. It falls to 68.8% with a frozen encoder, 67.7% with a deterministic predictor and 68.1% without the skip head.</p></div></div>
+    <div class="bn sh"><div class="c mr"><p class="say s34">Predictive coding prevents collapse.</p><p class="tx">Without it, the success rate falls to 44.1% and the channel std to 0.15. SIGReg spreads the latent evenly, at the lowest success rate among our variants, 38.6%.</p></div></div>
     <div class="plate sh"><div class="in clps" style="padding:18px 20px"><p class="clps-h">What collapse looks like</p>
 <div class="clps-r"><span>Input</span><img src="assets/collapse/ep4909_wrist_input.jpg" alt="Wrist-camera frames of a held-out RoboCasa episode"></div>
 <div class="clps-r ours"><span>DPC-WAM</span><img src="assets/collapse/ep4909_wrist_dpc.jpg" alt="PCA of the DPC-WAM encoder latents"></div>
 <div class="clps-r"><span>Without predictive coding</span><img src="assets/collapse/ep4909_wrist_collapsed.jpg" alt="PCA of the encoder latents trained without predictive coding"></div>
-<p class="cap">First three principal components of the encoder latents on a held-out episode, after removing the mean token of each position. With predictive coding the latent follows the object in view. Without it, the structure of the scene is gone.</p></div><div class="lb"><span>Encoder latents<br>RoboCasa, wrist camera</span></div></div></div>
-  <div style="display:grid;gap:26px"><div class="bn sh"><div class="c mr"><p class="say s34">Predictive coding prevents collapse.</p><p class="tx">Without it, the success rate falls to 44.1% and the channel std to 0.15. SIGReg spreads the latent evenly, at the lowest success rate among our variants, 38.6%.</p></div></div>
-    <div class="plate sh"><div class="in" style="padding:18px 20px"><img src="assets/fig/action_probe.svg" alt="Action probing on DROID"><p class="cap">An action probe recovers end-effector positions with an average error of 3.01 cm from DPC features, against 3.59 cm from DINOv3 features.</p></div></div>
-    <div class="plate sh"><div class="in" style="padding:18px 20px"><div class="rr" data-anim role="img" aria-label="Real-robot success rate per task, average score and overall success rate">
-<div class="rr-key"><span class="p0"><i></i>π<sub>0.5</sub></span><span class="p1"><i></i>Cosmos3-Edge</span><span class="p2"><i></i>DPC-WAM</span><u>Success rate (%)</u></div><div class="rr-plot">
-<div class="rr-g "><div class="rr-b"><span class="p0" style="--v:90.0;--i:0"><b data-n="90" data-d="0">90</b><i></i></span><span class="p1" style="--v:80.0;--i:1"><b data-n="80" data-d="0">80</b><i></i></span><span class="p2" style="--v:100.0;--i:2"><b data-n="100" data-d="0">100</b><i></i></span></div><span class="rr-n">Bananas</span></div>
-<div class="rr-g "><div class="rr-b"><span class="p0" style="--v:70.0;--i:0"><b data-n="70" data-d="0">70</b><i></i></span><span class="p1" style="--v:80.0;--i:1"><b data-n="80" data-d="0">80</b><i></i></span><span class="p2" style="--v:100.0;--i:2"><b data-n="100" data-d="0">100</b><i></i></span></div><span class="rr-n">Cubes</span></div>
-<div class="rr-g "><div class="rr-b"><span class="p0" style="--v:90.0;--i:0"><b data-n="90" data-d="0">90</b><i></i></span><span class="p1" style="--v:90.0;--i:1"><b data-n="90" data-d="0">90</b><i></i></span><span class="p2" style="--v:90.0;--i:2"><b data-n="90" data-d="0">90</b><i></i></span></div><span class="rr-n">Empty bin</span></div>
-<div class="rr-g "><div class="rr-b"><span class="p0" style="--v:10.0;--i:0"><b data-n="10" data-d="0">10</b><i></i></span><span class="p1" style="--v:50.0;--i:1"><b data-n="50" data-d="0">50</b><i></i></span><span class="p2" style="--v:50.0;--i:2"><b data-n="50" data-d="0">50</b><i></i></span></div><span class="rr-n">Drivers</span></div>
-<div class="rr-g "><div class="rr-b"><span class="p0" style="--v:60.0;--i:0"><b data-n="60" data-d="0">60</b><i></i></span><span class="p1" style="--v:60.0;--i:1"><b data-n="60" data-d="0">60</b><i></i></span><span class="p2" style="--v:70.0;--i:2"><b data-n="70" data-d="0">70</b><i></i></span></div><span class="rr-n">Tape</span></div>
-<div class="rr-g sep"><div class="rr-b"><span class="p0" style="--v:76.9;--i:0"><b data-n="76.9" data-d="1">76.9</b><i></i></span><span class="p1" style="--v:81.0;--i:1"><b data-n="81.0" data-d="1">81.0</b><i></i></span><span class="p2" style="--v:88.9;--i:2"><b data-n="88.9" data-d="1">88.9</b><i></i></span></div><span class="rr-n">Score</span></div>
-<div class="rr-g sep"><div class="rr-b"><span class="p0" style="--v:64.0;--i:0"><b data-n="64" data-d="0">64</b><i></i></span><span class="p1" style="--v:72.0;--i:1"><b data-n="72" data-d="0">72</b><i></i></span><span class="p2" style="--v:82.0;--i:2"><b data-n="82" data-d="0">82</b><i></i></span></div><span class="rr-n">Overall</span></div>
-</div></div></div><div class="lb"><span>Real robot<br>Franka FR3, 10 rollouts per task</span></div></div></div>
+<p class="cap">First three principal components of the encoder latents on a held-out episode, after removing the mean token of each position. With predictive coding the latent follows the object in view. Without it, the structure of the scene is gone.</p></div><div class="lb"><span>Encoder latents<br>RoboCasa, wrist camera</span></div></div>
+  </div>
 </div>
+<div class="wall"><div class="plate sh split"><div class="in" style="padding:22px 30px"><img src="assets/fig/action_probe.svg" alt="Action probing on DROID" style="max-width:760px"></div><div class="c w" style="padding:16px 16px 24px"><p class="say s28"><i>The learned latent carries more action information than DINOv3.</i></p><p class="tx">An action probe on frozen features recovers end-effector positions with an average error of 3.01 cm from DPC features, against 3.59 cm from DINOv3 features.</p></div></div></div>
 
 <div class="bar" id="futures">Imagined futures <small>held-out AgiBot clips, three views in sync</small></div>
 <div class="wall"><div class="plate sh split"><div class="in"><div class="im" data-im>
