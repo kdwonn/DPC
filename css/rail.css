@@ -34,3 +34,9 @@ main .bar,main .bleed{padding-right:22px;margin-right:22px}
   .g4 .bars{--bar-label:7.6em;font-size:13px}
   .g4 .bars .n{font-size:13px}
 }
+@media (max-width:1400px){
+  .fcrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.1fr)}
+  .fcrow .plate .in{padding:20px 16px}
+  .fcrow .tbl{font-size:12.5px}
+  .fcrow .tbl th,.fcrow .tbl td{padding:.4em .3em}
+}

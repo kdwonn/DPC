@@ -33,15 +33,10 @@
 <div class="wall open" id="rollouts">
   <div class="plate sh" style="padding:16px 18px 14px"><div class="viewer" data-viewer>
 <div class="vw-head"><span><b data-vw-no>01</b><span data-vw-title>Put the bananas in the green bin</span></span><span>Franka FR3 · DPC-WAM</span></div>
-<div class="vw-grid">
-<figure><div class="vw-pane" data-kind="extl" role="img" aria-label="Exterior camera, left"></div><figcaption>exterior (left)</figcaption></figure>
-<figure><div class="vw-pane" data-kind="extr" role="img" aria-label="Exterior camera, right"></div><figcaption>exterior (right)</figcaption></figure>
-<figure><div class="vw-pane" data-kind="wrist" role="img" aria-label="Wrist camera"></div><figcaption>wrist</figcaption></figure>
-<figure><div class="vw-pane" data-kind="lat" role="img" aria-label="Latent of the wrist frame, shown by PCA"></div><figcaption>latent of wrist frame</figcaption></figure>
-<figure class="pred"><div class="vw-pane" data-kind="pred" role="img" aria-label="Latent predicted 2.1 seconds earlier, shown by PCA"></div><figcaption>predicted 2.1 s earlier</figcaption></figure>
-</div>
-<div class="vw-ctl"><button type="button" id="vw-play" data-vw-play>Pause</button><span class="vw-time" data-vw-time><i></i></span><span class="vw-count" data-vw-count>1 / 11</span></div>
-<p class="vw-note">Frames of one successful rollout per task. The last two panes show the latent of the wrist frame and the latent DPC-WAM predicted for that timestep 2.1 s earlier.</p>
+<div class="vw-video"><video data-vw-video src="assets/viewer/banana.mp4" poster="assets/viewer/banana.jpg" muted playsinline loop preload="auto" aria-label="Three camera views, the latent of the wrist frame and the latent predicted 2.1 seconds earlier, playing in sync"></video><i></i></div>
+<div class="vw-caps"><span>exterior (left)</span><span>exterior (right)</span><span>wrist</span><span>latent of wrist frame</span><span class="pred">predicted 2.1 s earlier</span></div>
+<div class="vw-ctl"><button type="button" id="vw-play" data-vw-play>Pause</button><span class="vw-time" data-vw-time><i></i></span><span class="vw-count" data-vw-count>0.0 / 0.0 s</span></div>
+<p class="vw-note">One successful rollout per task, at the recorded rate of 15 frames per second. The model plans about once per second, so the last two panes change at that rate: the latent of the wrist frame, and the latent DPC-WAM predicted for it 2.1 s earlier.</p>
 </div>
 </div>
   <div class="bn sh"><div class="c k say s28">Real-robot rollouts<small>Pick a task. Three cameras and the predicted latent play in sync.</small></div><div class="idx"><div class="vtabs"><button type="button" id="vt-banana" data-task="banana" data-title="Put the bananas in the green bin" aria-pressed="true"><span>01</span><span>Bananas to a bin</span><span>10/10</span></button>
@@ -49,15 +44,7 @@
 <button type="button" id="vt-empty" data-task="empty" data-title="Pour the contents of the green box onto the table" aria-pressed="false"><span>03</span><span>Empty a bin</span><span>9/10</span></button>
 <button type="button" id="vt-drivers" data-task="drivers" data-title="Put the screwdrivers in the blue cup" aria-pressed="false"><span>04</span><span>Screwdrivers to a cup</span><span>5/10</span></button>
 <button type="button" id="vt-tape" data-task="tape" data-title="Hang the black tape on the tripod" aria-pressed="false"><span>05</span><span>Hang a tape</span><span>7/10</span></button>
-</div></div><div class="lb"><b>DPC WAM</b><span>Franka FR3<br>Five tasks</span></div></div>
-</div>
-
-<div class="bar" id="settings">Three settings, one framework</div>
-<div class="wall g4">
-  <div class="bn sh"><div class="c mr say s28">End-to-end training improves over a frozen encoder.<small>Predicting a distribution improves over regressing a single future.</small></div><div class="clip"><video src="assets/rollouts/waymo.mp4" poster="assets/rollouts/waymo.jpg" muted loop playsinline preload="metadata" aria-label="Waymo: a real frame and three sampled futures in latent space, with the detection head's boxes, at four forecast steps"></video></div><div class="lb"><span>Forecasting<br>Waymo</span></div></div>
-  <div class="bn sh d1"><div class="c k say s28">A lower trajectory error than a frozen encoder or a deterministic predictor.</div><div class="clip"><video src="assets/rollouts/recon.mp4" poster="assets/rollouts/recon.jpg" muted loop playsinline preload="metadata" aria-label="RECON: current and goal views, the planner's candidate paths, and the goal latents imagined for the highest-cost and lowest-cost candidates"></video></div><div class="lb"><span>Planning<br>RECON</span></div></div>
-  <div class="bn sh"><div class="c mp say s28">Comparable to recent VLAs and WAMs with 1.5B parameters.<small>Trained from scratch on 4,500 hours of robot data.</small></div><div class="clip"><video src="assets/rollouts/robocasa.mp4" poster="assets/rollouts/robocasa.jpg" muted loop playsinline preload="metadata" aria-label="Successful DPC-WAM rollouts on the selected manipulation benchmark"></video><span class="spd">6× speed</span></div><div class="lb k"><span>Manipulation<span class="pick"><button type="button" data-clip="robocasa" data-speed="6" aria-pressed="true">RoboCasa-365</button><button type="button" data-clip="robotwin" data-speed="3" aria-pressed="false">RoboTwin</button><button type="button" data-clip="robolab" data-speed="3" aria-pressed="false">RoboLab</button></span></span></div></div>
-  <div class="bn sh d1"><div class="c w say s28"><i>82% of 50 rollouts succeed on a real robot.</i><small>Against 72% and 64% for the baselines.</small></div><div class="clip"><video src="assets/rollouts/real_robot.mp4" poster="assets/rollouts/real_robot.jpg" muted loop playsinline preload="metadata" aria-label="Four successful DPC-WAM rollouts on the real Franka FR3"></video><span class="spd">3× speed</span></div><div class="lb k"><span>Real world<br>Franka FR3</span></div></div>
+</div></div><div class="lb"><span>Franka FR3<br>Five tasks</span></div></div>
 </div>
 
 <div class="bar" id="motivation">Motivation</div>
@@ -91,7 +78,9 @@
 </div>
 
 <div class="bar" id="results">Results</div>
-<div class="wall tl" style="grid-template-columns:1fr 1.25fr">
+<div class="wall fcrow">
+  <div class="bn sh"><div class="c mr"><p class="n">19.87</p><p class="say s22" style="margin-top:14px">End-to-end training improves over a frozen encoder.</p><p class="tx">AP<sub>L</sub>(16) on Waymo. 18.15 with a frozen encoder, 17.17 with a deterministic predictor.</p></div><div class="clip"><video src="assets/rollouts/waymo.mp4" poster="assets/rollouts/waymo.jpg" muted loop playsinline preload="metadata" aria-label="Waymo: a real frame and three sampled futures in latent space, with the detection head's boxes, at four forecast steps"></video></div><div class="lb"><span>Forecasting<br>Waymo</span><span>a real frame and three sampled futures</span></div></div>
+  <div class="bn sh d1"><div class="c k"><p class="n">1.164</p><p class="say s22" style="margin-top:14px">A lower trajectory error than a frozen encoder or a deterministic predictor.</p><p class="tx">ATE on RECON. 1.257 with a frozen encoder, 1.211 with a deterministic predictor.</p></div><div class="clip"><video src="assets/rollouts/recon.mp4" poster="assets/rollouts/recon.jpg" muted loop playsinline preload="metadata" aria-label="RECON: current and goal views, the planner's candidate paths, and the goal latents imagined for the highest-cost and lowest-cost candidates"></video></div><div class="lb"><span>Planning<br>RECON</span><span>candidate paths and imagined goal latents</span></div></div>
   <div class="plate sh"><div class="in"><table class="tbl" id="tbl-fc">
 <thead>
 <tr><th rowspan="2" class="l">Method</th><th rowspan="2">Sto.</th><th rowspan="2">e2e</th><th colspan="2" class="grp">Waymo</th><th colspan="2" class="grp">RECON</th></tr>
@@ -106,15 +95,13 @@
 <tr class="ours"><td class="l">DPC</td><td>✓</td><td>✓</td><td>19.87</td><td>57.98</td><td>1.164</td><td>0.340</td></tr>
 </tbody>
 </table>
-<p class="cap">AP<sub>L</sub>: AP of large objects that a Plain-DETR head detects in the 12 future frames forecast from 4 context frames. ATE and RPE of the planned trajectory, CEM planner and protocol of NWM. †Our reproduction.</p></div><div class="lb"><b>DPC</b><span>Forecasting on Waymo<br>Planning on RECON</span></div></div>
-  <div class="g2" style="gap:26px"><div class="bn sh"><div class="c mr"><p class="n">19.87</p><p class="tx">AP<sub>L</sub>(16) on Waymo. 18.15 with a frozen encoder, 17.17 with a deterministic predictor.</p></div></div>
-    <div class="bn sh d1"><div class="c k"><p class="n">1.164</p><p class="tx">ATE on RECON. 1.257 with a frozen encoder, 1.211 with a deterministic predictor.</p></div></div></div>
+<p class="cap">AP<sub>L</sub>: AP of large objects that a Plain-DETR head detects in the 12 future frames forecast from 4 context frames. ATE and RPE of the planned trajectory, CEM planner and protocol of NWM. †Our reproduction.</p></div><div class="lb"><span>Forecasting on Waymo<br>Planning on RECON</span></div></div>
 </div>
 <div class="wall g4">
-  <div class="bn sh"><div class="c mr"><p class="say s22">Real robot</p><p class="n" style="margin-top:24px">82<small>%</small></p><div class="bars"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:64"></i></span><span class="v">64</span></div><div class="row"><span class="n">Cosmos3-Edge</span><span class="track"><i style="--v:72"></i></span><span class="v">72</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:82"></i></span><span class="v">82</span></div></div></div><div class="lb"><b>DPC WAM</b><span>50 rollouts<br>Five tasks</span></div></div>
-  <div class="bn sh d1"><div class="c mp"><p class="say s22">RoboCasa-365</p><p class="n" style="margin-top:24px">47.6</p><div class="bars"><div class="row"><span class="n">GR00T N1.5</span><span class="track"><i style="--v:23.9"></i></span><span class="v">23.9</span></div><div class="row"><span class="n">RLDX-1</span><span class="track"><i style="--v:36"></i></span><span class="v">36.0</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:47.6"></i></span><span class="v">47.6</span></div></div></div><div class="lb"><b>DPC WAM</b><span>Success rate (%)<br>Total</span></div></div>
-  <div class="bn sh"><div class="c k"><p class="say s22">RoboTwin 2.0</p><p class="n" style="margin-top:24px">92.9</p><div class="bars"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:82.7"></i></span><span class="v">82.7</span></div><div class="row"><span class="n">OpenWAM</span><span class="track"><i style="--v:93.7"></i></span><span class="v">93.7</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:92.9"></i></span><span class="v">92.9</span></div></div></div><div class="lb"><b>DPC WAM</b><span>Full fine-tuning<br>Clean scenes</span></div></div>
-  <div class="bn sh d1"><div class="c w"><p class="say s22">RoboLab</p><p class="n" style="margin-top:24px">20.0</p><div class="bars"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:13.5"></i></span><span class="v">13.5</span></div><div class="row"><span class="n">DreamZero</span><span class="track"><i style="--v:14.1"></i></span><span class="v">14.1</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:20"></i></span><span class="v">20.0</span></div></div></div><div class="lb"><b>DPC WAM</b><span>Success rate (%)<br>Complex tasks</span></div></div>
+  <div class="bn sh"><div class="c mr"><p class="say s22">Real robot</p><p class="n" style="margin-top:24px">82<small>%</small></p><div class="bars"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:64"></i></span><span class="v">64</span></div><div class="row"><span class="n">Cosmos3-Edge</span><span class="track"><i style="--v:72"></i></span><span class="v">72</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:82"></i></span><span class="v">82</span></div></div></div><div class="clip"><video src="assets/rollouts/real_robot.mp4" poster="assets/rollouts/real_robot.jpg" muted loop playsinline preload="metadata" aria-label="Four successful DPC-WAM rollouts on the real Franka FR3"></video><span class="spd">3× speed</span></div><div class="lb"><span>50 rollouts<br>Five tasks</span></div></div>
+  <div class="bn sh d1"><div class="c mp"><p class="say s22">RoboCasa-365</p><p class="n" style="margin-top:24px">47.6</p><div class="bars"><div class="row"><span class="n">GR00T N1.5</span><span class="track"><i style="--v:23.9"></i></span><span class="v">23.9</span></div><div class="row"><span class="n">RLDX-1</span><span class="track"><i style="--v:36"></i></span><span class="v">36.0</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:47.6"></i></span><span class="v">47.6</span></div></div></div><div class="clip"><video src="assets/rollouts/robocasa.mp4" poster="assets/rollouts/robocasa.jpg" muted loop playsinline preload="metadata" aria-label="Successful DPC-WAM rollouts on RoboCasa-365"></video><span class="spd">6× speed</span></div><div class="lb"><span>Success rate (%)<br>Total</span></div></div>
+  <div class="bn sh"><div class="c k"><p class="say s22">RoboTwin 2.0</p><p class="n" style="margin-top:24px">92.9</p><div class="bars"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:82.7"></i></span><span class="v">82.7</span></div><div class="row"><span class="n">OpenWAM</span><span class="track"><i style="--v:93.7"></i></span><span class="v">93.7</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:92.9"></i></span><span class="v">92.9</span></div></div></div><div class="clip"><video src="assets/rollouts/robotwin.mp4" poster="assets/rollouts/robotwin.jpg" muted loop playsinline preload="metadata" aria-label="Successful DPC-WAM rollouts on RoboTwin 2.0"></video><span class="spd">3× speed</span></div><div class="lb"><span>Full fine-tuning<br>Clean scenes</span></div></div>
+  <div class="bn sh d1"><div class="c w"><p class="say s22">RoboLab</p><p class="n" style="margin-top:24px">20.0</p><div class="bars"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:13.5"></i></span><span class="v">13.5</span></div><div class="row"><span class="n">DreamZero</span><span class="track"><i style="--v:14.1"></i></span><span class="v">14.1</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:20"></i></span><span class="v">20.0</span></div></div></div><div class="clip"><video src="assets/rollouts/robolab.mp4" poster="assets/rollouts/robolab.jpg" muted loop playsinline preload="metadata" aria-label="Successful DPC-WAM rollouts on RoboLab"></video><span class="spd">3× speed</span></div><div class="lb"><span>Success rate (%)<br>Complex tasks</span></div></div>
 </div>
 <div class="wall"><div class="plate sh"><div class="in g3 t3"><table class="tbl" id="tbl-rc">
 <caption>RoboCasa-365</caption>
@@ -158,7 +145,7 @@
 <tr class="ours"><td class="l">DPC-WAM</td><td>1.5B</td><td>24.7</td><td>22.8</td><td>29.7</td><td>20.0</td></tr>
 </tbody>
 </table>
-</div><div class="lb k"><b>DPC WAM</b><span>The smallest model in every comparison<br>No pretrained multimodal LLM or video generator</span></div></div></div>
+</div><div class="lb k"><span>Comparable to recent VLAs and WAMs with 1.5B parameters, the smallest model in every comparison<br>Trained from scratch on 4,500 hours of robot data, with no pretrained multimodal LLM or video generator</span></div></div></div>
 <div class="wall tl" style="grid-template-columns:1fr 1.2fr">
   <div style="display:grid;gap:26px"><div class="plate sh"><div class="in"><div class="abl" data-anim role="img" aria-label="Success rate and channel std of each design choice of DPC-WAM on RoboCasa">
 <div class="abl-head"><span></span><span></span><span class="abl-ax"><em style="--x:0">0</em><em style="--x:20">20</em><em style="--x:40">40</em><em style="--x:60">60</em><em style="--x:80">80</em><u>Success rate (%)</u></span><span class="abl-ax std"><em style="--x:0">0</em><em style="--x:80">1</em><u>Channel std</u></span></div>
@@ -186,12 +173,12 @@
 <div class="abl-r" style="--i:10"><span class="abl-l mono">e2e<i>+</i>sto<i>+</i>skip<i>+</i>PC</span><span class="abl-t"><i style="--v:72.22"></i><b data-n="72.2" data-d="1">72.2</b></span><span class="abl-s"><i style="--s:0.5649"></i><b data-n="0.56" data-d="2">0.56</b></span></div>
 </div></div>
 </div>
-<p class="cap">Each row is DPC-WAM with one choice changed: a <b>bold</b> name replaces a component and a <s>struck</s> name removes it. The line marks DPC-WAM. Success rate over the 18 atomic-seen tasks; the baselines are the Atomic-Seen numbers of the public leaderboard.</p></div><div class="lb"><b>DPC</b><span>Ablation<br>RoboCasa</span></div></div>
+<p class="cap">Each row is DPC-WAM with one choice changed: a <b>bold</b> name replaces a component and a <s>struck</s> name removes it. The line marks DPC-WAM. Success rate over the 18 atomic-seen tasks; the baselines are the Atomic-Seen numbers of the public leaderboard.</p></div><div class="lb"><span>Ablation<br>RoboCasa</span></div></div>
     <div class="plate sh"><div class="in clps" style="padding:18px 20px"><p class="clps-h">What collapse looks like</p>
 <div class="clps-r"><span>Input</span><img src="assets/collapse/ep4909_wrist_input.jpg" alt="Wrist-camera frames of a held-out RoboCasa episode"></div>
 <div class="clps-r ours"><span>DPC-WAM</span><img src="assets/collapse/ep4909_wrist_dpc.jpg" alt="PCA of the DPC-WAM encoder latents"></div>
 <div class="clps-r"><span>Without predictive coding</span><img src="assets/collapse/ep4909_wrist_collapsed.jpg" alt="PCA of the encoder latents trained without predictive coding"></div>
-<p class="cap">First three principal components of the encoder latents on a held-out episode, after removing the mean token of each position. With predictive coding the latent follows the object in view. Without it, the structure of the scene is gone.</p></div><div class="lb"><b>DPC WAM</b><span>Encoder latents<br>RoboCasa, wrist camera</span></div></div></div>
+<p class="cap">First three principal components of the encoder latents on a held-out episode, after removing the mean token of each position. With predictive coding the latent follows the object in view. Without it, the structure of the scene is gone.</p></div><div class="lb"><span>Encoder latents<br>RoboCasa, wrist camera</span></div></div></div>
   <div style="display:grid;gap:26px"><div class="bn sh"><div class="c mr"><p class="say s34">Predictive coding prevents collapse.</p><p class="tx">Without it, the success rate falls to 44.1% and the channel std to 0.15. SIGReg spreads the latent evenly, at the lowest success rate among our variants, 38.6%.</p></div></div>
     <div class="plate sh"><div class="in" style="padding:18px 20px"><img src="assets/fig/action_probe.svg" alt="Action probing on DROID"><p class="cap">An action probe recovers end-effector positions with an average error of 3.01 cm from DPC features, against 3.59 cm from DINOv3 features.</p></div></div>
     <div class="plate sh"><div class="in" style="padding:18px 20px"><div class="rr" data-anim role="img" aria-label="Real-robot success rate per task, average score and overall success rate">
@@ -203,7 +190,7 @@
 <div class="rr-g "><div class="rr-b"><span class="p0" style="--v:60.0;--i:0"><b data-n="60" data-d="0">60</b><i></i></span><span class="p1" style="--v:60.0;--i:1"><b data-n="60" data-d="0">60</b><i></i></span><span class="p2" style="--v:70.0;--i:2"><b data-n="70" data-d="0">70</b><i></i></span></div><span class="rr-n">Tape</span></div>
 <div class="rr-g sep"><div class="rr-b"><span class="p0" style="--v:76.9;--i:0"><b data-n="76.9" data-d="1">76.9</b><i></i></span><span class="p1" style="--v:81.0;--i:1"><b data-n="81.0" data-d="1">81.0</b><i></i></span><span class="p2" style="--v:88.9;--i:2"><b data-n="88.9" data-d="1">88.9</b><i></i></span></div><span class="rr-n">Score</span></div>
 <div class="rr-g sep"><div class="rr-b"><span class="p0" style="--v:64.0;--i:0"><b data-n="64" data-d="0">64</b><i></i></span><span class="p1" style="--v:72.0;--i:1"><b data-n="72" data-d="0">72</b><i></i></span><span class="p2" style="--v:82.0;--i:2"><b data-n="82" data-d="0">82</b><i></i></span></div><span class="rr-n">Overall</span></div>
-</div></div></div><div class="lb"><b>DPC WAM</b><span>Real robot<br>Franka FR3, 10 rollouts per task</span></div></div></div>
+</div></div></div><div class="lb"><span>Real robot<br>Franka FR3, 10 rollouts per task</span></div></div></div>
 </div>
 
 <div class="bar" id="futures">Imagined futures <small>held-out AgiBot clips, three views in sync</small></div>
@@ -257,13 +244,12 @@
   <nav class="toc sh">
     <p class="toc-h">On this page</p>
     <a href="#rollouts"><span>01</span>Rollouts</a>
-    <a href="#settings"><span>02</span>Three settings</a>
-    <a href="#motivation"><span>03</span>Motivation</a>
-    <a href="#method"><span>04</span>Method</a>
-    <a href="#results"><span>05</span>Results</a>
-    <a href="#futures"><span>06</span>Imagined futures</a>
-    <a href="#imagine"><span>07</span>Pick an action</a>
-    <a href="#bib"><span>08</span>BibTeX</a>
+    <a href="#motivation"><span>02</span>Motivation</a>
+    <a href="#method"><span>03</span>Method</a>
+    <a href="#results"><span>04</span>Results</a>
+    <a href="#futures"><span>05</span>Imagined futures</a>
+    <a href="#imagine"><span>06</span>Pick an action</a>
+    <a href="#bib"><span>07</span>BibTeX</a>
   </nav>
   <div class="rlinks sh">
     <a href="#" data-soon><b>arXiv</b><span>soon</span></a>
