@@ -19,3 +19,17 @@
 .pb-time b{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--pb-paper,#fff);opacity:.9}
 @media (max-width:640px){.pb-3d{grid-template-columns:1fr}.pb-key span:last-child{margin-left:0}}
 .pb-fig{width:100%;max-width:860px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid currentColor}
+/* Compact layout: the probe figure on the left, the clip and the two 3D views on the right. */
+.pb-wrap{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:26px;align-items:start}
+.pb-wrap .pb-fig{max-width:none;margin:0;padding:0;border:0;align-self:center}
+.pb-wrap .pb{max-width:none}
+.pb-wrap .pb-cams{font-size:12px}
+.pb-wrap .pb-3d{gap:8px;margin-top:8px}
+.pb-wrap .pb-3d canvas{aspect-ratio:16/10}
+.pb-wrap .pb-3d figcaption{padding:5px 8px 0;font-size:12.5px;gap:6px}
+.pb-wrap .pb-3d figcaption span{font-size:10.5px}
+.pb-wrap .pb-key{font-size:10.5px;gap:3px 12px;margin-top:6px}
+.pb-wrap .pb-key i{width:16px}
+.pb-wrap .pb-time{height:16px}
+.pb-wrap .im-note{font-size:12px}
+@media (max-width:1180px){.pb-wrap{grid-template-columns:1fr}.pb-wrap .pb-fig{max-width:460px}}
