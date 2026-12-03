@@ -1,11 +1,11 @@
 /* Native charts of the Results section. The final state is the default; js/charts.js adds .pre to start a chart from zero
    and removes it when the chart scrolls into view. */
 /* --- RoboCasa design choices: one horizontal bar per model, the channel std of its encoder beside it --- */
-.abl{--lw:11.2em;--gw:6.6em;--sw:92px;--max:80;font-size:13.5px;font-weight:600;line-height:1.15}
+.abl{--lw:11.2em;--gw:6.6em;--sw:92px;--min:30;--max:80;font-size:13.5px;font-weight:600;line-height:1.15}
 .abl-head,.abl-r{display:grid;grid-template-columns:var(--lw) minmax(0,1fr) var(--sw);gap:0 26px;align-items:center}
-.abl-head{grid-template-columns:var(--gw) var(--lw) minmax(0,1fr) var(--sw);height:34px;align-items:end}
+.abl-head{grid-template-columns:calc(var(--gw) - 14px) var(--lw) minmax(0,1fr) var(--sw);height:34px;align-items:end}
 .abl-ax{position:relative;height:100%;font-family:var(--monof);font-size:11px;font-weight:400}
-.abl-ax em{position:absolute;bottom:3px;left:calc(var(--x)/var(--max)*100%);transform:translateX(-50%);font-style:normal;opacity:.7}
+.abl-ax em{position:absolute;bottom:3px;left:calc((var(--x) - var(--min))/(var(--max) - var(--min))*100%);transform:translateX(-50%);font-style:normal;opacity:.7}
 .abl-ax u{position:absolute;top:0;left:0;text-decoration:none;font-family:var(--text);font-size:12.5px;font-weight:800;white-space:nowrap}
 .abl-ax.std{margin-right:34px}
 .abl-g{display:grid;grid-template-columns:var(--gw) minmax(0,1fr);gap:0 12px;align-items:center;padding:5px 0;border-top:1px solid rgba(0,0,0,.2)}
@@ -19,9 +19,9 @@
 .abl-l b{font-weight:700;color:#000}
 .abl-l s{color:#000;text-decoration-thickness:1.5px}
 .abl-t{position:relative;display:flex;align-items:center;gap:6px;height:17px;
-  background:linear-gradient(90deg,rgba(0,0,0,.14) 1px,transparent 1px) 0 0/25% 100%}
-.abl-t::after{content:"";position:absolute;top:-3.5px;bottom:-3.5px;left:calc(72.22/var(--max)*100%);border-left:1.5px dashed var(--acc)}
-.abl-t i{display:block;height:100%;width:calc(var(--v)/var(--max)*100%);background:#8f949c;flex:none;transition:width .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*45ms)}
+  background:linear-gradient(90deg,rgba(0,0,0,.14) 1px,transparent 1px) 0 0/20% 100%}
+.abl-t::after{content:"";position:absolute;top:-3.5px;bottom:-3.5px;left:calc((72.22 - var(--min))/(var(--max) - var(--min))*100%);border-left:1.5px dashed var(--acc)}
+.abl-t i{display:block;height:100%;width:calc((var(--v) - var(--min))/(var(--max) - var(--min))*100%);background:#8f949c;flex:none;transition:width .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*45ms)}
 .abl-g.base .abl-t i{background:#c9ccd1}
 .abl-t b,.abl-s b{font-family:var(--monof);font-size:12px;font-weight:400;font-variant-numeric:tabular-nums;position:relative;z-index:1;background:#fff;padding:0 2px}
 .abl-s{position:relative;height:17px;display:flex;align-items:center;margin-right:34px;border-left:1px solid rgba(0,0,0,.3);border-right:1px solid rgba(0,0,0,.14)}

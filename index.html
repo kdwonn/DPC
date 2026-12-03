@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>DPC: Denoising Predictive Coding</title>
-<link rel="stylesheet" href="css/site.css?v=20261203d">
-<link rel="stylesheet" href="css/rail.css?v=20261203d">
-<link rel="stylesheet" href="css/charts.css?v=20261203d">
-<link rel="stylesheet" href="css/rollouts.css?v=20261203d">
-<link rel="stylesheet" href="css/imagine.css?v=20261203d">
-<link rel="stylesheet" href="css/probe.css?v=20261203d">
-<link rel="stylesheet" href="css/motivation.css?v=20261203d">
+<link rel="stylesheet" href="css/site.css?v=20261203e">
+<link rel="stylesheet" href="css/rail.css?v=20261203e">
+<link rel="stylesheet" href="css/charts.css?v=20261203e">
+<link rel="stylesheet" href="css/rollouts.css?v=20261203e">
+<link rel="stylesheet" href="css/imagine.css?v=20261203e">
+<link rel="stylesheet" href="css/probe.css?v=20261203e">
+<link rel="stylesheet" href="css/motivation.css?v=20261203e">
 </head>
 <body>
 <div class="page">
@@ -180,9 +180,8 @@
 </div><div class="lb k"><span>Comparable to recent VLAs and WAMs with 1.5B parameters, the smallest model in every comparison<br>Trained from scratch on 4,500 hours of robot data, with no pretrained multimodal LLM or video generator</span></div></div></div>
 <div class="wall tl ablrow" style="grid-template-columns:1fr 1.2fr">
   <div class="plate sh"><div class="in"><div class="abl" data-anim role="img" aria-label="Success rate and channel std of each design choice of DPC-WAM on RoboCasa">
-<div class="abl-head"><span></span><span></span><span class="abl-ax"><em style="--x:0">0</em><em style="--x:20">20</em><em style="--x:40">40</em><em style="--x:60">60</em><em style="--x:80">80</em><u>Success rate (%)</u></span><span class="abl-ax std"><em style="--x:0">0</em><em style="--x:80">1</em><u>Channel std</u></span></div>
+<div class="abl-head"><span></span><span></span><span class="abl-ax"><em style="--x:30">30</em><em style="--x:40">40</em><em style="--x:50">50</em><em style="--x:60">60</em><em style="--x:70">70</em><em style="--x:80">80</em><u>Success rate (%)</u></span><span class="abl-ax std"><em style="--x:30">0</em><em style="--x:80">1</em><u>Channel std</u></span></div>
 <div class="abl-g base"><span class="abl-gn">Baselines</span><div class="abl-rows">
-<div class="abl-r" style="--i:0"><span class="abl-l">Diffusion Policy</span><span class="abl-t"><i style="--v:15.70"></i><b data-n="15.7" data-d="1">15.7</b></span><span class="abl-s none"></span></div>
 <div class="abl-r" style="--i:1"><span class="abl-l">π<sub>0</sub></span><span class="abl-t"><i style="--v:34.60"></i><b data-n="34.6" data-d="1">34.6</b></span><span class="abl-s none"></span></div>
 <div class="abl-r" style="--i:2"><span class="abl-l">π<sub>0.5</sub></span><span class="abl-t"><i style="--v:39.60"></i><b data-n="39.6" data-d="1">39.6</b></span><span class="abl-s none"></span></div>
 <div class="abl-r" style="--i:3"><span class="abl-l">GR00T N1.5</span><span class="abl-t"><i style="--v:50.70"></i><b data-n="50.7" data-d="1">50.7</b></span><span class="abl-s none"></span></div>
@@ -205,7 +204,7 @@
 <div class="abl-r" style="--i:10"><span class="abl-l mono">e2e<i>+</i>sto<i>+</i>skip<i>+</i>PC</span><span class="abl-t"><i style="--v:72.22"></i><b data-n="72.2" data-d="1">72.2</b></span><span class="abl-s"><i style="--s:0.5649"></i><b data-n="0.56" data-d="2">0.56</b></span></div>
 </div></div>
 </div>
-<p class="cap">Each row is DPC-WAM with one choice changed: a <b>bold</b> name replaces a component and a <s>struck</s> name removes it. The line marks DPC-WAM. Success rate over the 18 atomic-seen tasks; the baselines are the Atomic-Seen numbers of the public leaderboard.</p></div><div class="lb"><span>Ablation<br>RoboCasa</span></div></div>
+<p class="cap">Each row is DPC-WAM with one choice changed: a <b>bold</b> name replaces a component and a <s>struck</s> name removes it. The line marks DPC-WAM. The success-rate axis starts at 30%. Success rate over the 18 atomic-seen tasks; the baselines are the Atomic-Seen numbers of the public leaderboard.</p></div><div class="lb"><span>Ablation<br>RoboCasa</span></div></div>
   <div class="ablsay">
     <div class="bn sh"><div class="c k"><p class="say s34">Each design choice adds to the success rate.</p><p class="tx">On RoboCasa, DPC-WAM reaches 72.2%. It falls to 68.8% with a frozen encoder, 67.7% with a deterministic predictor and 68.1% without the skip head.</p></div></div>
     <div class="bn sh"><div class="c mr"><p class="say s34">Predictive coding prevents collapse.</p><p class="tx">Without it, the success rate falls to 44.1% and the channel std to 0.15. SIGReg spreads the latent evenly, at the lowest success rate among our variants, 38.6%.</p></div></div>
@@ -293,18 +292,18 @@
   </div>
 </aside>
 </div>
-<script src="js/viewer.js?v=20261203d"></script>
-<script src="js/lib/three.min.js?v=20261203d"></script>
-<script src="assets/imagine/piper.js?v=20261203d"></script>
-<script src="js/imagine.js?v=20261203d"></script>
-<script src="js/wordmark.js?v=20261203d"></script>
-<script src="js/rail.js?v=20261203d"></script>
-<script src="js/charts.js?v=20261203d"></script>
-<script src="js/rollouts.js?v=20261203d"></script>
-<script src="assets/probe/data.js?v=20261203d"></script>
-<script src="js/probecurve.js?v=20261203d"></script>
-<script src="js/probe.js?v=20261203d"></script>
-<script src="js/motivation.js?v=20261203d"></script>
-<script src="js/loophold.js?v=20261203d"></script>
+<script src="js/viewer.js?v=20261203e"></script>
+<script src="js/lib/three.min.js?v=20261203e"></script>
+<script src="assets/imagine/piper.js?v=20261203e"></script>
+<script src="js/imagine.js?v=20261203e"></script>
+<script src="js/wordmark.js?v=20261203e"></script>
+<script src="js/rail.js?v=20261203e"></script>
+<script src="js/charts.js?v=20261203e"></script>
+<script src="js/rollouts.js?v=20261203e"></script>
+<script src="assets/probe/data.js?v=20261203e"></script>
+<script src="js/probecurve.js?v=20261203e"></script>
+<script src="js/probe.js?v=20261203e"></script>
+<script src="js/motivation.js?v=20261203e"></script>
+<script src="js/loophold.js?v=20261203e"></script>
 </body>
 </html>
