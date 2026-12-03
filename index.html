@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/rollouts.css">
 <link rel="stylesheet" href="css/imagine.css">
 <link rel="stylesheet" href="css/probe.css">
+<link rel="stylesheet" href="css/motivation.css">
 </head>
 <body>
 <div class="page">
@@ -49,10 +50,32 @@
 </div>
 
 <div class="bar" id="motivation">Motivation</div>
-<div class="wall motiv">
-  <div class="sheet sh"><p class="kk">Our position</p><h3>A world model should be stochastic, and its representation should be learned end to end with the dynamics.</h3></div>
-  <div class="bn sh"><div class="c mr"><p class="say s28">Stochastic</p><p class="tx">Predicting a distribution over futures improves over regressing a single future: 18.15 vs 15.48 AP<sub>L</sub>(16) on Waymo, both with a frozen encoder.</p></div></div>
-  <div class="bn sh"><div class="c k"><p class="say s28">End to end</p><p class="tx">Training the encoder with the dynamics improves over a frozen tokenizer: 17.17 vs 15.48 AP<sub>L</sub>(16), both deterministic. DPC does both and reaches 19.87.</p></div></div>
+<div class="wall mv">
+  <div class="sheet sh mv-text">
+    <p class="kk">Our position</p>
+    <h3>DPC is a stochastic world model, trained end to end, that predicts in representation space.</h3>
+    <p class="mv-lead">The real world asks for all three.</p>
+    <h4>The future is uncertain, so a world model must be stochastic.</h4>
+    <p>An agent sees only part of the scene. Occlusion, the unobserved intent of other agents and uncertain contact all leave several futures possible from the same observation. A deterministic predictor can only regress to the average of these futures. A stochastic world model represents a distribution over them.</p>
+    <div class="mv-bb" id="mv-bb" role="img" aria-label="Two clips of a square and a disk bouncing in a box. A gray panel hides whether a reflecting bar is behind it. The observed frames are the same; afterwards the square bounces back in one clip and passes through in the other."></div>
+    <p class="mv-cap">A gray panel hides whether a reflecting bar stands behind it. Both clips show the same observed frames, and the square then bounces back in one and passes through in the other. Nothing in the observation says which.</p>
+    <h4>Pixels bury the structure, so it must predict in representation space.</h4>
+    <p>In raw observations, the high-level structure of a scene, such as its objects and how they move, is buried in low-level perceptual detail that is hard to predict and matters little for acting.</p>
+    <h4>Only the dynamics can tell structure from detail, so its encoder must be trained end to end.</h4>
+    <p>Which part is structure and which is detail depends on how the environment evolves. An encoder fixed before the dynamics are learned, whether pretrained for reconstruction or for image semantics, cannot make this choice, and the world model on top of it predicts whatever that encoder happened to keep. An encoder trained end to end with the world model lets prediction itself decide what the latent keeps.</p>
+    <h4>Unfreezing the encoder is not enough.</h4>
+    <p>Video generative models are stochastic, but their encoder is fixed before the generator learns the dynamics. JEPAs learn their representation by prediction, but most predict a single future. Unfreezing the encoder of a generative model does not bring the two together: the encoder can lower the denoising loss without learning a predictive representation, simply by putting less information into the frame being predicted, and its latent collapses.</p>
+  </div>
+  <div class="mv-fix">
+    <div class="bn sh"><div class="c mr">
+      <p class="say s34">Predictive coding tells us which signal to keep.</p>
+      <p class="tx">Predictive coding learns a representation from the error in predicting its input from context. Under this principle, the only useful signal in the denoising loss for the encoder is how informative the past latents are for predicting the future latent, not how easy that latent itself is to predict.</p>
+      <p class="tx">DPC keeps the first signal and discards the second. It stops the gradient at the noisy input, so the loss on a frame reaches the encoder only through the clean context of earlier frames. Teacher-forcing diffusion becomes predictive coding over time, with no new loss.</p>
+      <p class="tx"><a href="#grad-terms">The two gradient terms, in Method &darr;</a></p>
+    </div></div>
+    <div class="plate sh"><div class="in"><img src="assets/motivation/teaser.svg" alt="Left: the loss on a future frame returns to the encoder through the clean context only. Right: success rates of DPC-WAM and prior models on four benchmarks.">
+      <p class="mv-cap">The loss on a future frame trains the denoiser and, through the clean context of earlier frames only, the encoder. The gradient stops at the frame's own noisy input. Right: success rate (%) of DPC-WAM against prior VLAs and WAMs on a real robot and three simulation benchmarks; each panel has its own scale.</p></div></div>
+  </div>
 </div>
 
 <div class="bar" id="method">Method <small>same teacher-forcing recipe, same sampler, no new loss</small></div>
@@ -72,9 +95,17 @@
 <li class="ch">update denoiser and encoder</li></ol></div>
 </div>
 </div></div>
-  <div class="stp sh split"><div><div class="hd"><b>02</b>Two streams, one forward pass</div><div class="in"><img src="assets/fig/overall.svg" alt="Overview of DPC"></div></div>
-    <div class="c mr" style="padding:16px 16px 24px"><p class="say s34">Context-only gradient</p><div class="tok" style="font-style:normal;margin:16px 0 4px"><i class="c"></i><i class="c"></i><i class="c"></i><span class="arr">→</span><i class="n"></i></div><p class="tx">We stop the gradient at the noisy input, so the loss on a frame reaches the encoder only through the clean context of earlier frames.</p><p class="tx">A skip head denoises the latent several frames ahead, which adds a direct long-horizon target.</p></div></div>
-  <div class="stp sh split"><div><div class="hd"><b>03</b>One framework, three settings</div><div class="in g2"><img src="assets/fig/framework_cases.svg" alt="Forecasting, action-conditioned and World-Action Model"><p class="lead">Forecasting, action-conditioned world models and World-Action Models differ only by <b>whether action tokens are included in the input and output</b>.</p></div></div>
+  <div class="stp sh" id="grad-terms"><div class="hd"><b>02</b>What each gradient term asks of the encoder</div><div class="in gt">
+    <p class="lead">The loss on a frame reaches the encoder through the two inputs of the denoiser: <b>the context frames that the frame attends to</b>, and <b>the noisy copy of the frame itself</b>. DPC removes the hatched term.</p>
+    <img class="gt-eq" src="assets/motivation/grad_terms.svg" alt="The gradient of the loss on a frame with respect to the encoder is the sum of a term through the clean context frames and a term through the noisy frames; the second term is hatched.">
+    <div class="gt-terms">
+      <div class="gt-keep"><h4>Context term <span>kept</span></h4><p>It updates the latents of earlier frames so that the frame is denoised more accurately from them. It asks a latent to <b>make the future predictable</b>.</p></div>
+      <div class="gt-drop"><h4>Noisy-frame term <span>removed</span></h4><p>It asks the latent of the frame to be <b>easy to recover from its own noisy copy</b>. A latent that carries less information satisfies it regardless of what the latent says about the future, and leaving this term open collapses the latent (<a href="#results">Results</a>).</p></div>
+    </div>
+  </div></div>
+  <div class="stp sh split"><div><div class="hd"><b>03</b>Two streams, one forward pass</div><div class="in"><img src="assets/fig/overall.svg" alt="Overview of DPC"></div></div>
+    <div class="c mr" style="padding:16px 16px 24px"><p class="say s34">Context-only gradient</p><div class="tok" style="font-style:normal;margin:16px 0 4px"><i class="c"></i><i class="c"></i><i class="c"></i><span class="arr">→</span><i class="n"></i></div><p class="tx">The noisy stream is built from the stop-gradient of the latents, and the clean stream keeps their gradient, so the encoder trains with the context term alone.</p><p class="tx">A skip head denoises the latent several frames ahead, which adds a direct long-horizon target.</p></div></div>
+  <div class="stp sh split"><div><div class="hd"><b>04</b>One framework, three settings</div><div class="in g2"><img src="assets/fig/framework_cases.svg" alt="Forecasting, action-conditioned and World-Action Model"><p class="lead">Forecasting, action-conditioned world models and World-Action Models differ only by <b>whether action tokens are included in the input and output</b>.</p></div></div>
     <div class="c k say s34" style="padding:16px 16px 24px">One world model, both stochastic and trained end to end.</div></div>
 </div>
 
@@ -272,5 +303,6 @@
 <script src="js/rollouts.js"></script>
 <script src="assets/probe/data.js"></script>
 <script src="js/probe.js"></script>
+<script src="js/motivation.js"></script>
 </body>
 </html>

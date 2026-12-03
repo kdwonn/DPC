@@ -1,0 +1,30 @@
+/* Motivation as a short narrative adapted from the paper's introduction, and the gradient decomposition step in Method. */
+.mv{grid-template-columns:1.25fr 1fr;align-items:start}
+.mv-text{display:block;padding:24px 30px 30px}
+.mv-text h3{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.04;max-width:20em;margin-bottom:6px}
+.mv-text h4{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:22px;padding-top:10px;border-top:2px solid #000}
+.mv-text p:not(.kk){font-size:17px;font-weight:500;line-height:1.42;letter-spacing:-.005em;margin-top:6px;max-width:40em}
+.mv-fix{display:grid;gap:22px;min-width:0}
+.mv-fix .c{padding:20px 22px 24px}
+.mv-fix .c p.tx{font-size:16.5px;font-weight:500;line-height:1.4;margin-top:14px}
+.mv-fix .c a{font-weight:800}
+.mv-fix .plate .in{padding:18px 20px 16px}
+.mv-cap{font-size:13.5px;line-height:1.38;margin-top:12px;opacity:.8}
+.gt .gt-eq{display:block;width:min(100%,560px);margin:6px auto 22px}
+.gt-terms{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.gt-terms>div{border-top:2px solid #000;padding-top:10px}
+.gt-terms h4{font-size:22px;font-weight:800;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline}
+.gt-terms h4 span{font-family:var(--monof);font-size:12px;font-weight:400;letter-spacing:0;padding:2px 7px}
+.gt-keep h4 span{background:var(--acc);color:var(--acc-fg)}
+.gt-drop h4 span{color:#b4442a;background:repeating-linear-gradient(45deg,rgba(180,68,42,.28) 0 1px,transparent 1px 5px);box-shadow:inset 0 0 0 1px #b4442a}
+.gt-terms p{font-size:16.5px;line-height:1.4;margin-top:8px;max-width:34em}
+@media (max-width:900px){.mv,.gt-terms{grid-template-columns:1fr}}
+/* The hidden-bar clip under the first paragraph. */
+.mv-text p.mv-lead:not(.kk){font-size:21px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.mv-bb{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;max-width:560px}
+.mv-pane canvas{display:block;width:100%;height:auto}
+.mv-tl{display:flex;gap:2px;height:6px;margin-top:4px}
+.mv-tl i{flex:1;background:#d5d9dd}.mv-tl i.o.on{background:#000}.mv-tl i.on{background:var(--acc)}
+.mv-text .mv-pane p{display:flex;justify-content:space-between;font-family:var(--monof);font-size:12px;font-weight:400;line-height:1.3;margin-top:5px;max-width:none}
+.mv-pane p b{font-weight:400;color:var(--acc)}
+.mv-text p.mv-cap{font-size:13.5px;line-height:1.38;margin-top:8px;opacity:.8}
