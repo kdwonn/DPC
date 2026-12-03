@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>DPC: Denoising Predictive Coding</title>
-<link rel="stylesheet" href="css/site.css?v=20261204e">
-<link rel="stylesheet" href="css/rail.css?v=20261204e">
-<link rel="stylesheet" href="css/charts.css?v=20261204e">
-<link rel="stylesheet" href="css/rollouts.css?v=20261204e">
-<link rel="stylesheet" href="css/imagine.css?v=20261204e">
-<link rel="stylesheet" href="css/probe.css?v=20261204e">
-<link rel="stylesheet" href="css/motivation.css?v=20261204e">
+<link rel="stylesheet" href="css/site.css?v=20261204f">
+<link rel="stylesheet" href="css/rail.css?v=20261204f">
+<link rel="stylesheet" href="css/charts.css?v=20261204f">
+<link rel="stylesheet" href="css/rollouts.css?v=20261204f">
+<link rel="stylesheet" href="css/imagine.css?v=20261204f">
+<link rel="stylesheet" href="css/probe.css?v=20261204f">
+<link rel="stylesheet" href="css/motivation.css?v=20261204f">
 </head>
 <body>
 <div class="page">
@@ -133,10 +133,10 @@
 <p class="cap">AP<sub>L</sub>: AP of large objects that a Plain-DETR head detects in the 12 future frames forecast from 4 context frames. ATE and RPE of the planned trajectory, CEM planner and protocol of NWM. †Our reproduction.</p></div><div class="lb"><span>Forecasting on Waymo<br>Planning on RECON</span></div></div>
 </div>
 <div class="wall g4">
-  <div class="bn sh"><div class="c mr"><p class="say s28">Real robot</p><div class="bars"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:64"></i></span><span class="v">64</span></div><div class="row"><span class="n">Cosmos3-Edge</span><span class="track"><i style="--v:72"></i></span><span class="v">72</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:82"></i></span><span class="v">82</span></div></div></div><div class="clip"><video src="assets/rollouts/real_robot.mp4" poster="assets/rollouts/real_robot.jpg" muted loop playsinline preload="metadata" aria-label="Four successful DPC-WAM rollouts on the real Franka FR3"></video><span class="spd">3× speed</span></div><div class="lb"><span>50 rollouts<br>Five tasks</span></div></div>
-  <div class="bn sh d1"><div class="c mp"><p class="say s28">RoboCasa-365</p><div class="bars"><div class="row"><span class="n">GR00T N1.5</span><span class="track"><i style="--v:23.9"></i></span><span class="v">23.9</span></div><div class="row"><span class="n">RLDX-1</span><span class="track"><i style="--v:36"></i></span><span class="v">36.0</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:47.6"></i></span><span class="v">47.6</span></div></div></div><div class="clip"><video src="assets/rollouts/robocasa.mp4" poster="assets/rollouts/robocasa.jpg" muted loop playsinline preload="metadata" aria-label="Successful DPC-WAM rollouts on RoboCasa-365"></video><span class="spd">6× speed</span></div><div class="lb"><span>Success rate (%)<br>Total</span></div></div>
-  <div class="bn sh"><div class="c k"><p class="say s28">RoboTwin 2.0</p><div class="bars"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:82.7"></i></span><span class="v">82.7</span></div><div class="row"><span class="n">OpenWAM</span><span class="track"><i style="--v:93.7"></i></span><span class="v">93.7</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:92.9"></i></span><span class="v">92.9</span></div></div></div><div class="clip"><video src="assets/rollouts/robotwin.mp4" poster="assets/rollouts/robotwin.jpg" muted loop playsinline preload="metadata" aria-label="Successful DPC-WAM rollouts on RoboTwin 2.0"></video><span class="spd">3× speed</span></div><div class="lb"><span>Full fine-tuning<br>Clean scenes</span></div></div>
-  <div class="bn sh d1"><div class="c w"><p class="say s28">RoboLab</p><div class="bars"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:13.5"></i></span><span class="v">13.5</span></div><div class="row"><span class="n">DreamZero</span><span class="track"><i style="--v:14.1"></i></span><span class="v">14.1</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:20"></i></span><span class="v">20.0</span></div></div></div><div class="clip"><video src="assets/rollouts/robolab.mp4" poster="assets/rollouts/robolab.jpg" muted loop playsinline preload="metadata" aria-label="Successful DPC-WAM rollouts on RoboLab"></video><span class="spd">3× speed</span></div><div class="lb"><span>Success rate (%)<br>Complex tasks</span></div></div>
+  <div class="bn sh"><div class="c mr"><p class="say s28">Real robot</p><div class="bars" style="--bmax:82"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:64"></i></span><span class="v">64</span></div><div class="row"><span class="n">Cosmos3-Edge</span><span class="track"><i style="--v:72"></i></span><span class="v">72</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:82"></i></span><span class="v">82</span></div></div></div><div class="clip"><video src="assets/rollouts/real_robot.mp4" poster="assets/rollouts/real_robot.jpg" muted loop playsinline preload="metadata" aria-label="Four successful DPC-WAM rollouts on the real Franka FR3"></video><span class="spd">3× speed</span></div><div class="lb"><span>50 rollouts<br>Five tasks</span></div></div>
+  <div class="bn sh d1"><div class="c mp"><p class="say s28">RoboCasa-365</p><div class="bars" style="--bmax:47.6"><div class="row"><span class="n">GR00T N1.5</span><span class="track"><i style="--v:23.9"></i></span><span class="v">23.9</span></div><div class="row"><span class="n">RLDX-1</span><span class="track"><i style="--v:36"></i></span><span class="v">36.0</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:47.6"></i></span><span class="v">47.6</span></div></div></div><div class="clip"><video src="assets/rollouts/robocasa.mp4" poster="assets/rollouts/robocasa.jpg" muted loop playsinline preload="metadata" aria-label="Successful DPC-WAM rollouts on RoboCasa-365"></video><span class="spd">6× speed</span></div><div class="lb"><span>Success rate (%)<br>Total</span></div></div>
+  <div class="bn sh"><div class="c k"><p class="say s28">RoboTwin 2.0</p><div class="bars" style="--bmax:93.7"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:82.7"></i></span><span class="v">82.7</span></div><div class="row"><span class="n">OpenWAM</span><span class="track"><i style="--v:93.7"></i></span><span class="v">93.7</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:92.9"></i></span><span class="v">92.9</span></div></div></div><div class="clip"><video src="assets/rollouts/robotwin.mp4" poster="assets/rollouts/robotwin.jpg" muted loop playsinline preload="metadata" aria-label="Successful DPC-WAM rollouts on RoboTwin 2.0"></video><span class="spd">3× speed</span></div><div class="lb"><span>Full fine-tuning<br>Clean scenes</span></div></div>
+  <div class="bn sh d1"><div class="c w"><p class="say s28">RoboLab</p><div class="bars" style="--bmax:20"><div class="row"><span class="n">π<sub>0.5</sub></span><span class="track"><i style="--v:13.5"></i></span><span class="v">13.5</span></div><div class="row"><span class="n">DreamZero</span><span class="track"><i style="--v:14.1"></i></span><span class="v">14.1</span></div><div class="row ours"><span class="n">DPC-WAM</span><span class="track"><i style="--v:20"></i></span><span class="v">20.0</span></div></div></div><div class="clip"><video src="assets/rollouts/robolab.mp4" poster="assets/rollouts/robolab.jpg" muted loop playsinline preload="metadata" aria-label="Successful DPC-WAM rollouts on RoboLab"></video><span class="spd">3× speed</span></div><div class="lb"><span>Success rate (%)<br>Complex tasks</span></div></div>
 </div>
 <div class="wall"><div class="plate sh"><div class="in g3 t3"><table class="tbl" id="tbl-rc">
 <caption>RoboCasa-365</caption>
@@ -295,20 +295,20 @@
   </div>
 </aside>
 </div>
-<script src="js/viewer.js?v=20261204e"></script>
-<script src="js/lib/three.min.js?v=20261204e"></script>
-<script src="assets/imagine/piper.js?v=20261204e"></script>
-<script src="js/imagine.js?v=20261204e"></script>
-<script src="js/wordmark.js?v=20261204e"></script>
-<script src="js/rail.js?v=20261204e"></script>
-<script src="js/charts.js?v=20261204e"></script>
-<script src="js/rollouts.js?v=20261204e"></script>
-<script src="assets/probe/data.js?v=20261204e"></script>
-<script src="js/probecurve.js?v=20261204e"></script>
-<script src="js/probe.js?v=20261204e"></script>
-<script src="js/motivation.js?v=20261204e"></script>
-<script src="assets/pc/data_play.js?v=20261204e"></script>
-<script src="js/pcplay.js?v=20261204e"></script>
-<script src="js/loophold.js?v=20261204e"></script>
+<script src="js/viewer.js?v=20261204f"></script>
+<script src="js/lib/three.min.js?v=20261204f"></script>
+<script src="assets/imagine/piper.js?v=20261204f"></script>
+<script src="js/imagine.js?v=20261204f"></script>
+<script src="js/wordmark.js?v=20261204f"></script>
+<script src="js/rail.js?v=20261204f"></script>
+<script src="js/charts.js?v=20261204f"></script>
+<script src="js/rollouts.js?v=20261204f"></script>
+<script src="assets/probe/data.js?v=20261204f"></script>
+<script src="js/probecurve.js?v=20261204f"></script>
+<script src="js/probe.js?v=20261204f"></script>
+<script src="js/motivation.js?v=20261204f"></script>
+<script src="assets/pc/data_play.js?v=20261204f"></script>
+<script src="js/pcplay.js?v=20261204f"></script>
+<script src="js/loophold.js?v=20261204f"></script>
 </body>
 </html>
