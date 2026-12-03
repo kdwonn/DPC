@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>DPC: Denoising Predictive Coding</title>
-<link rel="stylesheet" href="css/site.css?v=20261203h">
-<link rel="stylesheet" href="css/rail.css?v=20261203h">
-<link rel="stylesheet" href="css/charts.css?v=20261203h">
-<link rel="stylesheet" href="css/rollouts.css?v=20261203h">
-<link rel="stylesheet" href="css/imagine.css?v=20261203h">
-<link rel="stylesheet" href="css/probe.css?v=20261203h">
-<link rel="stylesheet" href="css/motivation.css?v=20261203h">
+<link rel="stylesheet" href="css/site.css?v=20261204a">
+<link rel="stylesheet" href="css/rail.css?v=20261204a">
+<link rel="stylesheet" href="css/charts.css?v=20261204a">
+<link rel="stylesheet" href="css/rollouts.css?v=20261204a">
+<link rel="stylesheet" href="css/imagine.css?v=20261204a">
+<link rel="stylesheet" href="css/probe.css?v=20261204a">
+<link rel="stylesheet" href="css/motivation.css?v=20261204a">
 </head>
 <body>
 <div class="page">
@@ -55,13 +55,13 @@
     <p class="kk">Our position</p>
     <h3>DPC is a stochastic world model, trained end to end, that predicts in representation space.</h3>
     <p class="mv-lead">The real world asks for all three.</p>
-    <h4>The future is uncertain, so a world model must be stochastic.</h4>
+    <h4>The future is uncertain, which calls for a stochastic world model.</h4>
     <p>An agent sees only part of the scene. Occlusion, the unobserved intent of other agents and uncertain contact all leave several futures possible from the same observation. A deterministic predictor can only regress to the average of these futures. A stochastic world model represents a distribution over them.</p>
     <div class="mv-bb" id="mv-bb" role="img" aria-label="Two clips of a square and a disk bouncing in a box. A gray panel hides whether a reflecting bar is behind it. The observed frames are the same; afterwards the square bounces back in one clip and passes through in the other."></div>
     <p class="mv-cap">A gray panel hides whether a reflecting bar stands behind it. Both clips show the same observed frames, and the square then bounces back in one and passes through in the other. Nothing in the observation says which.</p>
-    <h4>Pixels bury the structure, so it must predict in representation space.</h4>
+    <h4>Pixels bury the structure, so DPC predicts in representation space.</h4>
     <p>In raw observations, the high-level structure of a scene, such as its objects and how they move, is buried in low-level perceptual detail that is hard to predict and matters little for acting.</p>
-    <h4>Only the dynamics can tell structure from detail, so its encoder must be trained end to end.</h4>
+    <h4>The dynamics tell structure from detail, so the encoder is trained end to end.</h4>
     <p>Which part is structure and which is detail depends on how the environment evolves. An encoder fixed before the dynamics are learned, whether pretrained for reconstruction or for image semantics, cannot make this choice, and the world model on top of it predicts whatever that encoder happened to keep. An encoder trained end to end with the world model lets prediction itself decide what the latent keeps.</p>
     <h4>Unfreezing the encoder is not enough.</h4>
     <p>Video generative models are stochastic, but their encoder is fixed before the generator learns the dynamics. JEPAs learn their representation by prediction, but most predict a single future. Unfreezing the encoder of a generative model does not bring the two together: the encoder can lower the denoising loss without learning a predictive representation, simply by putting less information into the frame being predicted, and its latent collapses.</p>
@@ -74,8 +74,6 @@
       <p class="tx"><a href="#grad-terms">The two gradient terms, in Method &darr;</a></p>
     </div>
     <div class="pcp"><div><canvas data-pcplay data-w="686" data-h="338" role="img" aria-label="Three clips of previous frames pass through the encoder, which writes blue characters. The clip of the next frame starts as a black and grey noise grid and resolves into blue characters where the context explains it. The rest of the noise goes back to the encoder, which writes a better context. All panes play in sync."></canvas><img data-pcplay-sheet src="assets/pc/play_sheet.jpg" alt=""></div></div></div>
-    <div class="plate sh"><div class="in"><img src="assets/motivation/teaser.svg" alt="Left: the loss on a future frame returns to the encoder through the clean context only. Right: success rates of DPC-WAM and prior models on four benchmarks.">
-      <p class="mv-cap">The loss on a future frame trains the denoiser and, through the clean context of earlier frames only, the encoder. The gradient stops at the frame's own noisy input. Right: success rate (%) of DPC-WAM against prior VLAs and WAMs on a real robot and three simulation benchmarks; each panel has its own scale.</p></div></div>
   </div>
 </div>
 
@@ -293,20 +291,20 @@
   </div>
 </aside>
 </div>
-<script src="js/viewer.js?v=20261203h"></script>
-<script src="js/lib/three.min.js?v=20261203h"></script>
-<script src="assets/imagine/piper.js?v=20261203h"></script>
-<script src="js/imagine.js?v=20261203h"></script>
-<script src="js/wordmark.js?v=20261203h"></script>
-<script src="js/rail.js?v=20261203h"></script>
-<script src="js/charts.js?v=20261203h"></script>
-<script src="js/rollouts.js?v=20261203h"></script>
-<script src="assets/probe/data.js?v=20261203h"></script>
-<script src="js/probecurve.js?v=20261203h"></script>
-<script src="js/probe.js?v=20261203h"></script>
-<script src="js/motivation.js?v=20261203h"></script>
-<script src="assets/pc/data_play.js?v=20261203h"></script>
-<script src="js/pcplay.js?v=20261203h"></script>
-<script src="js/loophold.js?v=20261203h"></script>
+<script src="js/viewer.js?v=20261204a"></script>
+<script src="js/lib/three.min.js?v=20261204a"></script>
+<script src="assets/imagine/piper.js?v=20261204a"></script>
+<script src="js/imagine.js?v=20261204a"></script>
+<script src="js/wordmark.js?v=20261204a"></script>
+<script src="js/rail.js?v=20261204a"></script>
+<script src="js/charts.js?v=20261204a"></script>
+<script src="js/rollouts.js?v=20261204a"></script>
+<script src="assets/probe/data.js?v=20261204a"></script>
+<script src="js/probecurve.js?v=20261204a"></script>
+<script src="js/probe.js?v=20261204a"></script>
+<script src="js/motivation.js?v=20261204a"></script>
+<script src="assets/pc/data_play.js?v=20261204a"></script>
+<script src="js/pcplay.js?v=20261204a"></script>
+<script src="js/loophold.js?v=20261204a"></script>
 </body>
 </html>
