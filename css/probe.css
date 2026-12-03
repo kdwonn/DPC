@@ -19,17 +19,25 @@
 .pb-time b{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--pb-paper,#fff);opacity:.9}
 @media (max-width:640px){.pb-3d{grid-template-columns:1fr}.pb-key span:last-child{margin-left:0}}
 .pb-fig{width:100%;max-width:860px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid currentColor}
-/* Compact layout: the probe figure on the left, the clip and the two 3D views on the right. */
-.pb-wrap{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:26px;align-items:start}
-.pb-wrap .pb-fig{max-width:none;margin:0;padding:0;border:0;align-self:center}
-.pb-wrap .pb{max-width:none}
-.pb-wrap .pb-cams{font-size:12px}
-.pb-wrap .pb-3d{gap:8px;margin-top:8px}
-.pb-wrap .pb-3d canvas{aspect-ratio:16/10}
-.pb-wrap .pb-3d figcaption{padding:5px 8px 0;font-size:12.5px;gap:6px}
+/* Compact layout: one grid. Clip tabs and title on top; the probe figure over the three-camera clip on the left, the two
+   3D views filling the same height on the right; legend and scrub bar below. */
+.pb-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:20px;padding:16px 20px 18px;grid-template-rows:auto auto 1fr auto auto auto auto auto;
+  grid-template-areas:"tabs tabs" "head head" "fig d3" "cams d3" "video d3" "key key" "ctl ctl" "note note"}
+.pb-wrap .pb{display:contents}
+.pb-wrap .im-tabs{grid-area:tabs}
+.pb-wrap .im-head{grid-area:head;margin-bottom:10px}
+.pb-wrap .pb-fig{grid-area:fig;max-width:none;margin:0 0 12px;padding:0;border:0;align-self:center}
+.pb-wrap .pb-cams{grid-area:cams;font-size:11.5px;margin-bottom:3px}
+.pb-wrap video{grid-area:video;display:block;width:100%;aspect-ratio:960/180;background:#222}
+.pb-wrap .pb-3d{grid-area:d3;gap:8px;margin:0}
+.pb-wrap .pb-3d figure{display:flex;flex-direction:column}
+.pb-wrap .pb-3d canvas{flex:1;aspect-ratio:auto;min-height:150px;height:0;contain:size}
+.pb-wrap .pb-3d figcaption{padding:5px 8px 0;font-size:12.5px;gap:2px 6px}
 .pb-wrap .pb-3d figcaption span{font-size:10.5px}
-.pb-wrap .pb-key{font-size:10.5px;gap:3px 12px;margin-top:6px}
+.pb-wrap .pb-key{grid-area:key;font-size:10.5px;gap:3px 14px;margin-top:8px}
 .pb-wrap .pb-key i{width:16px}
+.pb-wrap .im-ctl{grid-area:ctl;margin-top:8px;max-width:none}
 .pb-wrap .pb-time{height:16px}
-.pb-wrap .im-note{font-size:12px}
-@media (max-width:1180px){.pb-wrap{grid-template-columns:1fr}.pb-wrap .pb-fig{max-width:460px}}
+.pb-wrap .im-note{grid-area:note;font-size:12px;margin-top:8px;max-width:none}
+@media (max-width:1180px){.pb-wrap{grid-template-columns:1fr;grid-template-areas:"tabs" "head" "fig" "cams" "video" "d3" "key" "ctl" "note"}.pb-wrap .pb-fig{max-width:460px}.pb-wrap .pb-3d{margin-top:8px}.pb-wrap .pb-3d canvas{height:auto;aspect-ratio:16/10;contain:none}}
+.pb-wrap .pb-3d figcaption span{white-space:normal}
