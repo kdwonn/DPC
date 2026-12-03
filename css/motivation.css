@@ -43,4 +43,6 @@
 .mv-fix .c p.tx{font-size:18px}
 .mv-fix .plate .in{padding:26px 30px 24px}
 .mv-fix .plate .in>*{display:block;max-width:var(--mv-col);margin-left:auto;margin-right:auto}
-.mv-text .mv-bb{max-width:700px;margin-left:max(0px,calc((100% - var(--mv-col))/2));margin-right:auto}
+.mv-text .mv-bb{max-width:460px;gap:12px;margin-left:max(0px,calc((100% - var(--mv-col))/2));margin-right:auto}
+.mv-text .mv-bb .mv-pane p{font-size:11px}
+.mv-text p.mv-cap:not(.kk){font-size:13.5px;max-width:var(--mv-col)}
