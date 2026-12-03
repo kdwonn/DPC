@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>DPC: Denoising Predictive Coding</title>
-<link rel="stylesheet" href="css/site.css?v=20261203g">
-<link rel="stylesheet" href="css/rail.css?v=20261203g">
-<link rel="stylesheet" href="css/charts.css?v=20261203g">
-<link rel="stylesheet" href="css/rollouts.css?v=20261203g">
-<link rel="stylesheet" href="css/imagine.css?v=20261203g">
-<link rel="stylesheet" href="css/probe.css?v=20261203g">
-<link rel="stylesheet" href="css/motivation.css?v=20261203g">
+<link rel="stylesheet" href="css/site.css?v=20261203h">
+<link rel="stylesheet" href="css/rail.css?v=20261203h">
+<link rel="stylesheet" href="css/charts.css?v=20261203h">
+<link rel="stylesheet" href="css/rollouts.css?v=20261203h">
+<link rel="stylesheet" href="css/imagine.css?v=20261203h">
+<link rel="stylesheet" href="css/probe.css?v=20261203h">
+<link rel="stylesheet" href="css/motivation.css?v=20261203h">
 </head>
 <body>
 <div class="page">
@@ -72,7 +72,8 @@
       <p class="tx">Predictive coding learns a representation from the error in predicting its input from context. Under this principle, the only useful signal in the denoising loss for the encoder is how informative the past latents are for predicting the future latent, not how easy that latent itself is to predict.</p>
       <p class="tx">DPC keeps the first signal and discards the second. It stops the gradient at the noisy input, so the loss on a frame reaches the encoder only through the clean context of earlier frames. Teacher-forcing diffusion becomes predictive coding over time, with no new loss.</p>
       <p class="tx"><a href="#grad-terms">The two gradient terms, in Method &darr;</a></p>
-    </div></div>
+    </div>
+    <div class="pcp"><div><canvas data-pcplay data-w="686" data-h="338" role="img" aria-label="Three clips of previous frames pass through the encoder, which writes blue characters. The clip of the next frame starts as a black and grey noise grid and resolves into blue characters where the context explains it. The rest of the noise goes back to the encoder, which writes a better context. All panes play in sync."></canvas><img data-pcplay-sheet src="assets/pc/play_sheet.jpg" alt=""></div></div></div>
     <div class="plate sh"><div class="in"><img src="assets/motivation/teaser.svg" alt="Left: the loss on a future frame returns to the encoder through the clean context only. Right: success rates of DPC-WAM and prior models on four benchmarks.">
       <p class="mv-cap">The loss on a future frame trains the denoiser and, through the clean context of earlier frames only, the encoder. The gradient stops at the frame's own noisy input. Right: success rate (%) of DPC-WAM against prior VLAs and WAMs on a real robot and three simulation benchmarks; each panel has its own scale.</p></div></div>
   </div>
@@ -292,18 +293,20 @@
   </div>
 </aside>
 </div>
-<script src="js/viewer.js?v=20261203g"></script>
-<script src="js/lib/three.min.js?v=20261203g"></script>
-<script src="assets/imagine/piper.js?v=20261203g"></script>
-<script src="js/imagine.js?v=20261203g"></script>
-<script src="js/wordmark.js?v=20261203g"></script>
-<script src="js/rail.js?v=20261203g"></script>
-<script src="js/charts.js?v=20261203g"></script>
-<script src="js/rollouts.js?v=20261203g"></script>
-<script src="assets/probe/data.js?v=20261203g"></script>
-<script src="js/probecurve.js?v=20261203g"></script>
-<script src="js/probe.js?v=20261203g"></script>
-<script src="js/motivation.js?v=20261203g"></script>
-<script src="js/loophold.js?v=20261203g"></script>
+<script src="js/viewer.js?v=20261203h"></script>
+<script src="js/lib/three.min.js?v=20261203h"></script>
+<script src="assets/imagine/piper.js?v=20261203h"></script>
+<script src="js/imagine.js?v=20261203h"></script>
+<script src="js/wordmark.js?v=20261203h"></script>
+<script src="js/rail.js?v=20261203h"></script>
+<script src="js/charts.js?v=20261203h"></script>
+<script src="js/rollouts.js?v=20261203h"></script>
+<script src="assets/probe/data.js?v=20261203h"></script>
+<script src="js/probecurve.js?v=20261203h"></script>
+<script src="js/probe.js?v=20261203h"></script>
+<script src="js/motivation.js?v=20261203h"></script>
+<script src="assets/pc/data_play.js?v=20261203h"></script>
+<script src="js/pcplay.js?v=20261203h"></script>
+<script src="js/loophold.js?v=20261203h"></script>
 </body>
 </html>

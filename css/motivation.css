@@ -46,3 +46,8 @@
 .mv-text .mv-bb{max-width:460px;gap:12px;margin-left:max(0px,calc((100% - var(--mv-col))/2));margin-right:auto}
 .mv-text .mv-bb .mv-pane p{font-size:11px}
 .mv-text p.mv-cap:not(.kk){font-size:13.5px;max-width:var(--mv-col)}
+/* Predictive-coding concept panel: a white band under the blue statement, in the same reading column. */
+.pcp{background:#fff;color:#111;padding:24px 30px}
+.pcp>div{max-width:var(--mv-col);margin:0 auto}
+.pcp canvas{display:block;width:100%;max-width:686px;height:auto;aspect-ratio:686/338}
+.pcp img{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
