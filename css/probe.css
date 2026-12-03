@@ -22,11 +22,11 @@
 /* Compact layout: one grid. Clip tabs and title on top; the probe figure over the three-camera clip on the left, the two
    3D views filling the same height on the right; legend and scrub bar below. */
 .pb-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:20px;padding:16px 20px 18px;grid-template-rows:auto auto 1fr auto auto auto auto auto;
-  grid-template-areas:"tabs tabs" "head head" "fig d3" "cams d3" "video d3" "key key" "ctl ctl" "note note"}
+  grid-template-areas:"head head" "tabs tabs" "fig d3" "cams d3" "video d3" "key key" "ctl ctl" "note note"}
 .pb-wrap .pb{display:contents}
 .pb-wrap .im-tabs{grid-area:tabs}
 .pb-wrap .im-head{grid-area:head;margin-bottom:10px}
-.pb-wrap .pb-fig{grid-area:fig;max-width:none;margin:0 0 12px;padding:0;border:0;align-self:center}
+.pb-wrap .pb-fig{grid-area:fig;max-width:none;margin:0 0 10px;padding:0;border:0;align-self:center;width:100%}
 .pb-wrap .pb-cams{grid-area:cams;font-size:11.5px;margin-bottom:3px}
 .pb-wrap video{grid-area:video;display:block;width:100%;aspect-ratio:960/180;background:#222}
 .pb-wrap .pb-3d{grid-area:d3;gap:8px;margin:0}
@@ -39,5 +39,23 @@
 .pb-wrap .im-ctl{grid-area:ctl;margin-top:8px;max-width:none}
 .pb-wrap .pb-time{height:16px}
 .pb-wrap .im-note{grid-area:note;font-size:12px;margin-top:8px;max-width:none}
-@media (max-width:1180px){.pb-wrap{grid-template-columns:1fr;grid-template-areas:"tabs" "head" "fig" "cams" "video" "d3" "key" "ctl" "note"}.pb-wrap .pb-fig{max-width:460px}.pb-wrap .pb-3d{margin-top:8px}.pb-wrap .pb-3d canvas{height:auto;aspect-ratio:16/10;contain:none}}
+@media (max-width:1180px){.pb-wrap{grid-template-columns:1fr;grid-template-areas:"head" "tabs" "fig" "cams" "video" "d3" "key" "ctl" "note"}.pb-wrap .pb-fig{max-width:460px}.pb-wrap .pb-3d{margin-top:8px}.pb-wrap .pb-3d canvas{height:auto;aspect-ratio:16/10;contain:none}}
 .pb-wrap .pb-3d figcaption span{white-space:normal}
+/* Native probe curve */
+.pcurve svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.pcurve .g{stroke:#111;stroke-opacity:.14;stroke-width:1}
+.pcurve .ax{stroke:#111;stroke-width:1.2}
+.pcurve .t{font:10.5px var(--monof);fill:#111;fill-opacity:.75}
+.pcurve .lab{font:800 11.5px var(--franklin);fill:#111;letter-spacing:-.01em}
+.pcurve .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.3,.6,.3,1)}
+.pcurve .pt{transition:opacity .25s linear;transition-delay:calc(var(--i)*110ms)}
+.pcurve .end{font:700 11.5px var(--monof);transition:opacity .3s linear 1.3s}
+.pcurve .key{font:700 11.5px var(--franklin)}
+.pcurve .dino .ln{stroke:#767676}.pcurve .dino .pt,.pcurve .dino .end,.pcurve text.dino{fill:#767676}
+.pcurve .dpc .ln{stroke:var(--pred-frame,#1a3190)}.pcurve .dpc .pt,.pcurve .dpc .end,.pcurve text.dpc{fill:var(--pred-frame,#1a3190)}
+.pcurve.pre .ln{stroke-dashoffset:1;transition:none}
+.pcurve.pre .pt,.pcurve.pre .end{opacity:0;transition:none}
+.pcurve .hl{stroke:#111;stroke-width:1;stroke-dasharray:3 3}
+.pcurve .hb{fill:#fff;stroke:#111;stroke-width:1}
+.pcurve .ht{font:700 10.5px var(--monof);white-space:pre}
+@media (prefers-reduced-motion:reduce){.pcurve .ln,.pcurve .pt,.pcurve .end{transition:none}}
