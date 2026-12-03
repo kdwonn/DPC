@@ -53,12 +53,17 @@
 <div class="wall mv">
   <div class="sheet sh mv-text">
     <p class="kk">Our position</p>
-    <h3>A world model should be stochastic, and its representation should be learned end to end with the dynamics.</h3>
-    <h4>Why stochastic</h4>
-    <p>An agent sees only part of the scene. Occlusion, the unobserved intent of other agents and uncertain contact all leave several futures possible from the same observation. A deterministic predictor can only regress to the average of these futures, whereas a stochastic world model represents a distribution over them.</p>
-    <h4>Why end to end</h4>
-    <p>In raw observations, the high-level structure of a scene, such as its objects and how they move, is buried in low-level perceptual detail that is hard to predict and matters little for acting. Which part is structure and which is detail depends on how the environment evolves. An encoder fixed before the dynamics are learned, whether pretrained for reconstruction or for image semantics, cannot make this choice. An encoder trained end to end with the world model lets prediction itself decide what the latent keeps.</p>
-    <h4>Why unfreezing the encoder is not enough</h4>
+    <h3>DPC is a stochastic world model, trained end to end, that predicts in representation space.</h3>
+    <p class="mv-lead">The real world asks for all three.</p>
+    <h4>The future is uncertain, so a world model must be stochastic.</h4>
+    <p>An agent sees only part of the scene. Occlusion, the unobserved intent of other agents and uncertain contact all leave several futures possible from the same observation. A deterministic predictor can only regress to the average of these futures. A stochastic world model represents a distribution over them.</p>
+    <div class="mv-bb" id="mv-bb" role="img" aria-label="Two clips of a square and a disk bouncing in a box. A gray panel hides whether a reflecting bar is behind it. The observed frames are the same; afterwards the square bounces back in one clip and passes through in the other."></div>
+    <p class="mv-cap">A gray panel hides whether a reflecting bar stands behind it. Both clips show the same observed frames, and the square then bounces back in one and passes through in the other. Nothing in the observation says which.</p>
+    <h4>Pixels bury the structure, so it must predict in representation space.</h4>
+    <p>In raw observations, the high-level structure of a scene, such as its objects and how they move, is buried in low-level perceptual detail that is hard to predict and matters little for acting.</p>
+    <h4>Only the dynamics can tell structure from detail, so its encoder must be trained end to end.</h4>
+    <p>Which part is structure and which is detail depends on how the environment evolves. An encoder fixed before the dynamics are learned, whether pretrained for reconstruction or for image semantics, cannot make this choice, and the world model on top of it predicts whatever that encoder happened to keep. An encoder trained end to end with the world model lets prediction itself decide what the latent keeps.</p>
+    <h4>Unfreezing the encoder is not enough.</h4>
     <p>Video generative models are stochastic, but their encoder is fixed before the generator learns the dynamics. JEPAs learn their representation by prediction, but most predict a single future. Unfreezing the encoder of a generative model does not bring the two together: the encoder can lower the denoising loss without learning a predictive representation, simply by putting less information into the frame being predicted, and its latent collapses.</p>
   </div>
   <div class="mv-fix">
@@ -298,5 +303,6 @@
 <script src="js/rollouts.js"></script>
 <script src="assets/probe/data.js"></script>
 <script src="js/probe.js"></script>
+<script src="js/motivation.js"></script>
 </body>
 </html>
