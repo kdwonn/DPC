@@ -269,7 +269,7 @@ pre{color:#fff}
 .fcrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.9fr)}
 .lb>span+span{text-align:right;font-weight:500;opacity:.7}
 /* Highlights under the opening viewer: three equal blocks. */
-.hl{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr);align-items:stretch}
+.hl{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);align-items:stretch}
 .hl .bn{display:flex}
-.hl .bn>.c{flex:1;padding:18px 20px 24px}
+.hl .bn>.c{flex:1;padding:18px 22px 24px;display:flex;flex-direction:column;justify-content:center}
 .hl .c p.tx{font-size:16.5px}
