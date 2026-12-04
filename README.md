@@ -1,4 +1,25 @@
-# Denoising Predictive Coding (DPC)
+<h1 align="center">Denoising Predictive Coding (DPC)</h1>
+
+<p align="center"><b>End-to-End Generative World Models</b></p>
+
+<p align="center">
+  <a href="https://kdwonn.github.io/">Dongwon Kim</a><sup>1</sup> &nbsp;
+  <a href="https://yehogwon.github.io/">Yeho Gwon</a><sup>2</sup> &nbsp;
+  <a href="https://gawon1224.github.io/">Gawon Seo</a><sup>2</sup> &nbsp;
+  <a href="https://yingwangg.github.io/">Ying Wang</a><sup>3</sup> &nbsp;
+  <a href="https://gaoyuezhou.github.io/">Gaoyue Zhou</a><sup>3</sup> &nbsp;
+  <a href="https://jeanyson.github.io/">Jeany Son</a><sup>2</sup> &nbsp;
+  <a href="https://suhakwak.github.io/">Suha Kwak</a><sup>2</sup>
+</p>
+
+<p align="center"><sup>1</sup>KAIST &nbsp; <sup>2</sup>POSTECH &nbsp; <sup>3</sup>NYU</p>
+
+<p align="center">
+  <a href="https://kdwonn.github.io/dpc/"><b>Project page</b></a> &nbsp;|&nbsp;
+  <a href="https://kdwonn.github.io/dpc/assets/paper/DPC.pdf"><b>Paper (PDF)</b></a> &nbsp;|&nbsp;
+  <a href="https://huggingface.co/kdwon/DPC"><b>Checkpoints</b></a> &nbsp;|&nbsp;
+  arXiv (soon)
+</p>
 
 Code and training recipes for **Denoising Predictive Coding: End-to-End Generative World Models**.
 
@@ -14,12 +35,13 @@ attends to itself and to all earlier clean blocks, never to its own clean copy.
 World models predict how an environment evolves from past observations and actions, a basis for policy learning and
 planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a
 stochastic world model whose representation is learned end to end with the dynamics. However, existing stochastic world
-models predict in pixels or in reconstruction-oriented VAE features, which are fixed before the dynamics are learned. To
-address this, we propose Denoising Predictive Coding (DPC), which learns a high-level representation end to end by
-predictive coding with the denoising loss itself: the representation is learned from the error in denoising future
-latents given the past ones. On real-world driving and navigation, DPC improves over both a frozen representation and a
-deterministic predictor. DPC-WAM, our World-Action Model trained from scratch on 4,500 hours of robot data, achieves
-results comparable to recent vision-language-action and world-action models with far fewer parameters.
+models predict in pixels or in reconstruction-oriented VAE features fixed before the dynamics are learned. To address
+this, we propose Denoising Predictive Coding (DPC), which turns a video generative model into a Joint-Embedding
+Predictive Architecture (JEPA): its high-level representation is learned end to end by predictive coding with the
+denoising loss itself, the error in denoising future latents from past ones. On real-world driving and navigation, DPC
+improves over a frozen representation and deterministic prediction. DPC-WAM, our World-Action Model trained from scratch
+on 4,500 hours of robot data, is comparable to recent vision-language-action and world-action models with far fewer
+parameters.
 
 ## Setup
 
