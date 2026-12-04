@@ -1,0 +1,164 @@
+_target_: data.lerobot_mixture.build_loaders
+
+# Base config of the robot mixtures: Open X-Embodiment (23 LeRobot v3.0 repos) +
+# MimicGen core + RoboCasa365 human pretraining splits. Per-dataset
+# canonicalization to a shared action space, per-dim loss masks, per-dataset
+# normalization and a weighted mixture. Map-style, one random-access clip per
+# index. See data/oxe_specs.py (registry) and data/lerobot_mixture.py (loader).
+# The DPC-WAM configs oxe_u80 and mixture_u80 inherit from this file.
+#
+# Roots: OXE repos + mimicgen/ under oxe_root; robocasa365/<split> under
+# robocasa_root. The default is the AV1 re-encode of RoboCasa365
+# (scripts/reencode_lerobot_videos.py); the original h264 repos carry the same
+# metadata, so one stats cache serves both.
+oxe_root: ${oc.env:OXE_ROOT}
+robocasa_root: ${oc.env:ROBOCASA_ROOT,${data.oxe_root}/robocasa_lerobot_av1}
+# scripts/compute_oxe_action_stats.py output: <stats_dir>/<space>/<dataset>.json
+# + <stats_dir>/canonical/<space>/<dataset>/ (memmapped canonical rows).
+stats_dir: ${data.oxe_root}/_stats
+
+# "eef_delta7": [dx,dy,dz, rotvec(3), gripper_close]  (GAM canonical, A=7)
+# "joint_pos":  [q0..q6, gripper_close]               (A=8; droid/mimicgen/nyu_franka only)
+action_space: eef_delta7
+# group (gam_all = 23 OXE + mimicgen + robocasa365 composite/atomic |
+# gam_oxe_mimicgen = without RoboCasa365 | gam_oxe | joint_capable) or an
+# explicit list of dataset keys (robocasa365_mg is opt-in by list only).
+datasets: gam_all
+# "gam" = GAM's constituent weights with the source ratios renormalized over the
+# sources present; "uniform"; or {name: w}
+weights: gam
+
+batch_size: ${trainer.batch_size}
+num_workers: 16
+persistent_workers: true
+# The val DataLoader's own worker count / persistence; null = num_workers /
+# persistent_workers. Neither changes the val batches or their order.
+# Non-persistent val workers fork at every pass over the val loader and exit
+# when it ends: less host RAM between evals, for a fork and cold decoders per
+# pass. 0 = val loads in the rank process. Keep them persistent under
+# decode_device cuda.
+val_num_workers: null
+val_persistent_workers: null
+pin_memory: true
+drop_last: true
+prefetch_factor: 4
+# in_order: false delivers batches as workers finish them. The index stream is
+# already shuffled, so only the reproducibility of the exact batch sequence is
+# lost.
+in_order: true
+
+val_episode_fraction: 0.02
+val_split_seed: 0
+# debug: cap episodes per dataset (deterministic subsample); null = all
+max_episodes_per_dataset: null
+
+# q01_q99 (GAM: 2(a-q01)/(q99-q01)-1, unclamped) | mean_std | none.
+# clip: null keeps the protocol's unclamped tails; e.g. 3.0 to bound them.
+normalization: q01_q99
+clip: null
+
+# Loader-side resize (antialiased shortest-side → center crop) to a fixed square
+# so heterogeneous datasets batch; matches the encoder's own resize geometry.
+image_size: 224
+views: [primary, wrist]           # fixed camera slots; must equal model.cameras
+missing_view: zeros               # zeros | replicate_primary  (+ view_valid mask)
+# Random crop (train) / center crop (val) to this fraction of H/W BEFORE the
+# resize (one offset per sample × camera, shared across the T frames). null → off.
+crop_scale: null
+
+# GAM episode filters (DROID non-idle ranges + blacklist). false → skip.
+filters: true
+
+# Language conditioning (data/lang_cache.py): a frozen T5-family encoder is run
+# once over the unique instructions by scripts/precompute_lang_embeddings.py;
+# the loader reads the memmapped cache at <lang_cache_dir>/<model_tag>/<dataset>/
+# and emits lang_pooled (fp16 [D], masked-mean state) + lang_valid per sample.
+# null → strings only. model.lang_dim = the encoder's d_model (t5-base 768 |
+# flan-t5-large 1024 | t5-v1_1-xl 2048 | t5-v1_1-xxl and umt5-xxl 4096).
+lang_encoder: null                # e.g. google/umt5-xxl
+lang_cache_dir: ${oc.env:LANG_CACHE_DIR,${data.stats_dir}/lang}
+# > 0 additionally emits lang_tokens [L, D] + lang_mask [L] (per-token states,
+# zero-padded / truncated to L), the input of model.lang_cond=incontext|xattn,
+# which needs L == model.lang_max_tokens; 0 = pooled only (adaln).
+lang_tokens: 0
+
+# Mixture schedule: rint(w · epoch_size) slots per source, shuffled per epoch
+# by the DataLoader (exact shares; batches are multinomial in composition).
+# The (episode, base) behind an index comes from a per-worker RNG stream salted
+# once per run (stream_nonce), so neither successive epochs nor a resumed run
+# replay draws. stream_nonce: false → the stream is a pure function of
+# (seed, rank, worker): exactly reproducible, but a resume re-draws the
+# samples the run already saw.
+epoch_size: 1000000
+stream_nonce: true
+# Worker-to-file affinity (train): each worker samples its own share of every
+# source's media files (balanced by valid steps; sources with fewer files than
+# workers stay shared), so per-worker decoder/container caches stay hot. The
+# union over workers stays uniform over valid steps up to the share imbalance.
+worker_affinity: true
+# Val: fixed index list, one source per batch (val_samples_per_source rounded
+# up to a batch multiple) so the Trainer logs val/loss/<source>. "uniform" =
+# same count per source; "train" = ∝ mixture weight (≥ one batch each).
+val_samples_per_source: 64
+val_weights: uniform
+
+# Where mp4 clips are decoded (MimicGen HDF5 is always CPU):
+#   cpu  — in the workers (default), backend per decode_backend.
+#   cuda — torchcodec + NVDEC on this rank's GPU inside spawned workers, with the
+#          antialiased resize on the GPU. Needs a torchcodec build that finds a
+#          system FFmpeg with *_cuvid decoders. Per-source override as a dict,
+#          e.g. {default: cuda, robocasa365_composite: cpu}. Every worker holds
+#          its own CUDA context, which competes with the trainer for the GPU, so
+#          cpu is the recommended setting.
+decode_device: cpu
+# CPU decoder (mp4 sources):
+#   torchcodec — a cached VideoDecoder per file + get_frames_at (decodes from the
+#                nearest keyframe to each wanted frame only), then the encoder's
+#                own antialiased resize.
+#   pyav       — decode the whole span with PyAV + swscale resize.
+#   auto       — torchcodec when the wheel finds a usable FFmpeg, else pyav.
+decode_backend: auto
+# torchcodec CPU decoders kept per worker ACROSS sources (LRU).
+cpu_decoder_cache: 512
+# When that LRU evicts (or clears) a decoder, also close its file mapping and
+# posix_fadvise(DONTNEED) the file, so its pages leave the Linux page cache.
+# Turn it on when the dataset is much larger than host RAM and the page cache
+# fills up on a network file system. Frames are identical either way; pages that
+# a live decoder maps are never dropped. CPU path only.
+drop_evicted_video_cache: false
+# pyav backend only: decoder threading per worker — "none" (one thread per
+# worker, best with many workers) | "auto" (frame threads; lower latency per
+# clip, but oversubscribes the CPU with many workers).
+decode_threads: none
+# pyav backend only: open mp4 containers kept per worker PER SOURCE (LRU); a
+# v3.0 file holds many episodes.
+container_cache: 8
+# torchcodec decoders kept per worker ACROSS sources (cuda path). All workers on
+# a GPU share its NVDEC session budget, so keep num_workers × decoder_cache at
+# about 256 for a mixed map; a worker halves its pool on a creation failure.
+decoder_cache: 16
+seed: 0
+
+# Tail padding (data/lerobot_mixture.py window_bases): windows may run past the
+# end of their run (the kept / non-idle run, else the episode) and past the
+# episode. A base needs its first tail_pad_min_rows rows inside the run and that
+# many minus one real action rows; padded action rows leave action_mask, padded
+# inputs repeat real rows, and every sample carries frame_valid [T_lat] (latents
+# of skip_group raw frames, default 4 = the encoder's temporal_group).
+# tail_pad_min_rows is required with tail_pad: true. action_frame: chunk needs
+# chunk stats built with the same flags (compute_oxe_action_stats.py --tail-pad
+# --tail-pad-min-rows). false = full windows only.
+tail_pad: false
+tail_pad_min_rows: null
+
+# delta_indices in native-fps frame steps, identical across datasets: 10 frames
+# × stride 3, 30 unit-stride actions ≥ (T-1)·action_chunk_size = 27.
+modality_configs:
+  video:
+    delta_indices: [0, 3, 6, 9, 12, 15, 18, 21, 24, 27]
+  state:
+    delta_indices: [0, 3, 6, 9, 12, 15, 18, 21, 24, 27]
+  action:
+    delta_indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  language:
+    delta_indices: [0]

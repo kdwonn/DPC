@@ -1,0 +1,22 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - data: default
+  - model: default
+  - trainer: default
+  - optimizer: adamw
+  - scheduler: cosine
+  - override hydra/job_logging: colorlog
+  - override hydra/hydra_logging: colorlog
+
+hydra:
+  run:
+    dir: ${trainer.output_dir}/${trainer.run_name}
+  sweep:
+    dir: ${trainer.output_dir}/${trainer.run_name}
+    subdir: ${hydra.job.num}
+  job:
+    chdir: true
+
+seed: 0

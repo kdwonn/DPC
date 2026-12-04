@@ -1,0 +1,20 @@
+{
+ "header": {
+  "audit": "camera_audit_1010",
+  "purpose": "episodes whose camera keys do not follow their spec's registry mapping (CAMERA_SWAP / CAMERA_MAP or the census keys), dropped by the keep-range pass (scripts/data_prep/keep_ranges.py --camera-audit; label excluded_camera_audit), so neither the loader nor the kept stats see them",
+  "source_run": "every kept episode of 20 RoboCOIN repos, flow per arm moment",
+  "review": "per-repo and per-episode decisions made by hand from pictures",
+  "date": "2026-10-10",
+  "rule": {
+   "robocoin.Agilex_Cobot_Magic_pass_object_left_to_right_khaki_tablecloth": "call 'keys right': the 29 episodes whose arm moments read the other wrist (episodes 1-57, nearly every other one)",
+   "robocoin.AI2_Alphabot_2_sort_personal_care_items": "CAMERA_MAP repo: episodes 0-6 follow the census mapping (left arm moves the left-wrist key, right arm the right-wrist key) and 158 is unclear; dropped",
+   "robocoin.AI2_Alphabot_2_sort_warehouse": "CAMERA_MAP repo: episodes 0-1 follow the census mapping, 2-4 are unclear (only the left arm's moment, which both mappings agree on); dropped"
+  },
+  "format": "episodes: {spec name: [episode_index, ...]} (meta/episodes episode_index, the cache / keep-file key)"
+ },
+ "episodes": {
+  "robocoin.Agilex_Cobot_Magic_pass_object_left_to_right_khaki_tablecloth": [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 40, 42, 44, 46, 47, 49, 51, 53, 55, 57],
+  "robocoin.AI2_Alphabot_2_sort_personal_care_items": [0, 1, 2, 3, 4, 5, 6, 158],
+  "robocoin.AI2_Alphabot_2_sort_warehouse": [0, 1, 2, 3, 4]
+ }
+}

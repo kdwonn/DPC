@@ -1,0 +1,9 @@
+# Placeholder: select a model with `model=<name>`. The `_target_` is an
+# nn.Module subclass. The Trainer expects model(batch) -> dict with at least a
+# "loss" key during training.
+#
+# Example:
+#   _target_: models.dpc.DPCModel
+#   size: b
+
+_target_: ???

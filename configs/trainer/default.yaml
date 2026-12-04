@@ -1,0 +1,205 @@
+notes: "default"
+run_name: ${now:%Y%m%d_%H%M%S}_${trainer.notes}
+output_dir: ${oc.env:OUTPUT_DIR,outputs}
+
+# Step budget
+max_steps: 100_000
+batch_size: 32
+
+# Cadence (in optimizer steps)
+log_every: 50
+eval_every: 5_000
+save_every: 10_000
+log_grad_norm_every: 1_000
+
+# Loss-based validation: number of val batches per pass. The same first batches
+# are visited every time, so the val-loss curve is comparable across steps.
+eval_loss_num_batches: 64
+
+# Sample-based validation (IDM / world-model / open-loop). Empty list = skip.
+# Runs after the loss-based val pass; uses an Euler flow-matching sampler.
+# `eval_modes_stride` runs the mode evaluator every Nth `validate()` call, i.e.
+# every `eval_every * eval_modes_stride` train steps, since the sampler runs
+# `eval_num_steps` Euler integrations and is much heavier than the loss pass.
+eval_modes: [idm, world_model, open_loop]
+eval_num_batches: 64
+eval_num_steps: 16
+# Context blocks pinned clean in the evaluate_modes sample() pass.
+eval_n_context_blocks: 1
+# bf16 autocast around the evaluate_modes sample() pass; false = fp32 sampling.
+eval_sample_bf16: false
+# Extra sample() kwargs for the evaluate_modes pass (tau_grid, tau_grid_a,
+# tau_shift_alpha_a, denoise_schedule, ...). Leave empty: sample()'s defaults
+# already follow the training samplers.
+eval_sample_kwargs: {}
+# evaluate_modes passes the batch's per-dim action mask to sample(), so masked
+# action dims (the unused of 80) are pinned to their forward-process path tau*eps0
+# each step and committed at exactly 0, as in serving. No-op for runs whose batches
+# carry no mask.
+eval_pin_masked_actions: true
+eval_modes_stride: 5
+# Pooled-negative eval metrics: keep a fixed random coordinate subsample of each
+# eval batch's latents (this many coords of the flattened N·D axis) and compute
+# contrastive ratios / oracle rows against negatives pooled across ALL eval
+# batches, so the ratio does not depend on the batch size. 0 disables pooling.
+eval_pool_coords: 4096
+
+# Mixed precision: "no" | "fp16" | "bf16"
+mixed_precision: "bf16"
+gradient_accumulation_steps: 1
+max_grad_norm: 1.0
+
+# Whole-model torch.compile. The first steps pay a one-time warmup of several
+# minutes. train.py pins inductor fallback_random=true so the τ/ε RNG stream is
+# identical to eager; numerics differ from eager only by kernel reduction order, so
+# do not mix compiled and eager training within one comparison. Skipped when
+# fast_dev_run=true. On GPUs older than Hopper set model.use_fa4=false: the
+# FlashAttention-4 backend fails there, compiled or not.
+compile: true
+compile_mode: "default"   # "default" | "reduce-overhead" | "max-autotune"
+
+# Smoke test: when true, run only `fast_dev_run_steps` train + val iters and exit.
+# No checkpoint, no wandb.
+fast_dev_run: false
+fast_dev_run_steps: 2
+
+# Single-sample overfit sanity check: capture one batch from the train loader
+# and replay it forever for both training and validation. Loss should drive
+# toward 0 quickly if the model + loss + optimizer wiring is correct. Each
+# step still resamples (τ, ε) inside the model, so flow-matching noise stays
+# stochastic; only the clean (z, a) targets are frozen.
+single_sample_overfit: false
+
+# Param table
+param_summary_depth: 4
+# Tuple like [1, 3, 224, 224] to force shape-aware torchinfo.summary.
+# Leave null to peek the first batch; falls back to params-only if the batch
+# isn't a single tensor.
+param_summary_input_shape: null
+
+# Monitors, off by default.
+# grad_assertions: check in the first optimizer steps that the encoder backbone's
+# gradient is nonzero when it is trained and absent when it is frozen.
+# cka_monitor: linear CKA of current-vs-initial backbone features on a fixed probe
+# batch, logged as val/backbone_cka every validate(); the reference is kept in
+# cka_probe_ref.pt in the run dir so a resume keeps the pretrained baseline.
+grad_assertions: false
+cka_monitor: false
+
+# DDP wrapper knobs for multi-node tuning. null = the accelerate / torch default;
+# only non-null keys are passed.
+# broadcast_buffers: true re-broadcasts every module buffer from rank 0 at the start
+# of EVERY forward (a per-step barrier); false is numerically identical for the DPC
+# models, whose buffers are constants built identically on every rank. comm_hook:
+# null | fp16 | bf16 | power_sgd | batched_power_sgd; fp16/bf16 compress the gradient
+# all-reduce payload and change results at the rounding level.
+ddp:
+  broadcast_buffers: null
+  bucket_cap_mb: null
+  gradient_as_bucket_view: null
+  static_graph: null
+  comm_hook: null
+
+# With several processes, accelerate's prepare() wraps every IterableDataset loader
+# in IterableDatasetShard, which shards again a stream that our datasets already
+# split per (rank, worker): each worker then builds batch_size x world samples per
+# batch and keeps batch_size. true = keep that wrapper. false = the train wrapper is a
+# pass-through, much cheaper on many GPUs (used by the multi-node pretraining); it
+# changes the data stream, so do not switch it within one comparison. The val loader
+# keeps the wrapper.
+accelerate_train_shard: true
+
+# Multi-node diagnostics, all off by default.
+# phase_timers: per-rank CUDA-event forward / backward (incl. the exposed tail of the
+# DDP all-reduce) / optimizer times, GPU gap between steps and host-side loop times,
+# logged every log window to EVERY rank's log_rank{i}.txt (utils/step_profile.py).
+# profile_steps: [a, b] wraps optimizer steps a+1..b in torch.profiler on
+# profile_ranks (null = local rank 0 of each node; or a list of global ranks): kernel
+# table + NCCL-vs-compute timeline split in the rank log, chrome trace under
+# <run_dir>/profile/. debug_skip_grad_sync: a no-op DDP comm hook (train.py) — NO
+# gradient all-reduce, ranks train diverging models; a throughput probe only.
+phase_timers: false
+profile_steps: null
+profile_ranks: null
+debug_skip_grad_sync: false
+
+# Managed garbage collection (utils/gc_control.py). All off = the interpreter's
+# automatic GC. Automatic gen-2 collections walk every object of a rank process at a
+# different moment on each rank, and under DDP each step waits for the rank that is
+# collecting.
+# gc_freq: N > 0 turns automatic GC off for the training loop (full collect +
+# gc.freeze before it) and collects gens 0 + 1 every N optimizer steps on every rank
+# at once; the first scheduled collection and the first eval's are full + freeze.
+# Workers forked meanwhile get automatic GC back.
+# gc_full_every: M > 0 (needs gc_freq > 0) = a full collection at every multiple of M
+# instead.
+# gc_stats: time every collection: a [gc] line per log window on EVERY rank's
+# log_rank{i}.txt, train/gc_pause_sum_ms / gc_pause_max_ms / gc_collections from rank
+# 0. gc_stats alone observes the automatic GC and changes nothing.
+# With automatic GC off, cyclic garbage (e.g. a cycle holding a CUDA tensor) lives
+# until the next scheduled collection of its generation, and forever if its objects
+# were alive at a freeze: watch GPU memory.
+gc_freq: 0
+gc_full_every: 0
+gc_stats: false
+
+# Startup batch visuals: save batch_visual_{train,val}.png into the run dir (frames
+# grid of the first batch of each loader). Main-process only, never fatal.
+save_batch_visual: true
+# During-run val visuals: at every evaluate_modes pass, render one clip of the first
+# val batch's world_model sample (clip k = (step // (eval_every * eval_modes_stride))
+# % B, one clip further per rendered eval; the clip, its val source and episode are in
+# the log line and the panel header, never in the file name). Any identity-resampler
+# model gets the PCA component-group panels val_visuals/pca_groups_step*.png (PC 1-3 /
+# 4-6 / 7-9 of z_clean vs z_pred, one pooled basis per clip) and their
+# position-removed twin pca_groups_posremoved_step*.png (the per-(camera, grid-slot)
+# mean token of the val batch subtracted first). Single-camera models also get
+# val_visuals/step*.png (video + PCA-RGB of z_clean and z_pred, PCA fit on frame 0's
+# clean tokens). Main-process only; never fatal.
+save_val_visual: true
+# n > 1 = every recurring val visual ALSO renders clips 0 .. min(n, B) - 1 of the same
+# captured batch to val_visuals/step{N:07d}/pca_groups[_posremoved]_clip{k:02d}.png
+# (+ clip{k:02d}.png single-camera), on disk only. 1 = the rotating clip alone.
+val_visual_clips: 1
+# true = one validate(0) on every rank before the first train step of a start from
+# step 0 (never on a resume, never under fast_dev_run): the untrained baseline of every
+# val/* metric, and every clip of the captured val batch under val_visuals/anchor/.
+eval_at_start: false
+
+# EMA of the whole model
+use_ema: false
+ema_decay: 0.9999
+# EMA (slow) target encoder: null = off (the loss_z target and the replica's noised
+# input are z_clean.detach() of the online encoder). A float d in (0, 1) builds
+# xi = EMA(encoder, d); xi then feeds the replica's z stream (noised input + loss_z
+# target) while the online encoder feeds the clean context. Updated after every
+# optimizer step and saved as a custom_checkpoint_*.pkl registered AFTER the model EMA:
+# with use_ema=false it is custom_checkpoint_0.pkl, so never serve such a run with
+# `--ema`. Logs train/ and val/target_offset. Requires two_pass_training + replica,
+# teacher forcing (or diffusion forcing + context_tau_sampler=uniform) and a trainable
+# encoder (DPCModel.set_target_encoder raises otherwise).
+target_encoder_decay: null
+# Gram anchoring (model.gram_anchor_weight > 0): the anchor is a copy of the EMA target
+# encoder made after auto-resume and re-copied every gram_anchor_every optimizer steps,
+# at most gram_anchor_max_updates times (null = unlimited). save_every must be a
+# multiple of gram_anchor_every (the anchor is rebuilt from the loaded xi).
+gram_anchor_every: 10000
+gram_anchor_max_updates: null
+# Log train/backbone_grad_norm (encoder backbone, before clipping) on log steps.
+log_backbone_grad_norm: false
+
+# Resume: if true, glob ${output_dir}/${run_name}/checkpoint-* and load latest.
+resume: true
+
+# Weight-only init from another run's checkpoint (run dir or checkpoint-* dir), used
+# by the fine-tunes. Loads MODEL tensors only; optimizer/scheduler/RNG/step start
+# fresh. Missing keys are allowed only for task_head.*; unexpected keys are an error.
+# null = train from scratch.
+init_from: null
+
+# Logging
+wandb_enabled: true
+wandb_project: "dpc"
+wandb_tags: []
+# W&B display name. null = run_name (which also names the run dir).
+wandb_name: null

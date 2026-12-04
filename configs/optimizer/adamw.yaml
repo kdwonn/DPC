@@ -1,0 +1,15 @@
+_target_: torch.optim.AdamW
+lr: 1.0e-4
+betas: [0.9, 0.999]
+weight_decay: 0.01
+# Single-kernel fused AdamW: the same update rule as the default foreach
+# implementation, and faster. CUDA only: set false on CPU runs.
+fused: true
+# Whether to put biases / norms / embeddings into a no-weight-decay group.
+# Honored by utils.optim.build_param_groups.
+zero_wd_on_bias_and_norm: true
+# Learning-rate multiplier of the encoder backbone's own parameter group (no
+# weight decay in that group). Required, with a clear error otherwise, when
+# model.encoder.trainable_backbone=true; null when the backbone is frozen. The
+# released runs use 0.1. Removed from the kwargs before AdamW is instantiated.
+backbone_lr_scale: null

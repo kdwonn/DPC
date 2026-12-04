@@ -1,0 +1,47 @@
+# Pixel decoder of the pretrained DPC-WAM: a flow-matching DiT on the Wan2.2 VAE
+# latent, conditioned on the latents of the frozen slow target encoder (xi).
+# Pair with data=mixture_u80_zdec. Not a DPCModel: train.py builds the frozen
+# encoder / VAE via build_frozen() after the model EMA, and the trainer runs only
+# the loss pass + val_decode (set trainer.eval_modes=[]).
+_target_: models.zdec.decoder.VideoDecoder
+
+cameras: [primary, wrist, aux]     # = data.views (missing view = zero frame, masked by view_valid)
+num_frames: 5                      # latent frames of the 17-frame stride-4 window (1 + 16/4)
+grid: [14, 14]                     # per camera at 224 px: DINOv3 /16 = VAE /16
+latent_channels: 48                # VAE z_dim
+z_channels: 768                    # ViT-B/16 width (identity resampler: z is the raw 14x14 lattice)
+
+# Frozen parts. xi_path = custom_checkpoint_0.pkl of the pretrained checkpoint (its
+# slow target encoder, trained with use_ema=false), encoder_run_cfg = that run's
+# .hydra/config.yaml (model.encoder is rebuilt from it, backbone frozen). Both are
+# mandatory.
+encoder_run_cfg: ???
+xi_path: ???
+vae_path: ${oc.env:WAN_VAE}        # path of Wan2.2_VAE.pth
+vae_dtype: bfloat16                # upstream Wan runs the VAE in fp32
+
+# Diffusion forcing: tau ~ U(0,1) per latent frame (shared by the cameras), one
+# copy of the sequence, no frame-0 pin. The condition z gets noise that stands in
+# for the world model's prediction error: sigma per latent frame, 0 w.p.
+# sigma_zero_prob else U(0, sigma_max), and the DiT is told sigma. sigma_max is
+# mandatory; the released decoder uses 0.6.
+sigma_max: ???
+sigma_zero_prob: 0.2
+cond_drop_prob: 0.1                # whole-sample drop to a learned null token
+random_crop_scale: [0.8, 1.0]      # one crop per (sample, camera), applied to both branches; null = off
+
+compile_dit: true                  # compile the DiT inside the module; keep trainer.compile=false (VAE loops graph-break)
+compile_frozen: []                 # [vae, xi]: also compile the frozen VAE encoder / xi backbone call (released run: both)
+cudnn_benchmark: false             # torch.backends.cudnn.benchmark for the VAE convs (released run: true)
+val_decode_clips: 4                # per rank, every eval: decode + PSNR / cycle error + filmstrip (rank 0)
+val_decode_steps: 8
+
+dit:
+  dim: 1280
+  n_heads: 20
+  n_layers: 32
+  ffn_mult: 4
+  patch: [2, 2]                    # (1,2,2): 5 x 3 x 7 x 7 = 735 tokens
+  freq_dim: 256
+  init: adaln_zero
+  grad_checkpointing: false        # turn on only when the run does not fit in GPU memory

@@ -1,0 +1,19 @@
+{
+ "header": {
+  "audit": "video_audit_1010",
+  "purpose": "known-bad episodes that data.lerobot_mixture.build_sources drops under video_check=off (the default of configs/data/oxe_u80.yaml), in place of the per-file media checks of video_check=open",
+  "source_run": "build_sources over gam_all + robocoin_all + agibot_all + agibot_dex_all (919 specs, u80, action_frame chunk, strict_sources), video_check=open behaviour",
+  "log": "not shipped; two builds dropped the identical 12 episodes",
+  "date": "2026-10-10",
+  "rule": "drop_episodes_past_video_end: from_ts + length / fps > mp4 duration + 1.5 / fps for any camera (sampling such an episode raises 'No frames decoded'); _drop_episodes_missing_shards (data / video file absent) dropped none in that run",
+  "not_listed": "agibot.task_392 episode left out by the cache build (cache meta excluded_episodes, dropped in both modes)",
+  "format": "episodes: {spec name: [episode_index, ...]} (meta/episodes episode_index, the build_sources record key)"
+ },
+ "episodes": {
+  "taco_play": [2142],
+  "utaustin_mutex": [681, 1376],
+  "stanford_hydra_dataset": [153, 250, 307, 466, 507],
+  "berkeley_autolab_ur5": [305, 613, 921],
+  "austin_sailor_dataset": [145]
+ }
+}

@@ -1,0 +1,5 @@
+# Cosine decay with linear warmup. Built by utils.optim.build_scheduler.
+name: cosine
+warmup_steps: 1_000
+num_training_steps: ${trainer.max_steps}
+end_lr: 1.0e-6

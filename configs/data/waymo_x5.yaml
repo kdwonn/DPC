@@ -1,0 +1,62 @@
+_target_: data.waymo.build_loaders
+
+# Five-camera Waymo corpus, written by scripts/export_waymo_x5.sh under
+# WAYMO_ROOT. Training reads the 16 shard trees; each holds all five cameras
+# (ids 1 FRONT, 2 F_LEFT, 3 F_RIGHT, 4 S_LEFT, 5 S_RIGHT). The trees cannot be
+# merged, because every converter run numbers its clips from zero, so
+# build_loaders concatenates one WaymoDataset per root.
+#
+# Paths must be absolute (hydra.job.chdir=true).
+#
+# The released run (model=dpc_waymo) also sets: data.emit_boxes=true
+# data.emit_depth=true data.det_targets_grid=64 data.random_start=true
+# data.hflip_prob=0.5
+dataset_path:
+  - ${oc.env:WAYMO_ROOT}/shard00
+  - ${oc.env:WAYMO_ROOT}/shard01
+  - ${oc.env:WAYMO_ROOT}/shard02
+  - ${oc.env:WAYMO_ROOT}/shard03
+  - ${oc.env:WAYMO_ROOT}/shard04
+  - ${oc.env:WAYMO_ROOT}/shard05
+  - ${oc.env:WAYMO_ROOT}/shard06
+  - ${oc.env:WAYMO_ROOT}/shard07
+  - ${oc.env:WAYMO_ROOT}/shard08
+  - ${oc.env:WAYMO_ROOT}/shard09
+  - ${oc.env:WAYMO_ROOT}/shard10
+  - ${oc.env:WAYMO_ROOT}/shard11
+  - ${oc.env:WAYMO_ROOT}/shard12
+  - ${oc.env:WAYMO_ROOT}/shard13
+  - ${oc.env:WAYMO_ROOT}/shard14
+  - ${oc.env:WAYMO_ROOT}/shard15
+# Used only for the validation loss during training. The released run validated
+# on a separate front-camera export; this default is the five-camera val export.
+val_dataset_path: ${oc.env:WAYMO_ROOT}/val
+batch_size: ${trainer.batch_size}
+# One worker reads about 12 MB per clip.
+num_workers: 8
+persistent_workers: true
+pin_memory: true
+
+# Per-clip padded box tensors (512-px space, scaled per image when packaged)
+# and Depth-Anything-V2 depth. Both are off for the plain world-model loader;
+# model.task_hook=waymo needs both.
+emit_boxes: false
+emit_depth: false
+# Temporal sampling. Windows never cross a camera.
+frame_stride: 1
+random_start: false
+samples_per_segment: null
+
+# Ego-motion conditioning. The loader raises at init if emit_actions=true and
+# the tree has no ego-motion sidecar (the x5 export does not write one).
+emit_actions: false
+action_scales: [3.0, 0.01, 0.05]
+
+# Dense CenterNet targets computed in the workers (64 = stride-8 head grid);
+# requires emit_boxes.
+det_targets_grid: null
+
+# Per-clip horizontal flip probability. It mirrors video, boxes, depth and ego
+# actions together, on the train split only (build_loaders pins val to 0.0).
+# Refused with a latent cache.
+hflip_prob: 0.0

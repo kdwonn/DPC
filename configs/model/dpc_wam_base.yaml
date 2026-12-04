@@ -1,0 +1,210 @@
+_target_: models.dpc.DPCModel
+
+# Base of dpc_wam: every model key with its default, for the wan transition family
+# (Wan 2.2 DiT blocks: self-attention + text cross-attention + GELU MLP, with
+# OpenWAM's dual-system action tower) and lang_cond=xattn. Not a released model by
+# itself; use model=dpc_wam.
+#
+# Requires data.lang_encoder=google/umt5-xxl and data.lang_tokens = lang_max_tokens.
+encoder:
+  _target_: models.encoder.DPCEncoder
+  backbone_name: dinov3_vits16   # 384-dim, 16-px patches
+  backbone_weights: ${oc.env:DINOV3_DIR}/dinov3_vits16_pretrain_lvd1689m-08c60483.pth
+  image_size: 224                # DINOv3 224 grid (14×14 patches)
+  num_cameras: 2                 # must match len(cameras) below
+  resampler_type: identity       # raw patch tokens: 196 per camera and frame
+  # Q-Former knobs, ignored under identity.
+  num_query_tokens: 16
+  out_dim: 256
+  connector_layers: 4
+  connector_heads: 8
+  connector_ffn_mult: 4
+  final_norm_affine: true
+  reinit_backbone_norm_affine: false
+  freeze_backbone_norm_affine: false
+  standardize_backbone_norm_affine: false
+  identity_downsample: 1
+  # Causal temporal pooling at the encoder output. "mean" = raw frame 0 kept, then
+  # every temporal_group raw frames -> one latent frame. The loader window must be
+  # 1 + g·(num_frames − 1) raw frames.
+  temporal_pool: none
+  temporal_group: 4
+  temporal_pool_norm: null        # null = per-token non-affine LN after the pool iff pooling
+  trainable_backbone: true        # end-to-end; false = frozen encoder
+  backbone_grad_checkpointing: false  # activation checkpointing: turn on only if out of memory
+  feature_layers: [3, 6, 9, 12]   # multi-layer tap: mean of these blocks' normalized outputs
+  selfattn_depth: 4
+  selfattn_heads: 6
+  selfattn_ffn_mult: 4
+  selfattn_qk_norm: true
+  resampler_grad_checkpointing: false
+
+# Sequence layout; must match the data delta_indices.
+num_frames: 10
+action_chunk_size: 3
+# Block layout of the (z, a) sequence:
+#   joint    — block t = {z_t, a_{t-1}} (the action row trains against the NOISY
+#              z_t' under teacher forcing)
+#   z_then_a — a_{t-1} its own block AFTER z_t (dense IDM; world_model degrades)
+#   a_then_z — a_{t-1} its own block BEFORE z_t (pure policy row; idm degrades)
+# z_then_a and a_then_z need two_pass_impl=replica + context_mode=teacher_forcing.
+block_layout: joint
+# Frames per block: C > 1 groups frames 1+(c-1)C .. cC (and their action chunks)
+# into one block per layout part. z_0 stays block 0.
+frames_per_block: 1
+action_dim: 12
+# separate = a second expert set for the action tokens; shared = action tokens run
+# through the z expert.
+action_expert: separate
+# state_dim > 0 triggers the LeRobot state-stats path in train.py.
+state_dim: 0
+state_mode: denoise
+cameras:
+  - robot0_agentview_left
+  - robot0_eye_in_hand
+
+# Transition family + size. "b" / "l" / "xl" map to DiT-X presets; "wan5b" is the
+# exact Wan2.2-TI2V-5B state tower; null = explicit dim / n_heads / n_layers / ffn_mult.
+transition_type: wan
+size: b
+t_emb_dim: 256                    # = wan_freq_dim (Wan's sinusoid of 1000·τ)
+# Wan knobs (models/wan): null = derived from size (ffn = dim·ffn_mult,
+# head_dim = dim/n_heads, a_dim = dim, a_ffn = a_dim·ffn_mult).
+wan_ffn_dim: null
+wan_head_dim: null
+wan_a_dim: null
+wan_a_ffn_dim: null
+wan_freq_dim: 256
+wan_eps: 1.0e-6
+wan_text_len: null                # null = lang_max_tokens; 512 = Wan's padded text_len
+wan_residual_dtype: compute       # compute (residual in the autocast dtype, as MoT) | fp32 (upstream Wan)
+wan_init: wan                     # wan (upstream init_weights) | adaln_zero (identity at init) | none
+wan_rope_theta: 10000.0
+wan_pretrained: null              # {source: ckpt dir, kind: wan|openwam, strict: true} — train.py applies it
+qk_norm: true                     # inert under wan (Wan's RMSNorm q/k are always on)
+qk_norm_cast_back: true           # inert under wan
+use_fa4: true                     # FlashAttention-4 backend, needs Hopper or newer; false = Triton
+grad_checkpointing: false         # activation checkpointing: turn on only if out of memory
+
+# Language conditioning from the loader's precomputed text states.
+# none = no language parameters.
+lang_cond: xattn                  # none | xattn (Wan cross-attention; adaln/incontext are rejected under wan)
+lang_dim: 4096                    # = the encoder's d_model (umt5-xxl / t5-v1_1-xxl 4096, t5-base 768)
+lang_drop_prob: 0.1               # dropped rows get the all-zero context (Wan's padding)
+lang_max_tokens: 64               # = data.lang_tokens
+lang_text_padding: static         # static = attend all L slots (upstream Wan) | masked = mask the padded slots (OpenWAM)
+
+# Train-only colour jitter on the raw frames: [brightness, contrast, saturation]
+# strengths, factors 1 + U(-s, s), one set per sample shared across frames and
+# cameras, applied on the GPU before the encoder's resize (models/augment.py).
+# null = off.
+color_jitter: null
+# Train-only random crop-resize (models/augment.py): [lo, hi] = the crop's side
+# fraction s ~ U(lo, hi), aspect kept, one crop per (sample, camera) shared by
+# every window and far frame of that camera, before color_jitter. null = off.
+random_crop_scale: null
+# DINOv3 Gram anchoring (models/regularizers.py gram_anchor_loss): weight of the
+# per-image Gram MSE of the online encoder's per-frame features vs a frozen anchor
+# (a copy of the EMA target encoder, re-copied every trainer.gram_anchor_every
+# steps). 0 = off.
+gram_anchor_weight: 0.0
+
+# Prediction parameterization. "x" has the head predict clean x and converts
+# to v via v = (x_noisy - x_pred) / τ.
+prediction_type: x
+x_pred_tau_min: 0.05
+# Action-stream parameterization. null = follow prediction_type on both streams;
+# v | x set the a head's output space alone. The loss stays v-space on both streams.
+prediction_type_a: null
+
+# Wide own-frame z head.
+z_head_type: xattn
+z_head_width: 1536
+z_head_depth: 0   # 0 = variant default (3 MAR blocks / 2 decoder blocks)
+z_head_heads: 0   # xattn only; 0 = width // 64
+z_head_qk_norm: null
+
+# τ_z: SD3-shifted logit-normal.
+tau_weighting: flow
+tau_weight_sigma: 1.0
+tau_sampler: shifted_logit_normal
+tau_logit_mean: 0.0
+tau_logit_std: 1.0
+tau_shift_alpha: 13.0
+# τ_a: Beta(1.5, 1.0) high-noise ramp at training; the inference action grid stays
+# uniform (τ_z and τ_a are independent at training).
+tau_a_sampler: beta
+# true = one τ per frames_per_block chunk on each stream, expanded over the chunk's
+# frames / action tokens; false = per-frame τ_z + per-action-token τ_a.
+tau_per_chunk: false
+tau_a_beta_alpha: 1.5
+tau_a_beta_beta: 1.0
+action_objective: flow
+context_actions: true
+
+z_objective: flow
+clean_context_prob: 0.0
+context_dropout_prob: 0.0
+context_dropout_lengths: [4, 8, 12]
+pin_z0_clean: false
+
+# Replica two-pass under teacher forcing: the clean context stream G carries the
+# encoder gradient, the replica stream R holds the noised rows and the targets.
+two_pass_training: true
+two_pass_impl: replica
+context_mode: teacher_forcing
+context_tau_sampler: null
+# Knobs of the decoupled context draw (models/dpc.py docstrings): context_tau_max =
+# cap of the uniform τ_G; context_actions_clean = G's action rows clean like teacher
+# forcing; mask_z0_loss = frame 0 out of loss_z without the τ pin.
+context_tau_max: 1.0
+context_actions_clean: false
+mask_z0_loss: false
+# Tail padding: AND the loader's frame_valid into loss_z (padded window latents are
+# inputs only); requires frame_valid in the batch.
+mask_padded_latents: false
+
+# Loss weights.
+lambda_z: 1.0
+lambda_a: 1.0
+
+# Task hooks: none here (no detection / depth labels).
+task_hook: false
+task_hook_weight: 0.05
+task_hook_weight_det: 0.025
+task_hook_weight_depth: 0.025
+task_hook_weight_recon: 0.1
+task_hook_gamma: 15.0
+task_hook_gate: mean
+task_hook_gate_normalize: true
+
+# No regularizer: the replica stream is the anti-collapse mechanism.
+sigreg_weight: 0.0
+sigreg_num_slices: 256
+sigreg_knots: 17
+sigreg_t_max: 3.0
+vicreg_weight: 0.0
+vicreg_var_weight: 1.0
+vicreg_cov_weight: 0.04
+vicreg_var_target: 1.0
+
+# Skip head (train-only auxiliary prediction of a later latent): off here.
+skip_head: none
+skip_k_max: 8
+skip_k_norm: 32
+lambda_skip: 1.0
+skip_head_depth: 1
+far_goal_prob: 0.0
+action_scales: null               # only for the nav loader
+# action_seq: the clean action chunks over the gap as padded slot tokens
+# (SkipActionCond); the target is one later latent, in-window or a loader far latent
+# (data.skip_far_frames / far_goal_prob, up to skip_far_max latent steps past the
+# window). composed = the nav head (composed SE(2) displacement).
+skip_cond_type: composed
+skip_anchors: all                 # all | block_last (frame 0 + the last frame of every chunk)
+skip_far_max: 8                   # = data.skip_far_max
+skip_cond_width: 512
+skip_cond_layers: 2
+skip_tau_weighting: null          # null = follow tau_weighting | flow (v-space loss_skip under z_objective=regression)
+z_head_grad_checkpointing: null   # null = follow grad_checkpointing
+z_head_action_cond: false

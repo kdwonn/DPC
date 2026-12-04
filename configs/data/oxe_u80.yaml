@@ -1,0 +1,121 @@
+defaults:
+  - oxe_gam
+  - _self_
+
+# Unified 80-D action / state space (data/u80_space.py): arm A 0-9, hand A 10-33,
+# arm B 34-43, hand B 44-67, then RoboCasa's tail (action: base 68-70, torso 71,
+# mode 72; state: base pose 68-76); every other slot is reserved. Arm blocks hold
+# base-frame DELTAS [Δxyz, rot6d(R_Δ), gripper aperture (-1 closed / +1 open)];
+# the proprio is rebuilt from the raw state columns per source. RoboCasa365 goes
+# through data/openwam_space.py (same slots and normalization as OpenWAM). Pair
+# with model=dpc_wam (action_dim 80, 3 cameras, 17 raw frames -> T=5 latents at
+# temporal_group 4, K=16 actions per latent step: the 65-row window at the
+# bottom). Needs `scripts/compute_oxe_action_stats.py --action-space u80`.
+action_space: u80
+# Action statistics over the keep ranges. The directory holds keep/ (the kept
+# frame ranges per spec), u80/ (per-spec, group and chunk stats over the kept
+# rows, each with its keep digest) and canonical/ (a link to the cached canonical
+# rows). Chunk stats: window 64, reach 64, --tail-pad --tail-pad-min-rows 17.
+# keep_ranges: true draws every window inside ONE kept run of its spec (an
+# episode absent from its keep file is never sampled, nor split into val) and
+# refuses stats whose keep digest differs.
+stats_dir: ${oc.env:OXE_STATS,${data.oxe_root}/_stats_kept}
+keep_ranges: true
+# gam_oxe_mimicgen = 23 OXE + MimicGen core (GAM weights, OXE 0.8 / MimicGen 0.2);
+# gam_all adds RoboCasa365 composite + atomic (0.72 / 0.18 / 0.10, needs
+# openwam_stats); or an explicit list.
+datasets: gam_oxe_mimicgen
+weights: gam
+# RoboCasa365 re-encoded to GOP-2 AV1, which decodes faster per window.
+robocasa_root: ${oc.env:ROBOCASA_ROOT,${data.oxe_root}/robocasa_lerobot_av1}
+# Sources of the spec registry (data/specs/mixture_1009.json; u80 only): RoboCOIN
+# v3 repos, AgiBot griffin tasks and AgiBot dex tasks. Unused unless a selected
+# dataset needs them.
+robocoin_root: ${oc.env:ROBOCOIN_ROOT,${data.oxe_root}/robocoin/v3}
+agibot_root: ${data.oxe_root}/griffinlabs/AgiBot-World-Beta-no-torso-movement/tasks
+agibot_dex_root: ${data.oxe_root}/agibot_dex_lerobot/tasks
+# Instruction per language delta: episode = the episode / task text | step = the
+# cache's per-row step text (RoboCOIN subtask, AgiBot action_config slice),
+# falling back to the episode text on rows without one. With lang_encoder set,
+# step needs a language cache that holds the steps.json texts. pool = one text
+# per train sample from <lang cache>/_pool/<spec>.json, val keeps the episode
+# text; needs lang_encoder and a cache holding the pool.
+language_rows: episode
+# OpenWAM-Alpha-Sim-RoboCasa365 checkpoint dir (normalization_stats.npy +
+# config.yaml): RoboCasa365's u80 adapter normalizes with it. Only the RoboCasa365
+# sources need it; they raise a clear error when it is null.
+openwam_stats: ${oc.env:OPENWAM_CKPT,null}
+# u80 normalization, per dataset: Δxyz / state xyz / state gripper quantile
+# q01/q99 clipped to ±clip; rotation rot6d(Exp(g·ω)) with one isotropic gain
+# g = rot_target / q99(|ω|) and |g·ω| capped at rot_cap rad, identity-normalized
+# (RoboCasa keeps OpenWAMSpace's own form); gripper aperture 2a-1; masked /
+# constant slots exactly 0.
+clip: 3.0
+rot_target: 0.5                   # rad that a dataset's q99 rotation step maps to
+rot_cap: 2.5                      # rad; < pi keeps Exp a bijection
+# chunk = arm actions relative to the window's row 0, built from the per-step rows
+# by each source's chunk_rule (chain | offset | chain_xyz | robocasa_goal,
+# data/u80_space.py U80_SOURCES), rot6d identity-normalized without the rot_target
+# gain; aperture / hands / base / RoboCasa's tail stay per-step. Normalized with
+# the chunk stats of window max(action delta) + 1 = 64 and reach max delta = 64,
+# built with the loader's tail padding (compute_oxe_action_stats.py --chunk-window
+# 64 --chunk-reach 64 --tail-pad --tail-pad-min-rows 17; load_u80_chunk_stats
+# refuses any other window or padding). step = per-step u80 samples.
+action_frame: chunk
+# none | u80: also emit lang_proprio [80] (the window's first state row) +
+# lang_proprio_mask — only for models with lang_proprio_dim=80 (lang_cond=xattn).
+proprio_token: none
+# A selected source that ends with 0 usable steps (or loses > 1 % of its
+# episodes to a stale cache) raises instead of silently renormalizing.
+strict_sources: true
+# Build-time media checks: open = stat every data / video file and av.open every
+# mp4 to drop episodes past their video end (slow: it opens every file); off =
+# drop the known-bad list instead (video_known_bad, null =
+# data/specs/video_audit_1010.json), stat a few files per source, and leave any
+# other bad clip to the sample-time retry (warn + resample).
+# Quoted: a bare off is YAML for false.
+video_check: "off"
+video_known_bad: null
+views: [primary, wrist, aux]      # u80 camera table; must equal model.cameras
+# 3 views per sample: more (file, camera) decoders per worker than oxe_gam's 2.
+cpu_decoder_cache: 768
+# Val batches stay single-source (one val source per stats group; logged as
+# val_src/<group>) but round-robin over sources, so the trainer's
+# eval_loss_num_batches / eval_num_batches caps still see every source.
+val_order: interleaved
+lang_cache_dir: ${oc.env:LANG_CACHE_DIR,${data.oxe_root}/lang}
+
+# Tail padding on every TRAIN source (see oxe_gam.yaml): a window may run past the
+# end of its kept run and of the episode; a base needs its first
+# tail_pad_min_rows rows inside the run and that many minus one real action rows.
+# Every sample carries frame_valid [5] (model.mask_padded_latents drops padded
+# latents from loss_z). The keep pass and the chunk stats must use the same rule.
+# Val sources keep the full windows (every row real, frame_valid all True).
+tail_pad: true
+# 17 = one full 16-action chunk + latent 1 real (rows b .. b + 16: video deltas 4
+# .. 16 and action deltas 0 .. 15), so every window has a real latent step past
+# frame 0 and its K actions.
+tail_pad_min_rows: 17
+# Latent geometry of frame_valid (and of the skip head's far latents): latents of
+# skip_group raw frames, so skip_group must equal model.encoder.temporal_group
+# (mask_padded_latents refuses a frame_valid that is not [B, num_frames]). Used
+# under tail_pad even with the skip head off.
+skip_group: 4
+# Far targets of the action_seq skip head: off here (0 = no skip keys, no far
+# draws); mixture_u80 turns them on. skip_far_max = J latent steps past the window.
+skip_far_frames: 0
+skip_far_max: 8
+
+# The 65-row window at native fps. Video at stride 4: 17 raw frames 0, 4, ..., 64
+# -> 1 + (17 - 1) / 4 = 5 latents (frame 0 alone, then latent t = raw frames
+# 4t-3 .. 4t); 64 unit-stride actions 0 .. 63 = (num_frames - 1) x
+# action_chunk_size = 4 x 16; proprio = row 0. model=dpc_wam uses the same window.
+modality_configs:
+  video:
+    delta_indices: [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64]
+  state:
+    delta_indices: [0]
+  action:
+    delta_indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+  language:
+    delta_indices: [0]

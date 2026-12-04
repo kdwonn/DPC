@@ -1,0 +1,206 @@
+_target_: models.dpc.DPCModel
+
+# DPC for goal-conditioned navigation (RECON, NWM protocol). The defaults are the
+# released end-to-end stochastic model. Pair with data=nav and set
+#   data.hflip_prob=0.5 optimizer.lr=2e-4 optimizer.backbone_lr_scale=0.1
+# (backbone_lr_scale is required by trainable_backbone).
+# Paper baselines:
+#   deterministic  model.z_objective=regression model.tau_weighting=uniform_x
+#   frozen encoder model.encoder.trainable_backbone=false optimizer.backbone_lr_scale=null
+
+encoder:
+  _target_: models.encoder.DPCEncoder
+  backbone_name: dinov3_vits16   # 384-dim, 16-px patches
+  backbone_weights: ${oc.env:DINOV3_DIR}/dinov3_vits16_pretrain_lvd1689m-08c60483.pth
+  image_size: 224                # NWM's 4:3 crop squashed to 224; the resize is an exact identity
+  num_cameras: 1
+  resampler_type: identity       # raw patch tokens, D=384
+  # Q-Former knobs below are ignored under identity.
+  num_query_tokens: 16
+  out_dim: 256
+  connector_layers: 4
+  connector_heads: 8
+  connector_ffn_mult: 4
+  final_norm_affine: true
+  # Options for the affine of the BACKBONE's final LayerNorm, all off: reinit = reset it
+  # to (γ=1, β=0) after loading the pretrained weights (RAE); freeze = keep it fixed
+  # while the rest of the backbone trains; standardize = divide it by the backbone's
+  # measured global z-RMS (models/encoder.py:_BACKBONE_Z_RMS). reinit and standardize
+  # exclude each other.
+  reinit_backbone_norm_affine: false
+  freeze_backbone_norm_affine: false
+  standardize_backbone_norm_affine: false
+  # k > 1 merges k×k patch tokens at the transition input. Noise, loss, sample() output
+  # and the z head stay in the raw token space.
+  identity_downsample: 1          # 196 tokens/frame is already small
+  # true = end-to-end: the encoder trains through the clean context only and needs
+  # optimizer.backbone_lr_scale. false = frozen encoder (a paper baseline).
+  trainable_backbone: true
+  # Activation checkpointing of the backbone: saves memory, costs step time. Ignored
+  # while the backbone is frozen.
+  backbone_grad_checkpointing: false
+  # Multi-layer tap: mean of these DINOv3 blocks' outputs, each through the backbone's
+  # final LayerNorm. null = the final layer only.
+  feature_layers: [3, 6, 9, 12]
+  # Only for resampler_type=selfattn.
+  selfattn_depth: 4
+  selfattn_heads: 6
+  selfattn_ffn_mult: 4
+  selfattn_qk_norm: true
+  resampler_grad_checkpointing: false
+
+# Sequence layout: 4 context + 8 predicted frames at 4 fps = the planning horizon.
+num_frames: 12
+action_chunk_size: 1              # one token per block
+action_dim: 3                     # (forward, left, dyaw) body-frame per-step action
+# separate = a second expert set for action tokens. shared = action tokens run through
+# the z expert with the block's frame AdaLN row.
+action_expert: separate
+# state_dim MUST stay 0: any value > 0 triggers the LeRobot state-stats path in
+# train.py and crashes on this dataset.
+state_dim: 0
+state_mode: denoise
+cameras:
+  - main
+
+# Transition model size.
+size: b
+t_emb_dim: 256
+# Master qk-RMSNorm switch for the transition attention and (unless z_head_qk_norm
+# overrides it) the xattn z head.
+qk_norm: true
+# true: cast the qk_norm output back to the bf16 compute dtype, so the attention runs
+# in bf16 and FlashAttention-4 is used. false: q/k/v are promoted to fp32. This changes
+# results at the rounding level, so keep one value within a comparison. No effect on
+# fp32 sampling.
+qk_norm_cast_back: true
+
+# FlashAttention-4 backend; needs Hopper or newer. Set false on older GPUs (Triton).
+use_fa4: true
+
+# Activation checkpointing of the transition stack. The released run used it; set
+# false for a faster step when memory allows (same objective, rounding differs under
+# torch.compile).
+grad_checkpointing: true
+
+# x-prediction head.
+prediction_type: x
+x_pred_tau_min: 0.05
+
+# z-stream output head. "linear" is a thin head. The wide heads re-read the noisy z at
+# the raw token resolution with the transition output as conditioning only:
+#   mlp_adaln — MAR SimpleMLPAdaLN per raw token; co-located AdaLN cond.
+#   xattn     — per-frame transformer decoder; transition tokens as cross-attention
+#               K/V, τ via AdaLN-zero.
+z_head_type: xattn
+z_head_width: 1536
+z_head_depth: 0   # 0 = variant default (3 MAR blocks / 2 decoder blocks)
+z_head_heads: 0   # xattn only; 0 = width // 64
+z_head_qk_norm: null   # xattn only; null = follow qk_norm
+
+# flow = x-prediction with a v-space MSE. The deterministic baseline sets
+# z_objective=regression and tau_weighting=uniform_x: exact MSE(x̂, z_clean) at τ≡1.
+tau_weighting: flow
+tau_weight_sigma: 1.0
+# τ_z: SD3-shifted logit-normal with shift α. Inert under z_objective=regression.
+tau_sampler: shifted_logit_normal
+tau_logit_mean: 0.0
+tau_logit_std: 1.0
+tau_shift_alpha: 13.0
+# clean: actions are conditioning only, τ_a is identically 0, so a_noisy == a_clean
+# and there is no loss_a term. The planner conditions on the step's own clean action.
+tau_a_sampler: clean
+tau_a_beta_alpha: 1.5
+tau_a_beta_beta: 1.0
+
+# Action-stream objective:
+#   flow       — flow-matching denoising of the action tokens.
+#   regression — the denoised action token is a blank input at τ_a≡1 and loss_a is an
+#                exact MSE(â, a_clean) (requires prediction_type=x, action_dim>0,
+#                state_dim=0). The action slots become an inverse-dynamics readout of
+#                the z context; world_model sampling only.
+action_objective: flow
+# Context action tokens carry the true actions. false blanks them (zeros at τ=1), so
+# no action value enters through the context. Requires action_dim>0, state_dim=0.
+context_actions: true
+
+# flow = stochastic (DPC) | regression = deterministic baseline.
+z_objective: flow
+
+clean_context_prob: 0.0
+# Context dropout: with prob p per training step, context blocks < h (h drawn from the
+# lengths pool) become invisible to all blocks >= h in both streams. 0.0 = off.
+# Requires two_pass_impl=replica. sample(guidance_scale=w) is the matching guidance at
+# inference.
+context_dropout_prob: 0.0
+context_dropout_lengths: [4, 8, 12]
+pin_z0_clean: false
+
+# Replica two-pass layout [G‖R] with teacher forcing: the clean context stream G
+# carries the encoder gradient; the replica stream R holds the noised frames.
+two_pass_training: true
+two_pass_impl: replica
+context_mode: teacher_forcing
+# Decoupled context noise for context_mode=diffusion_forcing: null = G shares its R
+# twin's (τ_z, ε_z) per frame; "uniform" = G draws its own τ_G ~ U(0,1) + ε_G per frame
+# while R keeps tau_sampler. Incompatible with clean_context_prob / pin_z0_clean.
+context_tau_sampler: null
+
+# Loss weights. lambda_a is 0: actions are never predicted.
+lambda_z: 1.0
+lambda_a: 0.0
+
+# Co-trained task hooks: none here (no detection / depth labels). See dpc_waymo.yaml.
+task_hook: false
+task_hook_weight: 0.05
+task_hook_weight_det: 0.025
+task_hook_weight_depth: 0.025
+task_hook_weight_recon: 0.1
+task_hook_gamma: 15.0
+task_hook_gate: mean
+task_hook_gate_normalize: true
+
+# Regularizers, off. They act on the UNDETACHED z_clean, a second encoder-gradient
+# route, so a nonzero weight with a trainable backbone needs its own tuning.
+sigreg_weight: 0.0
+sigreg_num_slices: 256
+sigreg_knots: 17
+sigreg_t_max: 3.0
+vicreg_weight: 0.0
+vicreg_var_weight: 1.0
+vicreg_cov_weight: 0.04
+vicreg_var_target: 1.0
+
+# ----- Skip head ------------------------------------------------------------
+# A denoising head that predicts z_{t+k} for a random k from the anchor's R-stream
+# trunk output, conditioned on k and on the COMPOSED body-frame displacement over the
+# gap. The planner uses it for jump rollouts (scripts/plan_nav.py --rollout jump).
+#   none     — not built.
+#   separate — its own CrossAttnDecoderHead at skip_head_depth; the own-frame head
+#              stays unconditioned.
+#   shared   — the own-frame head serves both queries (its own-frame call passes
+#              cond = k_embed(0) + a_embed(0)); skip_head_depth is then ignored.
+skip_head: separate
+# k ~ U{1..skip_k_max} per anchor; slots with t+k > T-1 are masked out of the loss.
+# 8 = the planning horizon.
+skip_k_max: 8
+# k enters the conditioner as the continuous k / skip_k_norm, so an unseen k, such as
+# an offset past the window, is still defined.
+skip_k_norm: 32
+lambda_skip: 1.0
+skip_head_depth: 1
+# Per anchor, with this probability the target is one of the loader's extra frames
+# AFTER the window instead of an in-window frame. > 0 REQUIRES
+# data.extra_goal_frames > 0; forward raises if the extras are missing.
+far_goal_prob: 0.0
+# The loader's action scaling, needed to unscale the rows before composing them into
+# the endpoint displacement. Non-persistent buffer, not in the state_dict.
+action_scales: ${data.action_scales}
+# Activation checkpointing of the z head AND the skip head: null = follow
+# grad_checkpointing; false = heads run uncheckpointed; true = force on.
+z_head_grad_checkpointing: false
+# Condition the own-frame (wide) head on its block's clean action row a_{t-1} through a
+# second SkipCond (own_cond). The trunk is untouched. Requires the xattn head, replica +
+# teacher forcing, clean actions, chunk 1 / dim 3; incompatible with skip_head=shared.
+# false = no extra parameters.
+z_head_action_cond: false

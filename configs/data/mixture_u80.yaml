@@ -1,0 +1,46 @@
+defaults:
+  - oxe_u80
+  - _self_
+
+# Pretraining mixture of DPC-WAM: oxe_u80 (80-D space, 65-row window, keep
+# ranges, tail padding, chunk-relative actions) on the `pretrain_1011` sources,
+# with umT5-XXL language, the u80 proprio token and the skip head's far targets.
+# Pair with model=dpc_wam. Only the keys below differ from oxe_u80.
+#
+# pretrain_1011 (data/oxe_specs.py GROUPS, 907 specs): AgiBot griffin (174),
+# RoboCOIN (698), RoboCasa365 human composite + atomic, DROID, 12 OXE sets
+# (bc_z, furniture_bench_dataset, stanford_hydra_dataset, fmb_dataset,
+# austin_sailor_dataset, taco_play, jaco_play, berkeley_autolab_ur5,
+# nyu_franka_play_dataset, fractal20220817_data, bridge, kuka), MimicGen core
+# and AgiBot dex (19).
+datasets: pretrain_1011
+# windows = each train source is weighted by its number of valid window starts
+# (after the keep ranges, the tail padding rule and the 2 % val split), so every
+# train window start is equally likely. Validation is one source per stats
+# group, uniform, on fully real windows only; a group whose val episodes hold no
+# full window gets no val source.
+weights: windows
+# umT5-XXL embeddings (d_model 4096 = model.lang_dim), precomputed by
+# scripts/precompute_lang_embeddings.py into
+# <lang_cache_dir>/google--umt5-xxl/<spec>/: pooled + per-token states, at most
+# 128 tokens. With lang_encoder set, build_sources refuses any text that the
+# loader can emit under language_rows and the cache lacks.
+lang_encoder: google/umt5-xxl
+lang_cache_dir: ${oc.env:LANG_CACHE_DIR,${data.oxe_root}/lang}
+# Per-token states per sample, zero-padded by the loader to 128 = the caches'
+# max_tokens = model.lang_max_tokens (lang_cond xattn needs the two equal). No
+# text of the pretraining mixture is longer. Costs 1 MiB per sample.
+lang_tokens: 128
+# episode = the episode / task text at every row | step = the per-row step text
+# where the cache has one, else the episode text (see oxe_u80).
+language_rows: episode
+# Proprio token: lang_proprio float32 [80] = the window's first u80 state row
+# (masked slots exactly 0) + lang_proprio_mask bool [80] = the source's live
+# state slots, for model.lang_proprio_dim 80.
+proprio_token: u80
+# Far targets of the action_seq skip head: 2 far latents of skip_group 4 raw
+# frames per sample, 1 .. skip_far_max 8 latent steps past the window, for every
+# camera; skip_action = the 128 action rows after the window. Far frames may lie
+# past the end of a keep range, but not past the episode. Val draws are
+# deterministic.
+skip_far_frames: 2

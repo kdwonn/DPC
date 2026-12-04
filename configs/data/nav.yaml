@@ -1,0 +1,48 @@
+_target_: data.nav.build_loaders
+
+# RECON in the NWM layout (<traj>/{t}.jpg + traj_data.pkl) under NAV_ROOT/recon.
+# `datasets` is a list with one entry per corpus.
+#
+# The released run (model=dpc_nav) also sets data.hflip_prob=0.5.
+datasets:
+  - name: recon
+    # Must be absolute (hydra.job.chdir=true breaks relative paths).
+    data_folder: ${oc.env:NAV_ROOT}/recon
+    # Relative to the repo root; build_loaders resolves it via
+    # hydra.utils.get_original_cwd() at call time.
+    split_dir: data/nav_splits/recon
+    # Metres per waypoint unit for this corpus.
+    metric_waypoint_spacing: 0.25
+batch_size: ${trainer.batch_size}
+# 4 context + 8 predicted frames at stride 1 (4 fps) = the planning horizon.
+num_frames: 12
+# NWM's 4:3 center crop, squashed to a square; the encoder's own resize is an
+# identity at 224.
+image_size: 224
+num_workers: 8
+persistent_workers: true
+pin_memory: true
+
+# Fixed physical scales (forward m/spacing, left m/spacing, yaw rad), never
+# z-scored. Chosen so that the 99th percentile of the RECON train actions is about 1.
+action_scales: [1.5, 0.3, 0.35]
+
+# Horizontal flip: mirrors frames and negates (left, dyaw), on the TRAIN split
+# only (build_loaders pins val to 0.0).
+hflip_prob: 0.0
+
+# Window stride. train_stride=1 keeps every start. val_stride=8 = one window per
+# about 2 s at 4 fps, which avoids near-duplicate validation windows.
+train_stride: 1
+val_stride: 8
+
+# Virtual epoch size: RandomSampler(num_samples=..., replacement=False) instead
+# of a full shuffle pass. null = one pass over every train window.
+samples_per_epoch: null
+
+# Extra target frames past the window for the skip head. 0 = off (no extra_*
+# keys). extra_goal_frames=E > 0 adds E target frames per window at offsets
+# drawn from U{1..min(extra_goal_max, room after the window)}, on both splits.
+# model.far_goal_prob > 0 requires this > 0 too.
+extra_goal_frames: 0
+extra_goal_max: 21

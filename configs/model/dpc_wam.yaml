@@ -1,0 +1,123 @@
+defaults:
+  - dpc_wam_base
+  - _self_
+
+# DPC-WAM: the model of the 660K pretraining and its fine-tunes. 1152-d, 28-layer
+# transition with a trainable DINOv3 ViT-B/16 encoder, on the u80 mixture geometry.
+# Pair with data=mixture_u80 (lang_tokens 128, proprio_token u80, skip_far_frames 2,
+# skip_far_max 8, skip_group 4).
+#
+# Two settings live outside this file and are required for training:
+#   trainer.target_encoder_decay  the EMA (slow) target encoder xi. Replica + xi is the
+#       only anti-collapse mechanism here (sigreg 0, vicreg 0). With
+#       require_target_encoder: true, train.py refuses a config without it and DPCModel
+#       refuses a training forward without xi.
+#   optimizer.backbone_lr_scale   required with trainable_backbone (0.1 in the released
+#       runs).
+encoder:
+  backbone_name: dinov3_vitb16
+  backbone_weights: ${oc.env:DINOV3_DIR}/dinov3_vitb16_pretrain_lvd1689m-73cec8be.pth
+  num_cameras: 3                   # = len(cameras) = len(data.views)
+  resampler_type: identity         # the wide xattn z head requires identity | selfattn
+  identity_downsample: 2           # 2x2 merge, 49 tokens / camera / latent
+  temporal_pool: mean              # frame 0 alone, then 4 raw frames -> 1 latent
+  temporal_group: 4                # = data.skip_group; K = video stride 4 x 4 = 16
+  temporal_pool_norm: true
+  feature_layers: [3, 6, 9, 12]    # mean of these backbone blocks' normalized outputs
+  trainable_backbone: true         # end-to-end; requires optimizer.backbone_lr_scale
+  # Activation checkpointing is off everywhere; set_target_encoder refuses backbone
+  # checkpointing.
+  backbone_grad_checkpointing: false
+  resampler_grad_checkpointing: false
+num_frames: 5                      # 65-row window: 17 raw frames -> 5 latents (1 + 16 / 4)
+action_chunk_size: 16              # K
+block_layout: joint
+frames_per_block: 2                # blocks {z0} | {z1, z2, a0, a1} | {z3, z4, a2, a3}
+action_dim: 80                     # u80
+action_expert: separate
+state_dim: 0                       # the proprio goes through lang_proprio
+cameras: [primary, wrist, aux]     # = data.views; a missing view is a zero frame
+require_action_mask: true          # u80 per-source mask of the live action dims
+action_loss_norm: sample           # average the action loss per sample over its live dims
+mask_padded_latents: true          # tail padding: frame_valid is ANDed into loss_z
+
+transition_type: wan
+# size null = use the explicit dims below. Do not use the preset xl: its 16 heads of
+# 72 dims fail under FlashAttention-4; 18 heads of 64 work.
+size: null
+dim: 1152
+n_heads: 18
+n_layers: 28
+ffn_mult: 4
+t_emb_dim: 256                     # = wan_freq_dim
+wan_ffn_dim: null
+wan_head_dim: null
+wan_a_dim: null                    # full-width action tower
+wan_a_ffn_dim: null
+wan_text_len: null                 # = lang_max_tokens
+wan_residual_dtype: compute
+wan_init: none                     # the base YAML and the constructor default are 'wan'
+wan_pretrained: null               # the transition starts from scratch
+use_fa4: true                      # set false on GPUs older than Hopper
+qk_norm_cast_back: true
+grad_checkpointing: false
+z_head_grad_checkpointing: false
+
+lang_cond: xattn                   # raw umT5-XXL tokens through every block's cross-attention
+lang_dim: 4096                     # umT5-XXL d_model (data.lang_encoder google/umt5-xxl)
+lang_drop_prob: 0.0                # > 0 only for language CFG (sample(lang_guidance_scale=))
+lang_max_tokens: 128               # = data.lang_tokens
+lang_text_padding: static          # attend all 128 slots + the proprio token
+lang_proprio_dim: 80               # data.proprio_token=u80: Linear(80 -> 4096), one extra xattn token
+# The token also reads data's lang_proprio_mask, lang_proprio(p * m) +
+# lang_proprio_mask_in(m), so a dead state dim differs from a live 0. The mask is
+# required at forward and sample().
+lang_proprio_mask: true
+
+color_jitter: [0.2, 0.2, 0.2]      # train-only, one factor set per sample (also on the far clips)
+random_crop_scale: [0.8, 1.0]      # train-only, one crop per (sample, camera)
+prediction_type: x
+x_pred_tau_min: 0.05
+prediction_type_a: v               # z x-prediction, a v-prediction
+z_head_type: xattn
+z_head_width: 1536
+z_head_depth: 0
+z_head_heads: 0
+tau_weighting: flow
+tau_sampler: shifted_logit_normal
+tau_logit_mean: 0.0
+tau_logit_std: 1.0
+tau_shift_alpha: 18.0              # for the ViT-B latent width
+tau_a_sampler: beta
+tau_a_beta_alpha: 1.5
+tau_a_beta_beta: 1.0
+tau_per_chunk: true
+action_objective: flow
+z_objective: flow
+context_actions: true
+clean_context_prob: 0.0
+context_dropout_prob: 0.0
+pin_z0_clean: true                 # tail_pad_min_rows 17 keeps latent 1 in loss_z
+two_pass_training: true            # required by trainer.target_encoder_decay
+two_pass_impl: replica
+context_mode: teacher_forcing
+context_tau_sampler: null
+context_actions_clean: false
+mask_z0_loss: false
+lambda_z: 1.0
+lambda_a: 1.0
+sigreg_weight: 0.0
+vicreg_weight: 0.0
+
+# Train-only action_seq skip head. skip_k_max / skip_k_norm of the base are inert here.
+skip_head: separate
+skip_cond_type: action_seq
+skip_anchors: block_last           # anchors {0, 2, 4} at T = 5 with 2 frames per block
+skip_far_max: 8                    # = data.skip_far_max (128 action rows past the window)
+far_goal_prob: 0.5                 # needs data.skip_far_frames >= 1 (forward raises without the far keys)
+lambda_skip: 1.0
+skip_head_depth: 1
+skip_cond_width: 512
+skip_cond_layers: 2
+# A training run must set trainer.target_encoder_decay (see the header).
+require_target_encoder: true

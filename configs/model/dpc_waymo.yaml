@@ -1,0 +1,193 @@
+_target_: models.dpc.DPCModel
+
+# DPC for Waymo forecasting (action-free). The defaults are the released end-to-end
+# stochastic model. Pair with data=waymo_x5 and set
+#   data.emit_boxes=true data.emit_depth=true data.det_targets_grid=64
+#   data.random_start=true data.hflip_prob=0.5
+#   optimizer.lr=2e-4 optimizer.backbone_lr_scale=0.1
+# (emit_boxes + emit_depth are required by task_hook=waymo, backbone_lr_scale by
+# trainable_backbone).
+# Paper baselines:
+#   deterministic  model.z_objective=regression model.tau_weighting=uniform_x
+#   frozen encoder model.encoder.trainable_backbone=false optimizer.backbone_lr_scale=null
+
+encoder:
+  _target_: models.encoder.DPCEncoder
+  backbone_name: dinov3_vits16   # 384-dim, 16-px patches
+  backbone_weights: ${oc.env:DINOV3_DIR}/dinov3_vits16_pretrain_lvd1689m-08c60483.pth
+  image_size: 512                # clips are exported at 512 px; the resize is an exact identity
+  num_cameras: 1
+  resampler_type: identity       # raw patch tokens, D=384
+  # Q-Former knobs below are ignored under identity.
+  num_query_tokens: 16
+  out_dim: 256
+  connector_layers: 4
+  connector_heads: 8
+  connector_ffn_mult: 4
+  final_norm_affine: true
+  # Options for the affine of the BACKBONE's final LayerNorm, all off: reinit = reset it
+  # to (γ=1, β=0) after loading the pretrained weights (RAE); freeze = keep it fixed
+  # while the rest of the backbone trains; standardize = divide it by the backbone's
+  # measured global z-RMS (models/encoder.py:_BACKBONE_Z_RMS). reinit and standardize
+  # exclude each other.
+  reinit_backbone_norm_affine: false
+  freeze_backbone_norm_affine: false
+  standardize_backbone_norm_affine: false
+  # k > 1 merges k×k patch tokens at the transition input. Noise, loss, sample() output
+  # and the z head stay in the raw token space.
+  identity_downsample: 2
+  # true = end-to-end: the encoder trains through the clean context only and needs
+  # optimizer.backbone_lr_scale. false = frozen encoder (a paper baseline).
+  trainable_backbone: true
+  # Activation checkpointing of the backbone: saves memory, costs step time. Ignored
+  # while the backbone is frozen. The released run used it.
+  backbone_grad_checkpointing: true
+  # Multi-layer tap: mean of these DINOv3 blocks' outputs, each through the backbone's
+  # final LayerNorm. null = the final layer only.
+  feature_layers: [3, 6, 9, 12]
+  # Only for resampler_type=selfattn.
+  selfattn_depth: 4
+  selfattn_heads: 6
+  selfattn_ffn_mult: 4
+  selfattn_qk_norm: true
+  resampler_grad_checkpointing: false
+
+# Sequence layout: 16 frames = 4 context + 12 future at benchmark time
+# (n_context_blocks=4 is a sample()-time knob; training denoises all blocks).
+num_frames: 16
+# Action-free. Ego-action conditioning would need data.emit_actions=true
+# model.action_dim=3 model.action_chunk_size=1 and an ego-motion sidecar in the data.
+action_chunk_size: 0
+action_dim: 0
+# state_dim MUST stay 0: any value > 0 triggers the LeRobot state-stats path in
+# train.py and crashes on this dataset.
+state_dim: 0
+state_mode: denoise
+cameras:
+  - main
+
+# Transition model size.
+size: b
+t_emb_dim: 256
+# Master qk-RMSNorm switch for the transition attention and (unless z_head_qk_norm
+# overrides it) the xattn z head.
+qk_norm: true
+# true: cast the qk_norm output back to the bf16 compute dtype, so the attention runs
+# in bf16 and FlashAttention-4 is used. false: q/k/v are promoted to fp32. This changes
+# results at the rounding level, so keep one value within a comparison. No effect on
+# fp32 sampling.
+qk_norm_cast_back: true
+
+# FlashAttention-4 backend; needs Hopper or newer. Set false on older GPUs (Triton).
+use_fa4: true
+
+# Activation checkpointing of the transition stack. The released run used it; set
+# false for a faster step when memory allows (same objective, rounding differs under
+# torch.compile).
+grad_checkpointing: true
+
+# x-prediction head.
+prediction_type: x
+x_pred_tau_min: 0.05
+
+# z-stream output head. "linear" is a thin head. The wide heads re-read the noisy z at
+# the raw token resolution with the transition output as conditioning only:
+#   mlp_adaln — MAR SimpleMLPAdaLN per raw token; co-located AdaLN cond.
+#   xattn     — per-frame transformer decoder; transition tokens as cross-attention
+#               K/V, τ via AdaLN-zero.
+z_head_type: xattn
+z_head_width: 1536
+z_head_depth: 0   # 0 = variant default (3 MAR blocks / 2 decoder blocks)
+z_head_heads: 0   # xattn only; 0 = width // 64
+z_head_qk_norm: null   # xattn only; null = follow qk_norm
+
+# flow = x-prediction with a v-space MSE. The deterministic baseline sets
+# z_objective=regression and tau_weighting=uniform_x: exact MSE(x̂, z_clean) at τ≡1.
+tau_weighting: flow
+tau_weight_sigma: 1.0
+# τ_z: SD3-shifted logit-normal with shift α. Inert under z_objective=regression.
+tau_sampler: shifted_logit_normal
+tau_logit_mean: 0.0
+tau_logit_std: 1.0
+tau_shift_alpha: 13.0
+# Unused: there are no action tokens.
+tau_a_sampler: uniform
+tau_a_beta_alpha: 1.5
+tau_a_beta_beta: 1.0
+
+# Action-stream objective:
+#   flow       — flow-matching denoising of the action tokens.
+#   regression — the denoised action token is a blank input at τ_a≡1 and loss_a is an
+#                exact MSE(â, a_clean) (requires prediction_type=x, action_dim>0,
+#                state_dim=0). The action slots become an inverse-dynamics readout of
+#                the z context; world_model sampling only.
+action_objective: flow
+# Context action tokens carry the true actions. false blanks them (zeros at τ=1), so
+# no action value enters through the context. Requires action_dim>0, state_dim=0.
+context_actions: true
+
+# flow = stochastic (DPC) | regression = deterministic baseline.
+z_objective: flow
+
+clean_context_prob: 0.0
+# Context dropout: with prob p per training step, context blocks < h (h drawn from the
+# lengths pool) become invisible to all blocks >= h in both streams. 0.0 = off.
+# Requires two_pass_impl=replica. sample(guidance_scale=w) is the matching guidance at
+# inference.
+context_dropout_prob: 0.0
+context_dropout_lengths: [4, 8, 12]
+pin_z0_clean: false
+
+# Replica two-pass layout [G‖R] with teacher forcing: the clean context stream G
+# carries the encoder gradient; the replica stream R holds the noised frames.
+two_pass_training: true
+two_pass_impl: replica
+context_mode: teacher_forcing
+
+# Loss weights. lambda_a must be 0 without actions (no loss_a exists).
+lambda_z: 1.0
+lambda_a: 0.0
+
+# Co-trained task hook: false | waymo | recon. "waymo" = CenterNet detection + SILog
+# depth heads on the clean estimate x_pred, each term weight × gate added to the loss.
+# Gate = batch-mean (1−τ_z)^gamma, ≡ 1 under z_objective=regression. Requires
+# data.emit_boxes=true AND data.emit_depth=true.
+task_hook: waymo
+task_hook_weight: 0.05            # unused under "waymo"
+task_hook_weight_det: 0.025
+task_hook_weight_depth: 0.025
+# "recon" hook: one linear per-token patch decoder on x_pred → the encoder's
+# preprocessed input frame, pixel MSE × this weight × gate.
+task_hook_weight_recon: 0.1
+task_hook_gamma: 0                # 0 = gate ≡ 1
+# How the (1−τ_z)^gamma gate is applied. "mean": one batch-mean scalar multiplies the
+# reduced hook loss. "per_sample": each frame's hook loss is weighted by its own
+# (1−τ_i)^gamma divided by the analytic Z = E[(1−τ)^gamma] under tau_sampler.
+task_hook_gate: mean
+# per_sample only: true divides the weights by Z so E[weight]=1; false = plain
+# w·mean[(1−τ)^γ·loss].
+task_hook_gate_normalize: true
+
+# Regularizers, off. They act on the UNDETACHED z_clean, a second encoder-gradient
+# route, so a nonzero weight with a trainable backbone needs its own tuning.
+sigreg_weight: 0.0
+sigreg_num_slices: 256
+sigreg_knots: 17
+sigreg_t_max: 3.0
+vicreg_weight: 0.0
+vicreg_var_weight: 1.0
+vicreg_cov_weight: 0.04
+vicreg_var_target: 1.0
+
+# Skip head (train-only). Without actions it is the k-only variant (skip_head=separate
+# + skip_cond_type=k_only): anchor m = frame m (m = 0..T-2) reads R's trunk output, the
+# target is the clean latent z_{m+k} with k ~ U{1..skip_k_max}, slots past the window
+# are masked out, and the head's AdaLN cond is k_embed(k / skip_k_norm). none = off.
+skip_head: separate
+skip_cond_type: k_only
+skip_k_max: 12
+skip_k_norm: 12
+lambda_skip: 1.0
+skip_head_depth: 1
+far_goal_prob: 0.0
+skip_tau_weighting: null

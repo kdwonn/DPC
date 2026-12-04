@@ -1,0 +1,11 @@
+# Warmup-stable-decay. Built by utils.optim.build_scheduler (_wsd_with_warmup).
+# decay_start is an ABSOLUTE step; null = stay at the peak LR (the stable run).
+# To add a decay phase, resume a stable checkpoint-S in its own run dir with
+# decay_start=S and trainer.max_steps=S+decay_steps.
+name: wsd
+warmup_steps: 1_000
+num_training_steps: ${trainer.max_steps}
+decay_start: null
+decay_steps: 0
+decay_shape: 1-sqrt  # 1-sqrt | linear
+end_lr: 1.0e-6

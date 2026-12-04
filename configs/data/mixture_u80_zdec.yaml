@@ -1,0 +1,13 @@
+defaults:
+  - mixture_u80
+  - _self_
+
+# Loader of the pixel decoder (model=zdec_wan22): the pretraining mixture with
+# the same sources, weights, window geometry, keep ranges, tail padding and val
+# split, but without the parts the decoder never reads: the umT5 tokens, the
+# u80 proprio token and the skip head's far frames. Actions and state are still
+# emitted and ignored.
+lang_encoder: null
+lang_tokens: 0
+proprio_token: none
+skip_far_frames: 0

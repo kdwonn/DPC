@@ -1,0 +1,75 @@
+[project]
+name = "dpc"
+version = "0.0.1"
+description = "Denoising Predictive Coding (DPC)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # torch is in the dependency groups below (ada | b200), not here: the two
+    # groups need different versions.
+    "accelerate>=1.6.0",
+    "hydra-core>=1.3.2",
+    "hydra-colorlog>=1.2.0",
+    "omegaconf>=2.3.0",
+    "wandb>=0.20.0",
+    "termcolor>=2.4.0",
+    "torchinfo>=1.8.0",
+    "numpy",
+    "tqdm",
+    "python-dotenv>=1.0.0",
+    "pandas>=2.2",
+    "pyarrow>=16.0",
+    "av>=12.0",
+    "pillow>=10.0",
+    "flash-attn-4[cu13]>=4.0.0b13",
+    "pyzmq>=27.1.0",
+    "msgpack>=1.2.1",
+    "pycocotools>=2.0.11",
+    "transformers>=5.14.1",
+    "scipy>=1.11",
+    "einops>=0.8",           # models/wan/vae.py
+    "h5py>=3.10",            # MimicGen core HDF5 (data/lerobot_mixture.py)
+    "sentencepiece>=0.2.0",  # T5 tokenizer (data/lang_cache.py): robocasa pins an old protobuf, which the
+                             # fast tokenizer conversion does not accept
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6.0",
+]
+# Two torch stacks. They conflict (tool.uv.conflicts below): the lock file holds
+# both, and one environment installs exactly one.
+# - ada (default): torch 2.7 (CUDA 12.6) with robosuite and robocasa, for
+#   simulation, evaluation and training on GPUs before Blackwell. robocasa
+#   depends on a lerobot version that needs torch < 2.8.
+# - b200: torch 2.13 and torchcodec, for training on Blackwell GPUs such as B200
+#   (torch 2.7 cu126 has no kernels for them). It has no simulators.
+#   Select it with: uv run --no-default-groups --group b200 ...
+#   (scripts/train.sh takes these arguments from UV_RUN_ARGS).
+ada = [
+    "torch>=2.6.0,<2.8",
+    "torchvision>=0.21.0",
+    "robosuite",
+    "robocasa",
+]
+b200 = [
+    "torch>=2.13,<2.14",
+    "torchcodec>=0.16",
+    "torchvision>=0.28,<0.29",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.uv]
+default-groups = ["dev", "ada"]
+conflicts = [[{ group = "ada" }, { group = "b200" }]]
+
+[tool.uv.sources]
+robosuite = { git = "https://github.com/ARISE-Initiative/robosuite" }
+robocasa = { git = "https://github.com/robocasa/robocasa" }

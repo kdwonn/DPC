@@ -1,0 +1,10 @@
+# Placeholder: select a dataset with `data=<name>`. The `_target_` is a builder
+# function that returns `(train_loader, val_loader)` (PyTorch DataLoaders).
+#
+# Example:
+#   _target_: data.waymo.build_loaders
+#   dataset_path: ${oc.env:WAYMO_ROOT}
+#   batch_size: ${trainer.batch_size}
+#   num_workers: 8
+
+_target_: ???

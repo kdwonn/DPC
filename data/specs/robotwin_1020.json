@@ -1,0 +1,2668 @@
+{
+ "header": {
+  "registry": "robotwin_1020",
+  "generator": "scripts/data_prep/robotwin/build_robotwin_specs.py",
+  "root": "lerobot_u80",
+  "variant": "aloha-agilex_clean_50",
+  "group": "robotwin.aloha_agilex.gripper.15",
+  "counts": {
+   "specs": 50
+  },
+  "entry_format": {
+   "spec": "data.oxe_specs.OxeSpec fields",
+   "u80": "data.u80_space.U80Source kwargs"
+  }
+ },
+ "specs": [
+  {
+   "spec": {
+    "name": "robotwin.adjust_bottle",
+    "root": "aloha-agilex_clean_50/adjust_bottle",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7238.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.adjust_bottle",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7238,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.beat_block_hammer",
+    "root": "aloha-agilex_clean_50/beat_block_hammer",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 5732.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.beat_block_hammer",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 5732,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.blocks_ranking_rgb",
+    "root": "aloha-agilex_clean_50/blocks_ranking_rgb",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 23091.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.blocks_ranking_rgb",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 23091,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.blocks_ranking_size",
+    "root": "aloha-agilex_clean_50/blocks_ranking_size",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 23220.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.blocks_ranking_size",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 23220,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.click_alarmclock",
+    "root": "aloha-agilex_clean_50/click_alarmclock",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 4302.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.click_alarmclock",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 4302,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.click_bell",
+    "root": "aloha-agilex_clean_50/click_bell",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 3905.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.click_bell",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 3905,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.dump_bin_bigbin",
+    "root": "aloha-agilex_clean_50/dump_bin_bigbin",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 12172.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.dump_bin_bigbin",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 12172,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.grab_roller",
+    "root": "aloha-agilex_clean_50/grab_roller",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 4778.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.grab_roller",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 4778,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.handover_block",
+    "root": "aloha-agilex_clean_50/handover_block",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 14134.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.handover_block",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 14134,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.handover_mic",
+    "root": "aloha-agilex_clean_50/handover_mic",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 11142.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.handover_mic",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 11142,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.hanging_mug",
+    "root": "aloha-agilex_clean_50/hanging_mug",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 16939.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.hanging_mug",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 16939,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.lift_pot",
+    "root": "aloha-agilex_clean_50/lift_pot",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 5604.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.lift_pot",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 5604,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.move_can_pot",
+    "root": "aloha-agilex_clean_50/move_can_pot",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7618.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.move_can_pot",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7618,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.move_pillbottle_pad",
+    "root": "aloha-agilex_clean_50/move_pillbottle_pad",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7395.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.move_pillbottle_pad",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7395,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.move_playingcard_away",
+    "root": "aloha-agilex_clean_50/move_playingcard_away",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 5934.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.move_playingcard_away",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 5934,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.move_stapler_pad",
+    "root": "aloha-agilex_clean_50/move_stapler_pad",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7799.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.move_stapler_pad",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7799,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.open_laptop",
+    "root": "aloha-agilex_clean_50/open_laptop",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 10462.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.open_laptop",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 10462,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.open_microwave",
+    "root": "aloha-agilex_clean_50/open_microwave",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 24383.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.open_microwave",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 24383,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.pick_diverse_bottles",
+    "root": "aloha-agilex_clean_50/pick_diverse_bottles",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 6110.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.pick_diverse_bottles",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 6110,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.pick_dual_bottles",
+    "root": "aloha-agilex_clean_50/pick_dual_bottles",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 6179.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.pick_dual_bottles",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 6179,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_a2b_left",
+    "root": "aloha-agilex_clean_50/place_a2b_left",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7501.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_a2b_left",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7501,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_a2b_right",
+    "root": "aloha-agilex_clean_50/place_a2b_right",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7399.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_a2b_right",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7399,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_bread_basket",
+    "root": "aloha-agilex_clean_50/place_bread_basket",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 12006.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_bread_basket",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 12006,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_bread_skillet",
+    "root": "aloha-agilex_clean_50/place_bread_skillet",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 8327.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_bread_skillet",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 8327,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_burger_fries",
+    "root": "aloha-agilex_clean_50/place_burger_fries",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 12096.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_burger_fries",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 12096,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_can_basket",
+    "root": "aloha-agilex_clean_50/place_can_basket",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 12668.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_can_basket",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 12668,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_cans_plasticbox",
+    "root": "aloha-agilex_clean_50/place_cans_plasticbox",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 14425.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_cans_plasticbox",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 14425,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_container_plate",
+    "root": "aloha-agilex_clean_50/place_container_plate",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7984.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_container_plate",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7984,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_dual_shoes",
+    "root": "aloha-agilex_clean_50/place_dual_shoes",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 11560.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_dual_shoes",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 11560,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_empty_cup",
+    "root": "aloha-agilex_clean_50/place_empty_cup",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 8667.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_empty_cup",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 8667,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_fan",
+    "root": "aloha-agilex_clean_50/place_fan",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7408.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_fan",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7408,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_mouse_pad",
+    "root": "aloha-agilex_clean_50/place_mouse_pad",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7581.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_mouse_pad",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7581,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_object_basket",
+    "root": "aloha-agilex_clean_50/place_object_basket",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 12348.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_object_basket",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 12348,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_object_scale",
+    "root": "aloha-agilex_clean_50/place_object_scale",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7316.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_object_scale",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7316,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_object_stand",
+    "root": "aloha-agilex_clean_50/place_object_stand",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7002.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_object_stand",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7002,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_phone_stand",
+    "root": "aloha-agilex_clean_50/place_phone_stand",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 6407.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_phone_stand",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 6407,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.place_shoe",
+    "root": "aloha-agilex_clean_50/place_shoe",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 9032.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.place_shoe",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 9032,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.press_stapler",
+    "root": "aloha-agilex_clean_50/press_stapler",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 6003.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.press_stapler",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 6003,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.put_bottles_dustbin",
+    "root": "aloha-agilex_clean_50/put_bottles_dustbin",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 31281.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.put_bottles_dustbin",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 31281,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.put_object_cabinet",
+    "root": "aloha-agilex_clean_50/put_object_cabinet",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 13510.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.put_object_cabinet",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 13510,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.rotate_qrcode",
+    "root": "aloha-agilex_clean_50/rotate_qrcode",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7774.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.rotate_qrcode",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7774,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.scan_object",
+    "root": "aloha-agilex_clean_50/scan_object",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 8513.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.scan_object",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 8513,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.shake_bottle",
+    "root": "aloha-agilex_clean_50/shake_bottle",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 12486.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.shake_bottle",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 12486,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.shake_bottle_horizontally",
+    "root": "aloha-agilex_clean_50/shake_bottle_horizontally",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 13961.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.shake_bottle_horizontally",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 13961,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.stack_blocks_three",
+    "root": "aloha-agilex_clean_50/stack_blocks_three",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 23669.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.stack_blocks_three",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 23669,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.stack_blocks_two",
+    "root": "aloha-agilex_clean_50/stack_blocks_two",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 15697.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.stack_blocks_two",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 15697,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.stack_bowls_three",
+    "root": "aloha-agilex_clean_50/stack_bowls_three",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 23600.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.stack_bowls_three",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 23600,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.stack_bowls_two",
+    "root": "aloha-agilex_clean_50/stack_bowls_two",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 15687.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.stack_bowls_two",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 15687,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.stamp_seal",
+    "root": "aloha-agilex_clean_50/stamp_seal",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 7329.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.stamp_seal",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 7329,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  },
+  {
+   "spec": {
+    "name": "robotwin.turn_switch",
+    "root": "aloha-agilex_clean_50/turn_switch",
+    "primary_cam": "observation.images.cam_high",
+    "wrist_cam": "observation.images.cam_left_wrist",
+    "aux_cam": "observation.images.cam_right_wrist",
+    "action_transform": "bimanual",
+    "state_transform": "bimanual",
+    "weight": 4913.0,
+    "kind": "lerobot_v3",
+    "action_key": "action",
+    "state_keys": [
+     "eef_sim_pose_state"
+    ],
+    "extra_columns": [
+     "gripper_open_scale_state"
+    ],
+    "blacklist": null,
+    "source": "robotwin",
+    "stats_group": "robotwin.aloha_agilex.gripper.15",
+    "notes": "RoboTwin 2.0 aloha-agilex clean_50 (HDF5 endpose -> root frame, wxyz read as wxyz); scripts/data_prep/robotwin/convert_hdf5_to_lerobot.py"
+   },
+   "u80": {
+    "name": "robotwin.turn_switch",
+    "kind": "bimanual",
+    "delta_kind": "realized",
+    "cams": {
+     "primary": "observation.images.cam_high",
+     "wrist": "observation.images.cam_left_wrist",
+     "aux": "observation.images.cam_right_wrist"
+    },
+    "reader": "robocoin",
+    "hand_dof": 0,
+    "has_base": false,
+    "grip_action": "next_state",
+    "hand_action": "command",
+    "base_live": [
+     false,
+     false
+    ],
+    "base_state_live": false,
+    "base_dead_episodes": [],
+    "steps": null,
+    "grip_polarity": "open_high"
+   },
+   "info": {
+    "fps": 15.0,
+    "episodes": 50,
+    "frames": 4913,
+    "platform": "aloha-agilex (RoboTwin 2.0 sim)"
+   }
+  }
+ ]
+}
