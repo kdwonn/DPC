@@ -63,12 +63,13 @@
         var h=Math.max(1.5,ERR[k]*20*(k===n&&!last?ss(.33,.42,p):1));c.fillStyle=k===n?INK:SOFT;if(k<n||last||p>.33)c.fillRect(bx+k*(bw+3),by-h,bw,h)}
       c.fillStyle=INK;c.fillRect(bx,by,87,1.5);txt('error',bx-7,H-5,MUTE,'right','400 11px '+MONO);
     }
-    var n=0,p=0,prev=null,clock=0,dead=false,frozen=false,seen=true,still=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-    function tick(t){if(dead)return;if(!seen){prev=null;requestAnimationFrame(tick);return}if(!frozen){var dt=prev===null?0:Math.min(.1,(t-prev)/1000);prev=t;if(still){n=5;p=1}else{clock+=dt;p+=dt/DUR[n];if(p>=1){p=0;n=(n+1)%6}}draw(n,p,clock)}requestAnimationFrame(tick)}
-    var ready=document.fonts&&document.fonts.load?Promise.all(['700 12px "iA Writer Mono S"','400 11px "iA Writer Mono S"','800 19px "Libre Franklin"'].map(function(f){return document.fonts.load(f)})).catch(function(){}):Promise.resolve();ready.then(function(){requestAnimationFrame(tick)});
-    /* draw only while the panel is on screen */
-    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.05}).observe(cv);
-    var e={stop:function(){dead=true},shot:function(v,t){frozen=true;n=Math.floor(v);draw(n,v-n,t)},act:function(){}};(window.__pc=window.__pc||[]).push(e);return e}};
+    var n=0,p=0,prev=null,clock=0,dead=false,frozen=false,still=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function onScreen(){var r=cv.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<(window.innerHeight||0)}
+    function tick(t){if(dead)return;if(!onScreen()){prev=null;requestAnimationFrame(tick);return}if(!frozen){var dt=prev===null?0:Math.min(.1,(t-prev)/1000);prev=t;if(still){n=5;p=1}else{clock+=dt;p+=dt/DUR[n];if(p>=1){p=0;n=(n+1)%6}}draw(n,p,clock)}requestAnimationFrame(tick)}
+    var ready=document.fonts&&document.fonts.load?Promise.all(['700 12px "iA Writer Mono S"','400 11px "iA Writer Mono S"','800 19px "Libre Franklin"'].map(function(f){return document.fonts.load(f)})).catch(function(){}):Promise.resolve();
+    /* start when the fonts are ready, or after 1.5 s if they never report: the panel must not wait for them forever */
+    var started=false;function start(){if(started)return;started=true;requestAnimationFrame(tick)}ready.then(start);setTimeout(start,1500);
+        var e={stop:function(){dead=true},shot:function(v,t){frozen=true;n=Math.floor(v);draw(n,v-n,t)},act:function(){}};(window.__pc=window.__pc||[]).push(e);return e}};
 })();
 /* Site mount: the canvas and its sprite sheet are marked in the page. */
 (function(){var cv=document.querySelector('[data-pcplay]'),im=document.querySelector('[data-pcplay-sheet]');if(!cv||!im||!window.PCPLAY)return;
