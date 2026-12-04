@@ -8,7 +8,7 @@
   var REC=[['oatmeal','Prepare oatmeal porridge'],['drawer','Open the drawer and store items'],['toys','Store toys'],
     ['pot','Wash the pot and spatula'],['sandwich','Make sandwiches with salad dressing'],['microwave','Heat the food in the microwave'],
     ['drawer2','Open the drawer and store items'],['basket','Restock the hanging basket area']];
-  var SCENES=[['drawer','Drawer'],['oatmeal','Oatmeal'],['sandwich','Sandwich'],['microwave','Microwave']];
+  var SCENES=[['drawer','Drawer'],['sandwich','Sandwich'],['microwave','Microwave']];
   var DIRS={fwd:[1,0,0,'forward'],back:[-1,0,0,'back'],left:[0,1,0,'left'],right:[0,-1,0,'right'],up:[0,0,1,'up'],down:[0,0,-1,'down']};
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, cache={};
   function mk(tag,txt,fn){ var b=document.createElement(tag); b.type='button'; b.innerHTML=txt; b.addEventListener('click',fn); return b; }
