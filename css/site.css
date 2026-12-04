@@ -273,3 +273,4 @@ pre{color:#fff}
 .hl .bn{display:flex}
 .hl .bn>.c{flex:1;padding:18px 22px 24px;display:flex;flex-direction:column;justify-content:center}
 .hl .c p.tx{font-size:16.5px}
+.say .sub{font-weight:500;letter-spacing:-.03em;white-space:nowrap}
