@@ -28,30 +28,27 @@
 .mv-text .mv-pane p{display:flex;justify-content:space-between;font-family:var(--monof);font-size:12px;font-weight:400;line-height:1.3;margin-top:5px;max-width:none}
 .mv-pane p b{font-weight:400;color:var(--acc)}
 .mv-text p.mv-cap{font-size:13.5px;line-height:1.38;margin-top:8px;opacity:.8}
-/* Single column: the narrative, the predictive-coding statement and the teaser stack in one reading column, centred
-   on full-width surfaces. */
-.mv{grid-template-columns:minmax(0,1fr);--mv-col:820px}
-.mv-text{padding:30px 30px 36px}
-.mv-text>*{max-width:var(--mv-col);margin-left:auto;margin-right:auto}
-.mv-text h3{max-width:var(--mv-col);font-size:38px}
-.mv-text p:not(.kk){max-width:var(--mv-col);font-size:18px}
-.mv-text .mv-bb{max-width:var(--mv-col)}
+/* Motivation as two panels: the heading in a block on the left, the content on the right, as in the other sections. */
+.mv{grid-template-columns:minmax(0,1fr);--mv-col:860px}
+.mvs{display:grid;grid-template-columns:340px minmax(0,1fr)}
+.mvs>.c{padding:18px 20px 26px}
+.mvs>.c .kk{margin-bottom:12px}
+.mvs>.c p.tx{font-size:17px;margin-top:14px}
+.mvs>.in{padding:22px 28px 28px;min-width:0}
+.mvs>.in>*{max-width:var(--mv-col)}
+.mv-text{display:block;background:none}
+.mv-text h4:first-child{margin-top:0}
+.mv-text p:not(.kk){font-size:17.5px;max-width:var(--mv-col)}
+.mv-text .mv-bb{max-width:460px;gap:12px;margin-top:14px}
 .mv-text .mv-bb>*{max-width:none}
-.mv-fix{grid-template-columns:minmax(0,1fr)}
-.mv-fix .c{padding:28px 30px 32px}
-.mv-fix .c>*{max-width:var(--mv-col);margin-left:auto;margin-right:auto}
-.mv-fix .c p.tx{font-size:18px}
-.mv-fix .plate .in{padding:26px 30px 24px}
-.mv-fix .plate .in>*{display:block;max-width:var(--mv-col);margin-left:auto;margin-right:auto}
-.mv-text .mv-bb{max-width:460px;gap:12px;margin-left:max(0px,calc((100% - var(--mv-col))/2));margin-right:auto}
 .mv-text .mv-bb .mv-pane p{font-size:11px}
-.mv-text p.mv-cap:not(.kk){font-size:13.5px;max-width:var(--mv-col)}
-/* Predictive-coding concept panel: a white band under the blue statement, in the same reading column. */
-.pcp{background:#fff;color:#111;padding:24px 30px}
-.pcp>div{max-width:var(--mv-col);margin:0 auto}
+.mv-text p.mv-cap:not(.kk){font-size:13.5px}
+.mv-fix{display:block}
+.mv-fix p.tx{font-size:17.5px;font-weight:500;line-height:1.42;margin-top:12px}
+.mv-fix p.tx:first-child{margin-top:0}
+.mv-fix a{font-weight:800;color:var(--acc)}
+.pcp{margin-top:22px;padding-top:20px;border-top:2px solid #000}
 .pcp canvas{display:block;width:100%;max-width:686px;height:auto;aspect-ratio:686/338}
 .pcp img{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-/* Left-aligned: the reading column starts at the left edge of each surface, like the text blocks of the other sections. */
-.mv-text>*,.mv-fix .c>*,.mv-fix .plate .in>*{margin-left:0;margin-right:auto}
-.mv-text .mv-bb{margin-left:0}
-.pcp>div{margin:0}
+@media (max-width:1180px){.mvs{grid-template-columns:1fr}}
+.mvs>.c .stick{position:sticky;top:18px}
