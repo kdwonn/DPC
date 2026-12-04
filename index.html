@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>DPC: Denoising Predictive Coding</title>
-<link rel="stylesheet" href="css/site.css?v=20261205b">
-<link rel="stylesheet" href="css/rail.css?v=20261205b">
-<link rel="stylesheet" href="css/charts.css?v=20261205b">
-<link rel="stylesheet" href="css/rollouts.css?v=20261205b">
-<link rel="stylesheet" href="css/imagine.css?v=20261205b">
-<link rel="stylesheet" href="css/probe.css?v=20261205b">
-<link rel="stylesheet" href="css/motivation.css?v=20261205b">
+<link rel="stylesheet" href="css/site.css?v=20261205c">
+<link rel="stylesheet" href="css/rail.css?v=20261205c">
+<link rel="stylesheet" href="css/charts.css?v=20261205c">
+<link rel="stylesheet" href="css/rollouts.css?v=20261205c">
+<link rel="stylesheet" href="css/imagine.css?v=20261205c">
+<link rel="stylesheet" href="css/probe.css?v=20261205c">
+<link rel="stylesheet" href="css/motivation.css?v=20261205c">
 </head>
 <body>
 <div class="page">
@@ -67,7 +67,7 @@
     </div>
   </div>
   <div class="plate sh mvs">
-    <div class="c mr"><div class="stick"><p class="say s34">Predictive coding tells us which signal to keep.</p></div></div>
+    <div class="c mr"><div class="stick"><p class="kk">Our idea</p><p class="say s34">Predictive coding tells us which signal to keep.</p><p class="tx">A collapse-free end-to-end world model.</p></div></div>
     <div class="in mv-fix">
       <p class="tx">Predictive coding learns a representation from the error in predicting its input from context. Under this principle, the only useful signal in the denoising loss for the encoder is how informative the past latents are for predicting the future latent, not how easy that latent itself is to predict.</p>
       <p class="tx">DPC keeps the first signal and discards the second. It stops the gradient at the noisy input, so the loss on a frame reaches the encoder only through the clean context of earlier frames. Teacher-forcing diffusion becomes predictive coding over time, with no new loss.</p>
@@ -295,20 +295,20 @@
   </div>
 </aside>
 </div>
-<script src="js/viewer.js?v=20261205b"></script>
-<script src="js/lib/three.min.js?v=20261205b"></script>
-<script src="assets/imagine/piper.js?v=20261205b"></script>
-<script src="js/imagine.js?v=20261205b"></script>
-<script src="js/wordmark.js?v=20261205b"></script>
-<script src="js/rail.js?v=20261205b"></script>
-<script src="js/charts.js?v=20261205b"></script>
-<script src="js/rollouts.js?v=20261205b"></script>
-<script src="assets/probe/data.js?v=20261205b"></script>
-<script src="js/probecurve.js?v=20261205b"></script>
-<script src="js/probe.js?v=20261205b"></script>
-<script src="js/motivation.js?v=20261205b"></script>
-<script src="assets/pc/data_play.js?v=20261205b"></script>
-<script src="js/pcplay.js?v=20261205b"></script>
-<script src="js/loophold.js?v=20261205b"></script>
+<script src="js/viewer.js?v=20261205c"></script>
+<script src="js/lib/three.min.js?v=20261205c"></script>
+<script src="assets/imagine/piper.js?v=20261205c"></script>
+<script src="js/imagine.js?v=20261205c"></script>
+<script src="js/wordmark.js?v=20261205c"></script>
+<script src="js/rail.js?v=20261205c"></script>
+<script src="js/charts.js?v=20261205c"></script>
+<script src="js/rollouts.js?v=20261205c"></script>
+<script src="assets/probe/data.js?v=20261205c"></script>
+<script src="js/probecurve.js?v=20261205c"></script>
+<script src="js/probe.js?v=20261205c"></script>
+<script src="js/motivation.js?v=20261205c"></script>
+<script src="assets/pc/data_play.js?v=20261205c"></script>
+<script src="js/pcplay.js?v=20261205c"></script>
+<script src="js/loophold.js?v=20261205c"></script>
 </body>
 </html>
