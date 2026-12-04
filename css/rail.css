@@ -40,3 +40,7 @@ main .bar,main .bleed{padding-right:22px;margin-right:22px}
   .fcrow .tbl{font-size:12.5px}
   .fcrow .tbl th,.fcrow .tbl td{padding:.4em .3em}
 }
+.rlinks a.soon{cursor:default}
+.rlinks a.soon b{opacity:.55}
+.rlinks a.soon b::after{content:""}
+.rlinks a.soon:hover{background:none}
