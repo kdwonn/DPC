@@ -275,7 +275,7 @@ pre{color:#fff}
 .hl .c p.tx{font-size:16.5px}
 .say .sub{font-weight:500;letter-spacing:-.03em;white-space:nowrap}
 /* Author names link to their homepages; the arXiv entry is not a link until the paper is listed. */
-.sheet .who a{text-decoration:none}
-.sheet .who a:hover,.sheet .who a:focus-visible{text-decoration:underline}
+.sheet .who a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.sheet .who a:hover,.sheet .who a:focus-visible{color:var(--acc);text-decoration-thickness:2px}
 .sheet .lk .soon{opacity:.55}
 .sheet .lk .soon span{opacity:1}
