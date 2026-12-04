@@ -58,3 +58,6 @@
 .clps-r{grid-template-columns:9.5em minmax(0,1fr)}
 /* Each banner scales its bars to its own largest value, so short scores stay readable. */
 .bars .track i{width:calc(var(--v)/var(--bmax,100)*100%)}
+.clps .clps-r:first-child{margin-top:0}
+.ablsay .kk,.split>.c .kk{margin-bottom:10px;font-size:13.5px}
+.split>.in.clps{display:flex;flex-direction:column;justify-content:center}

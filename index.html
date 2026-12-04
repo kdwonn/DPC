@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>DPC: Denoising Predictive Coding</title>
-<link rel="stylesheet" href="css/site.css?v=20261204g">
-<link rel="stylesheet" href="css/rail.css?v=20261204g">
-<link rel="stylesheet" href="css/charts.css?v=20261204g">
-<link rel="stylesheet" href="css/rollouts.css?v=20261204g">
-<link rel="stylesheet" href="css/imagine.css?v=20261204g">
-<link rel="stylesheet" href="css/probe.css?v=20261204g">
-<link rel="stylesheet" href="css/motivation.css?v=20261204g">
+<link rel="stylesheet" href="css/site.css?v=20261204h">
+<link rel="stylesheet" href="css/rail.css?v=20261204h">
+<link rel="stylesheet" href="css/charts.css?v=20261204h">
+<link rel="stylesheet" href="css/rollouts.css?v=20261204h">
+<link rel="stylesheet" href="css/imagine.css?v=20261204h">
+<link rel="stylesheet" href="css/probe.css?v=20261204h">
+<link rel="stylesheet" href="css/motivation.css?v=20261204h">
 </head>
 <body>
 <div class="page">
@@ -207,17 +207,17 @@
 <div class="abl-r" style="--i:10"><span class="abl-l mono">e2e<i>+</i>sto<i>+</i>skip<i>+</i>PC</span><span class="abl-t"><i style="--v:72.22"></i><b data-n="72.2" data-d="1">72.2</b></span><span class="abl-s"><i style="--s:0.5649"></i><b data-n="0.56" data-d="2">0.56</b></span></div>
 </div></div>
 </div>
-<p class="cap">Each row is DPC-WAM with one choice changed: a <b>bold</b> name replaces a component and a <s>struck</s> name removes it. The line marks DPC-WAM. The success-rate axis starts at 30%. Success rate over the 18 atomic-seen tasks; the baselines are the Atomic-Seen numbers of the public leaderboard.</p></div><div class="lb"><span>Ablation<br>RoboCasa</span></div></div>
+<p class="cap">Each row is DPC-WAM with one choice changed: a <b>bold</b> name replaces a component and a <s>struck</s> name removes it. The line marks DPC-WAM. The success-rate axis starts at 30%. Success rate over the 18 atomic-seen tasks; the baselines are the Atomic-Seen numbers of the public leaderboard.</p></div></div>
   <div class="ablsay">
-    <div class="bn sh"><div class="c k"><p class="say s34">Each design choice adds to the success rate.</p><p class="tx">On RoboCasa, DPC-WAM reaches 72.2%. It falls to 68.8% with a frozen encoder, 67.7% with a deterministic predictor and 68.1% without the skip head.</p></div></div>
+    <div class="bn sh"><div class="c k"><p class="kk">Ablation &middot; RoboCasa</p><p class="say s34">Each design choice adds to the success rate.</p><p class="tx">On RoboCasa, DPC-WAM reaches 72.2%. It falls to 68.8% with a frozen encoder, 67.7% with a deterministic predictor and 68.1% without the skip head.</p></div></div>
     <div class="bn sh"><div class="c mr"><p class="say s34">Predictive coding prevents collapse.</p><p class="tx">Without it, the success rate falls to 44.1% and the channel std to 0.15. SIGReg spreads the latent evenly, at the lowest success rate among our variants, 38.6%.</p></div></div>
   </div>
 </div>
-<div class="wall"><div class="plate sh"><div class="in clps" style="padding:18px 20px"><p class="clps-h">What collapse looks like</p>
+<div class="wall"><div class="plate sh split"><div class="in clps" style="padding:20px 24px">
 <div class="clps-r"><span>Input</span><img src="assets/collapse/ep4909_wrist_input.jpg" alt="Wrist-camera frames of a held-out RoboCasa episode"></div>
 <div class="clps-r ours"><span>DPC-WAM</span><img src="assets/collapse/ep4909_wrist_dpc.jpg" alt="PCA of the DPC-WAM encoder latents"></div>
 <div class="clps-r"><span>Without predictive coding</span><img src="assets/collapse/ep4909_wrist_collapsed.jpg" alt="PCA of the encoder latents trained without predictive coding"></div>
-<p class="cap">First three principal components of the encoder latents on a held-out episode, after removing the mean token of each position. With predictive coding the latent follows the object in view. Without it, the structure of the scene is gone.</p></div><div class="lb"><span>Encoder latents<br>RoboCasa, wrist camera</span></div></div></div>
+</div><div class="c mp" style="padding:16px 16px 24px"><p class="kk">Encoder latents &middot; RoboCasa</p><p class="say s28">What collapse looks like</p><p class="tx">First three principal components of the encoder latents on a held-out episode, after removing the mean token of each position. Wrist camera, every second latent step.</p><p class="tx">With predictive coding the latent follows the object in view. Without it, the structure of the scene is gone.</p></div></div></div>
 <div class="wall"><div class="plate sh split"><div class="in pb-wrap"><div class="pb-fig pcurve" data-pcurve role="img" aria-label="Position error of the action probe over the training samples it has seen: 3.59 cm on DINOv3 features and 3.01 cm on DPC features at the end"></div><div class="im pb" data-pb>
 <div class="im-tabs" data-pb-tabs role="group" aria-label="Clip"></div>
 <div class="im-head"><span data-pb-title></span><span data-pb-count></span></div>
@@ -295,20 +295,20 @@
   </div>
 </aside>
 </div>
-<script src="js/viewer.js?v=20261204g"></script>
-<script src="js/lib/three.min.js?v=20261204g"></script>
-<script src="assets/imagine/piper.js?v=20261204g"></script>
-<script src="js/imagine.js?v=20261204g"></script>
-<script src="js/wordmark.js?v=20261204g"></script>
-<script src="js/rail.js?v=20261204g"></script>
-<script src="js/charts.js?v=20261204g"></script>
-<script src="js/rollouts.js?v=20261204g"></script>
-<script src="assets/probe/data.js?v=20261204g"></script>
-<script src="js/probecurve.js?v=20261204g"></script>
-<script src="js/probe.js?v=20261204g"></script>
-<script src="js/motivation.js?v=20261204g"></script>
-<script src="assets/pc/data_play.js?v=20261204g"></script>
-<script src="js/pcplay.js?v=20261204g"></script>
-<script src="js/loophold.js?v=20261204g"></script>
+<script src="js/viewer.js?v=20261204h"></script>
+<script src="js/lib/three.min.js?v=20261204h"></script>
+<script src="assets/imagine/piper.js?v=20261204h"></script>
+<script src="js/imagine.js?v=20261204h"></script>
+<script src="js/wordmark.js?v=20261204h"></script>
+<script src="js/rail.js?v=20261204h"></script>
+<script src="js/charts.js?v=20261204h"></script>
+<script src="js/rollouts.js?v=20261204h"></script>
+<script src="assets/probe/data.js?v=20261204h"></script>
+<script src="js/probecurve.js?v=20261204h"></script>
+<script src="js/probe.js?v=20261204h"></script>
+<script src="js/motivation.js?v=20261204h"></script>
+<script src="assets/pc/data_play.js?v=20261204h"></script>
+<script src="js/pcplay.js?v=20261204h"></script>
+<script src="js/loophold.js?v=20261204h"></script>
 </body>
 </html>
