@@ -71,7 +71,14 @@ set -a; source .env; set +a
 
 ### Checkpoints
 
-The download links will be added here when the weights are public. Put each folder into `$CKPT_DIR`:
+The checkpoints are on Hugging Face at [kdwon/DPC](https://huggingface.co/kdwon/DPC), one folder each. Download them
+into `$CKPT_DIR`:
+
+```bash
+hf download kdwon/DPC --local-dir $CKPT_DIR                              # all of them (37 GB)
+hf download kdwon/DPC --local-dir $CKPT_DIR --include "wam_robocasa/*"   # one of them
+```
+
 
 | Folder | Model | Size | Step |
 |---|---|---|---|
